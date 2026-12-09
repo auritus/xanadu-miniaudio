@@ -28,10 +28,10 @@ jobs:
     name: Generated code is current
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: true
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
       - run: dotnet run build.cs -- generate
@@ -59,10 +59,10 @@ jobs:
           # The Ubuntu images contain the Android NDK (ANDROID_NDK_HOME).
           - { name: android, os: ubuntu-latest, rids: android-x64 android-arm64 }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: true
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
       - shell: bash
@@ -71,7 +71,7 @@ jobs:
           for rid in ${{ matrix.rids }}; do
             dotnet run build.cs -- native --rid "$rid"
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: native-${{ matrix.name }}
           path: xanadu-miniaudio/bin
@@ -92,15 +92,15 @@ jobs:
           - { rid: osx-arm64, os: macos-14, artifact: native-apple }
           - { rid: osx-x64, os: macos-15-intel, artifact: native-apple }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: true
       # The SDK from global.json, plus the .NET 10 runtime for the tests of the net10.0 build.
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
           dotnet-version: 10.0.x
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: ${{ matrix.artifact }}
           path: xanadu-miniaudio/bin
@@ -111,13 +111,13 @@ jobs:
     needs: [generated, test]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: true
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: native-*
           path: xanadu-miniaudio/bin
@@ -152,7 +152,7 @@ jobs:
             exit 1
           fi
       - run: dotnet run build.cs -- pack
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: nupkg
           path: |
@@ -170,13 +170,13 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-14]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # The SDK from global.json, plus the .NET 10 runtime for the net10.0 build.
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
           dotnet-version: 10.0.x
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: nupkg
           path: artifacts
@@ -193,11 +193,11 @@ jobs:
       contents: write # GitHub release
       id-token: write # NuGet Trusted Publishing
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: nupkg
           path: artifacts
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 11.0.x
       # Exchanges the GitHub OIDC token for a short-lived nuget.org API key.
