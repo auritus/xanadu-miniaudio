@@ -1,5 +1,7 @@
 # Xanadu.Audio.Miniaudio
 
+[![CI](https://github.com/auritus/xanadu-miniaudio/actions/workflows/ci.yml/badge.svg)](https://github.com/auritus/xanadu-miniaudio/actions/workflows/ci.yml)
+
 C# bindings for the [miniaudio](https://miniaud.io) library `v0.11.25`, together with the native library they
 need. The goal is to have one NuGet package for Windows, Linux, macOS, Android and iOS (64-bit).
 
