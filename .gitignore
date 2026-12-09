@@ -1,0 +1,16 @@
+# .NET build output
+bin/
+obj/
+
+# IDEs
+.vs/
+.vscode/
+*.user
+
+# xanadu-miniaudio: CMake build trees and the installed native libraries (build.cs "native").
+# Tracked there: CMakeLists.txt, src/, cmake/ and generated/ (written by the generator, compiled into the library).
+xanadu-miniaudio/build/
+xanadu-miniaudio/bin/
+
+# Packages from build.cs "pack", consumed by the package test.
+artifacts/

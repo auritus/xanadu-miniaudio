@@ -1,0 +1,76 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Multi-targeting needs an empty TargetFramework (Directory.Build.props sets one for single-target projects). -->
+    <TargetFramework />
+    <TargetFrameworks>$(LibraryTargetFrameworks)</TargetFrameworks>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>Xanadu.Audio.Miniaudio.Bindings</RootNamespace>
+    <PackageId>Xanadu.Audio.Miniaudio.Bindings</PackageId>
+    <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <!-- Generated code: no XML docs for most members; C identifiers (lower case) by design. -->
+    <NoWarn>$(NoWarn);CS1591;IDE1006</NoWarn>
+  </PropertyGroup>
+
+  <!--
+    Version: the miniaudio version plus a revision for changes of the bindings, e.g. 0.11.25.1.
+    MiniaudioVersion comes from Directory.Build.props, which the generator writes from miniaudio.h.
+  -->
+  <PropertyGroup>
+    <PackageRevision>1</PackageRevision>
+    <Version>$(MiniaudioVersion).$(PackageRevision)</Version>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Authors>Marius Keuck</Authors>
+    <Description>C# bindings for miniaudio $(MiniaudioVersion) on Windows, Linux, macOS, Android and iOS, with the native library. Function pointers instead of DllImport, platform-independent through a native layout catalog.</Description>
+    <PackageTags>audio;miniaudio;sound;native;bindings;game</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/auritus/xanadu-miniaudio</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/auritus/xanadu-miniaudio.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <!-- Symbols (snupkg next to the nupkg) and Source Link to the repository. -->
+  <PropertyGroup>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Xanadu.Audio.Miniaudio.Bindings.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="MiniaudioVersion" Value="$(MiniaudioVersion)" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="" Visible="false" />
+    <None Include="..\..\..\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="" Visible="false" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <_Xanadu_Runtimes>$(MSBuildThisFileDirectory)..\..\..\xanadu-miniaudio\bin\runtimes\</_Xanadu_Runtimes>
+    <_Xanadu_Ios>$(MSBuildThisFileDirectory)..\..\..\xanadu-miniaudio\bin\native\ios\</_Xanadu_Ios>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(_Xanadu_Runtimes)**\*.dll;$(_Xanadu_Runtimes)**\*.so;$(_Xanadu_Runtimes)**\*.dylib"
+          Link="runtimes\%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          Pack="true"
+          PackagePath="runtimes" />
+
+    <!-- iOS: the xcframework from build.cs (command "native", RID ios), added to iOS apps by buildTransitive/Xanadu.Audio.Miniaudio.Bindings.targets. -->
+    <None Include="$(_Xanadu_Ios)**\*"
+          Pack="true"
+          PackagePath="native\ios" />
+    <None Include="buildTransitive\Xanadu.Audio.Miniaudio.Bindings.targets"
+          Pack="true"
+          PackagePath="buildTransitive" />
+  </ItemGroup>
+
+</Project>

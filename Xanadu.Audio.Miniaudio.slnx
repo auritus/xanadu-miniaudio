@@ -1,0 +1,50 @@
+<Solution>
+  <Folder Name="/.github/" />
+  <Folder Name="/.github/workflows/">
+    <File Path=".github/workflows/ci.yml" />
+  </Folder>
+  <Folder Name="/docs/">
+    <File Path="docs/ci-and-releases.md" />
+    <File Path="docs/generator.md" />
+    <File Path="docs/layout-catalog.md" />
+  </Folder>
+  <Folder Name="/.root/">
+    <File Path=".gitattributes" />
+    <File Path=".gitignore" />
+    <File Path=".gitmodules" />
+    <File Path="build.cs" />
+    <File Path="nuget.config" />
+    <File Path="LICENSE" />
+    <File Path="README.md" />
+    <File Path="THIRD-PARTY-NOTICES.md" />
+  </Folder>
+  <Folder Name="/xanadu-miniaudio/">
+    <File Path="xanadu-miniaudio/CMakeLists.txt" />
+  </Folder>
+  <Folder Name="/xanadu-miniaudio/cmake/">
+    <File Path="xanadu-miniaudio/cmake/Framework-Info.plist.in" />
+  </Folder>
+  <Folder Name="/xanadu-miniaudio/generated/">
+    <File Path="xanadu-miniaudio/generated/xma_catalog.c" />
+    <File Path="xanadu-miniaudio/generated/xma_catalog.json" />
+  </Folder>
+  <Folder Name="/xanadu-miniaudio/src/">
+    <File Path="xanadu-miniaudio/src/xanadu_miniaudio.c" />
+  </Folder>
+  <Folder Name="/Xanadu.Audio.Miniaudio/" />
+  <Folder Name="/Xanadu.Audio.Miniaudio/.root/">
+    <File Path="Xanadu.Audio.Miniaudio/.editorconfig" />
+    <File Path="Xanadu.Audio.Miniaudio/Directory.Build.props" />
+    <File Path="Xanadu.Audio.Miniaudio/Directory.Packages.props" />
+    <File Path="Xanadu.Audio.Miniaudio/README.md" />
+  </Folder>
+  <Folder Name="/Xanadu.Audio.Miniaudio/src/">
+    <Project Path="Xanadu.Audio.Miniaudio/src/Xanadu.Audio.Miniaudio.Generator/Xanadu.Audio.Miniaudio.Generator.csproj" />
+    <Project Path="Xanadu.Audio.Miniaudio/src/Xanadu.Audio.Miniaudio.Sample/Xanadu.Audio.Miniaudio.Sample.csproj" />
+    <Project Path="Xanadu.Audio.Miniaudio/src/Xanadu.Audio.Miniaudio.Bindings/Xanadu.Audio.Miniaudio.Bindings.csproj" />
+  </Folder>
+  <Folder Name="/Xanadu.Audio.Miniaudio/tests/">
+    <Project Path="Xanadu.Audio.Miniaudio/tests/Xanadu.Audio.Miniaudio.Generator.Tests/Xanadu.Audio.Miniaudio.Generator.Tests.csproj" />
+    <Project Path="Xanadu.Audio.Miniaudio/tests/Xanadu.Audio.Miniaudio.Bindings.Tests/Xanadu.Audio.Miniaudio.Bindings.Tests.csproj" />
+  </Folder>
+</Solution>

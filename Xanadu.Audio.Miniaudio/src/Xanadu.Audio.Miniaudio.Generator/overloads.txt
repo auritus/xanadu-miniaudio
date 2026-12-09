@@ -1,0 +1,261 @@
+# Overloads next to the raw pointer signatures (OverloadWriter). Maintained by hand.
+# <C function> <parameter>=<change> ...
+#   string       const char* becomes string
+#   in, out, ref T* becomes in T, out T, ref T
+#   <enum name>  ma_uint32 becomes this flags enum
+# Span overloads are hand-written: Xanadu.Audio.Miniaudio.Bindings/Ma.Spans.cs.
+
+ma_version pMajor=out pMinor=out pRevision=out
+ma_log_post pMessage=string
+ma_biquad_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_biquad_init_preallocated pConfig=in
+ma_biquad_init pConfig=in
+ma_biquad_reinit pConfig=in
+ma_lpf1_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_lpf1_init_preallocated pConfig=in
+ma_lpf1_init pConfig=in
+ma_lpf1_reinit pConfig=in
+ma_lpf2_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_lpf2_init_preallocated pConfig=in
+ma_lpf2_init pConfig=in
+ma_lpf2_reinit pConfig=in
+ma_lpf_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_lpf_init_preallocated pConfig=in
+ma_lpf_init pConfig=in
+ma_lpf_reinit pConfig=in
+ma_hpf1_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_hpf1_init_preallocated pConfig=in
+ma_hpf1_init pConfig=in
+ma_hpf1_reinit pConfig=in
+ma_hpf2_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_hpf2_init_preallocated pConfig=in
+ma_hpf2_init pConfig=in
+ma_hpf2_reinit pConfig=in
+ma_hpf_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_hpf_init_preallocated pConfig=in
+ma_hpf_init pConfig=in
+ma_hpf_reinit pConfig=in
+ma_bpf2_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_bpf2_init_preallocated pConfig=in
+ma_bpf2_init pConfig=in
+ma_bpf2_reinit pConfig=in
+ma_bpf_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_bpf_init_preallocated pConfig=in
+ma_bpf_init pConfig=in
+ma_bpf_reinit pConfig=in
+ma_notch2_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_notch2_init_preallocated pConfig=in
+ma_notch2_init pConfig=in
+ma_notch2_reinit pConfig=in
+ma_peak2_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_peak2_init_preallocated pConfig=in
+ma_peak2_init pConfig=in
+ma_peak2_reinit pConfig=in
+ma_loshelf2_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_loshelf2_init_preallocated pConfig=in
+ma_loshelf2_init pConfig=in
+ma_loshelf2_reinit pConfig=in
+ma_hishelf2_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_hishelf2_init_preallocated pConfig=in
+ma_hishelf2_init pConfig=in
+ma_hishelf2_reinit pConfig=in
+ma_delay_init pConfig=in
+ma_gainer_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_gainer_init_preallocated pConfig=in
+ma_gainer_init pConfig=in
+ma_gainer_get_master_volume pVolume=out
+ma_panner_init pConfig=in
+ma_fader_init pConfig=in
+ma_fader_get_data_format pFormat=out pChannels=out pSampleRate=out
+ma_spatializer_listener_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_spatializer_listener_init_preallocated pConfig=in
+ma_spatializer_listener_init pConfig=in
+ma_spatializer_listener_get_cone pInnerAngleInRadians=out pOuterAngleInRadians=out pOuterGain=out
+ma_spatializer_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_spatializer_init_preallocated pConfig=in
+ma_spatializer_init pConfig=in
+ma_spatializer_get_master_volume pVolume=out
+ma_spatializer_get_cone pInnerAngleInRadians=out pOuterAngleInRadians=out pOuterGain=out
+ma_linear_resampler_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_linear_resampler_init_preallocated pConfig=in
+ma_linear_resampler_init pConfig=in
+ma_linear_resampler_process_pcm_frames pFrameCountIn=ref pFrameCountOut=ref
+ma_linear_resampler_get_required_input_frame_count pInputFrameCount=ref
+ma_linear_resampler_get_expected_output_frame_count pOutputFrameCount=ref
+ma_resampler_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_resampler_init_preallocated pConfig=in
+ma_resampler_init pConfig=in
+ma_resampler_process_pcm_frames pFrameCountIn=ref pFrameCountOut=ref
+ma_resampler_get_required_input_frame_count pInputFrameCount=ref
+ma_resampler_get_expected_output_frame_count pOutputFrameCount=ref
+ma_channel_converter_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_channel_converter_init_preallocated pConfig=in
+ma_channel_converter_init pConfig=in
+ma_data_converter_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_data_converter_init_preallocated pConfig=in
+ma_data_converter_init pConfig=in
+ma_data_converter_process_pcm_frames pFrameCountIn=ref pFrameCountOut=ref
+ma_data_converter_get_required_input_frame_count pInputFrameCount=ref
+ma_data_converter_get_expected_output_frame_count pOutputFrameCount=ref
+ma_channel_map_find_channel_position pChannelIndex=out
+ma_convert_frames_ex pConfig=in
+ma_data_source_init pConfig=in
+ma_data_source_read_pcm_frames pFramesRead=out
+ma_data_source_seek_pcm_frames pFramesSeeked=out
+ma_data_source_seek_seconds pSecondsSeeked=out
+ma_data_source_get_data_format pFormat=out pChannels=out pSampleRate=out
+ma_data_source_get_cursor_in_pcm_frames pCursor=out
+ma_data_source_get_length_in_pcm_frames pLength=out
+ma_data_source_get_cursor_in_seconds pCursor=out
+ma_data_source_get_length_in_seconds pLength=out
+ma_data_source_get_range_in_pcm_frames pRangeBegInFrames=out pRangeEndInFrames=out
+ma_data_source_get_loop_point_in_pcm_frames pLoopBegInFrames=out pLoopEndInFrames=out
+ma_audio_buffer_ref_map pFrameCount=ref
+ma_audio_buffer_ref_get_cursor_in_pcm_frames pCursor=out
+ma_audio_buffer_ref_get_length_in_pcm_frames pLength=out
+ma_audio_buffer_ref_get_available_frames pAvailableFrames=out
+ma_audio_buffer_init pConfig=in
+ma_audio_buffer_init_copy pConfig=in
+ma_audio_buffer_alloc_and_init pConfig=in
+ma_audio_buffer_map pFrameCount=ref
+ma_audio_buffer_get_cursor_in_pcm_frames pCursor=out
+ma_audio_buffer_get_length_in_pcm_frames pLength=out
+ma_audio_buffer_get_available_frames pAvailableFrames=out
+ma_paged_audio_buffer_data_get_length_in_pcm_frames pLength=out
+ma_paged_audio_buffer_init pConfig=in
+ma_paged_audio_buffer_read_pcm_frames pFramesRead=out
+ma_paged_audio_buffer_get_cursor_in_pcm_frames pCursor=out
+ma_paged_audio_buffer_get_length_in_pcm_frames pLength=out
+ma_rb_acquire_read pSizeInBytes=ref
+ma_rb_acquire_write pSizeInBytes=ref
+ma_pcm_rb_acquire_read pSizeInFrames=ref
+ma_pcm_rb_acquire_write pSizeInFrames=ref
+ma_slot_allocator_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_slot_allocator_init_preallocated pConfig=in
+ma_slot_allocator_init pConfig=in
+ma_slot_allocator_alloc pSlot=out
+ma_job_queue_config_init flags=MaJobQueueFlags
+ma_job_queue_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_job_queue_init_preallocated pConfig=in
+ma_job_queue_init pConfig=in
+ma_device_job_thread_init pConfig=in
+ma_context_init pConfig=in
+ma_context_get_devices pPlaybackDeviceCount=out pCaptureDeviceCount=out
+ma_device_init pConfig=in
+ma_device_init_ex pContextConfig=in pConfig=in
+ma_device_get_name pLengthNotIncludingNullTerminator=out
+ma_device_get_master_volume pVolume=out
+ma_device_get_master_volume_db pGainDB=out
+ma_get_backend_from_name pBackendName=string pBackend=out
+ma_get_enabled_backends pBackendCount=out
+ma_vfs_open pFilePath=string
+ma_vfs_read pBytesRead=out
+ma_vfs_write pBytesWritten=out
+ma_vfs_tell pCursor=out
+ma_vfs_open_and_read_file pFilePath=string
+ma_decoder_init pConfig=in
+ma_decoder_init_memory pConfig=in
+ma_decoder_init_vfs pFilePath=string pConfig=in
+ma_decoder_init_vfs_w pConfig=in
+ma_decoder_init_file pFilePath=string pConfig=in
+ma_decoder_init_file_w pConfig=in
+ma_decoder_read_pcm_frames pFramesRead=out
+ma_decoder_get_data_format pFormat=out pChannels=out pSampleRate=out
+ma_decoder_get_cursor_in_pcm_frames pCursor=out
+ma_decoder_get_length_in_pcm_frames pLength=out
+ma_decoder_get_available_frames pAvailableFrames=out
+ma_decode_from_vfs pFilePath=string pFrameCountOut=ref
+ma_decode_file pFilePath=string pFrameCountOut=ref
+ma_decode_memory pFrameCountOut=ref
+ma_encoder_init pConfig=in
+ma_encoder_init_vfs pFilePath=string pConfig=in
+ma_encoder_init_vfs_w pConfig=in
+ma_encoder_init_file pFilePath=string pConfig=in
+ma_encoder_init_file_w pConfig=in
+ma_encoder_write_pcm_frames pFramesWritten=out
+ma_waveform_init pConfig=in
+ma_waveform_read_pcm_frames pFramesRead=out
+ma_pulsewave_init pConfig=in
+ma_pulsewave_read_pcm_frames pFramesRead=out
+ma_noise_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_noise_init_preallocated pConfig=in
+ma_noise_init pConfig=in
+ma_noise_read_pcm_frames pFramesRead=out
+ma_resource_manager_init pConfig=in
+ma_resource_manager_register_file pFilePath=string flags=MaResourceManagerDataSourceFlags
+ma_resource_manager_register_file_w flags=MaResourceManagerDataSourceFlags
+ma_resource_manager_register_decoded_data pName=string
+ma_resource_manager_register_encoded_data pName=string
+ma_resource_manager_unregister_file pFilePath=string
+ma_resource_manager_unregister_data pName=string
+ma_resource_manager_data_buffer_init_ex pConfig=in
+ma_resource_manager_data_buffer_init pFilePath=string flags=MaResourceManagerDataSourceFlags pNotifications=in
+ma_resource_manager_data_buffer_init_w flags=MaResourceManagerDataSourceFlags pNotifications=in
+ma_resource_manager_data_buffer_read_pcm_frames pFramesRead=out
+ma_resource_manager_data_buffer_get_data_format pFormat=out pChannels=out pSampleRate=out
+ma_resource_manager_data_buffer_get_cursor_in_pcm_frames pCursor=out
+ma_resource_manager_data_buffer_get_length_in_pcm_frames pLength=out
+ma_resource_manager_data_buffer_get_available_frames pAvailableFrames=out
+ma_resource_manager_data_stream_init_ex pConfig=in
+ma_resource_manager_data_stream_init pFilePath=string flags=MaResourceManagerDataSourceFlags pNotifications=in
+ma_resource_manager_data_stream_init_w flags=MaResourceManagerDataSourceFlags pNotifications=in
+ma_resource_manager_data_stream_read_pcm_frames pFramesRead=out
+ma_resource_manager_data_stream_get_data_format pFormat=out pChannels=out pSampleRate=out
+ma_resource_manager_data_stream_get_cursor_in_pcm_frames pCursor=out
+ma_resource_manager_data_stream_get_length_in_pcm_frames pLength=out
+ma_resource_manager_data_stream_get_available_frames pAvailableFrames=out
+ma_resource_manager_data_source_init_ex pConfig=in
+ma_resource_manager_data_source_init pName=string flags=MaResourceManagerDataSourceFlags pNotifications=in
+ma_resource_manager_data_source_init_w flags=MaResourceManagerDataSourceFlags pNotifications=in
+ma_resource_manager_data_source_read_pcm_frames pFramesRead=out
+ma_resource_manager_data_source_get_data_format pFormat=out pChannels=out pSampleRate=out
+ma_resource_manager_data_source_get_cursor_in_pcm_frames pCursor=out
+ma_resource_manager_data_source_get_length_in_pcm_frames pLength=out
+ma_resource_manager_data_source_get_available_frames pAvailableFrames=out
+ma_node_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_node_init_preallocated pConfig=in
+ma_node_init pConfig=in
+ma_node_graph_init pConfig=in
+ma_node_graph_read_pcm_frames pFramesRead=out
+ma_data_source_node_init pConfig=in
+ma_splitter_node_init pConfig=in
+ma_biquad_node_init pConfig=in
+ma_biquad_node_reinit pConfig=in
+ma_lpf_node_init pConfig=in
+ma_lpf_node_reinit pConfig=in
+ma_hpf_node_init pConfig=in
+ma_hpf_node_reinit pConfig=in
+ma_bpf_node_init pConfig=in
+ma_bpf_node_reinit pConfig=in
+ma_notch_node_init pConfig=in
+ma_notch_node_reinit pConfig=in
+ma_peak_node_init pConfig=in
+ma_peak_node_reinit pConfig=in
+ma_loshelf_node_init pConfig=in
+ma_loshelf_node_reinit pConfig=in
+ma_hishelf_node_init pConfig=in
+ma_hishelf_node_reinit pConfig=in
+ma_delay_node_init pConfig=in
+ma_engine_node_config_init flags=MaSoundFlags
+ma_engine_node_get_heap_size pConfig=in pHeapSizeInBytes=out
+ma_engine_node_init_preallocated pConfig=in
+ma_engine_node_init pConfig=in
+ma_engine_init pConfig=in
+ma_engine_read_pcm_frames pFramesRead=out
+ma_engine_listener_get_cone pInnerAngleInRadians=out pOuterAngleInRadians=out pOuterGain=out
+ma_engine_play_sound_ex pFilePath=string
+ma_engine_play_sound pFilePath=string
+ma_sound_init_from_file pFilePath=string flags=MaSoundFlags
+ma_sound_init_from_file_w flags=MaSoundFlags
+ma_sound_init_copy flags=MaSoundFlags
+ma_sound_init_from_data_source flags=MaSoundFlags
+ma_sound_init_ex pConfig=in
+ma_sound_get_cone pInnerAngleInRadians=out pOuterAngleInRadians=out pOuterGain=out
+ma_sound_get_data_format pFormat=out pChannels=out pSampleRate=out
+ma_sound_get_cursor_in_pcm_frames pCursor=out
+ma_sound_get_length_in_pcm_frames pLength=out
+ma_sound_get_cursor_in_seconds pCursor=out
+ma_sound_get_length_in_seconds pLength=out
+ma_sound_group_init flags=MaSoundFlags
+ma_sound_group_init_ex pConfig=in
+ma_sound_group_get_cone pInnerAngleInRadians=out pOuterAngleInRadians=out pOuterGain=out

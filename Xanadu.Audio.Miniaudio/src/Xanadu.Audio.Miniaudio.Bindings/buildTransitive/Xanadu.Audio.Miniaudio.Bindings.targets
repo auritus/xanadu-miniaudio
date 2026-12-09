@@ -1,0 +1,21 @@
+<Project>
+
+  <!--
+    iOS apps cannot load a loose dylib from runtimes/<rid>/native. The package carries the native library for iOS as
+    native/ios/xanadu-miniaudio.xcframework (device and simulator); this adds it to iOS apps, which embed and sign it.
+  -->
+  <PropertyGroup>
+    <_XanaduMiniaudioXcframework>$(MSBuildThisFileDirectory)..\native\ios\xanadu-miniaudio.xcframework</_XanaduMiniaudioXcframework>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(TargetPlatformIdentifier)' == 'ios' and Exists('$(_XanaduMiniaudioXcframework)')">
+    <NativeReference Include="$(_XanaduMiniaudioXcframework)" Kind="Framework" />
+  </ItemGroup>
+
+  <Target Name="_XanaduMiniaudioCheckIos" BeforeTargets="Build" Condition="'$(TargetPlatformIdentifier)' == 'ios'">
+    <Warning Condition="!Exists('$(_XanaduMiniaudioXcframework)')"
+             Code="XMA001"
+             Text="This Xanadu.Audio.Miniaudio.Bindings package contains no native library for iOS (native/ios/xanadu-miniaudio.xcframework). Loading miniaudio will fail at runtime." />
+  </Target>
+
+</Project>

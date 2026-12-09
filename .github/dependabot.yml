@@ -1,0 +1,30 @@
+# Weekly update pull requests, one per ecosystem. CI checks each of them; an update of ClangSharp
+# (.config/dotnet-tools.json) can change the generated code, which the job "Generated code is current" reports.
+# The submodule externals/miniaudio is updated by hand, to a release tag (see README.md, "To update miniaudio").
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ['*']
+
+  # The local tools at the root (.config/dotnet-tools.json) and the central package versions of the projects
+  # (Xanadu.Audio.Miniaudio/Directory.Packages.props).
+  - package-ecosystem: nuget
+    directories:
+      - /
+      - /Xanadu.Audio.Miniaudio
+    schedule:
+      interval: weekly
+    groups:
+      nuget:
+        patterns: ['*']
+
+  # The SDK version in global.json.
+  - package-ecosystem: dotnet-sdk
+    directory: /
+    schedule:
+      interval: weekly

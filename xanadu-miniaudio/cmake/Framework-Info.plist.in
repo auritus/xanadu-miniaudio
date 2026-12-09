@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Info.plist of xanadu-miniaudio.framework (iOS); filled in by CMakeLists.txt. -->
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleExecutable</key>
+    <string>xanadu-miniaudio</string>
+    <key>CFBundleIdentifier</key>
+    <string>@XMA_FRAMEWORK_IDENTIFIER@</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>xanadu-miniaudio</string>
+    <key>CFBundlePackageType</key>
+    <string>FMWK</string>
+    <key>CFBundleShortVersionString</key>
+    <string>@XMA_FRAMEWORK_VERSION@</string>
+    <key>CFBundleVersion</key>
+    <string>@XMA_FRAMEWORK_VERSION@</string>
+    <key>CFBundleSupportedPlatforms</key>
+    <array>
+        <string>@XMA_SUPPORTED_PLATFORM@</string>
+    </array>
+    <key>MinimumOSVersion</key>
+    <string>@XMA_MINIMUM_OS_VERSION@</string>
+</dict>
+</plist>

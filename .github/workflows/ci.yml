@@ -1,0 +1,213 @@
+# Builds the native library xanadu-miniaudio, tests the bindings and packs Xanadu.Audio.Miniaudio.Bindings with all
+# native libraries. The steps call build.cs, so they match local builds.
+#
+# Every push and pull request runs everything except publish. A tag v<package version> (e.g. v0.11.25.1) also
+# publishes the package to nuget.org and creates a GitHub release. docs/ci-and-releases.md describes the jobs, the
+# one-time setup on nuget.org and GitHub, and the release steps.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+# A newer push to the same branch cancels the running workflow.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  # The checked-in generated code (catalog and bindings) must match externals/miniaudio and the generator.
+  generated:
+    name: Generated code is current
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet run build.cs -- generate
+      - name: Compare with the repository
+        run: |
+          git add -A --intent-to-add
+          if ! git diff --exit-code --stat; then
+            echo '::error::Generated files are outdated. Run "dotnet run build.cs -- generate" and commit the result.'
+            exit 1
+          fi
+
+  native:
+    name: Native ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Ubuntu 22.04: the libraries also run on distributions with an older glibc than the current images.
+          - { name: linux-x64, os: ubuntu-22.04, rids: linux-x64 }
+          - { name: linux-arm64, os: ubuntu-22.04-arm, rids: linux-arm64 }
+          # Visual Studio builds both architectures on an x64 runner.
+          - { name: windows, os: windows-latest, rids: win-x64 win-arm64 }
+          - { name: apple, os: macos-14, rids: osx-x64 osx-arm64 ios }
+          # The Ubuntu images contain the Android NDK (ANDROID_NDK_HOME).
+          - { name: android, os: ubuntu-latest, rids: android-x64 android-arm64 }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - shell: bash
+        run: |
+          set -e
+          for rid in ${{ matrix.rids }}; do
+            dotnet run build.cs -- native --rid "$rid"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-${{ matrix.name }}
+          path: xanadu-miniaudio/bin
+          if-no-files-found: error
+
+  test:
+    name: Test ${{ matrix.rid }}
+    needs: native
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { rid: linux-x64, os: ubuntu-22.04, artifact: native-linux-x64 }
+          - { rid: linux-arm64, os: ubuntu-22.04-arm, artifact: native-linux-arm64 }
+          - { rid: win-x64, os: windows-latest, artifact: native-windows }
+          - { rid: win-arm64, os: windows-11-arm, artifact: native-windows }
+          - { rid: osx-arm64, os: macos-14, artifact: native-apple }
+          - { rid: osx-x64, os: macos-15-intel, artifact: native-apple }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      # The SDK from global.json, plus the .NET 10 runtime for the tests of the net10.0 build.
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+          dotnet-version: 10.0.x
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: xanadu-miniaudio/bin
+      - run: dotnet run build.cs -- test
+
+  pack:
+    name: Pack
+    needs: [generated, test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: native-*
+          path: xanadu-miniaudio/bin
+          merge-multiple: true
+      # A missing native artifact would otherwise produce a package without that platform.
+      - name: Check the native libraries
+        run: |
+          missing=0
+          for file in \
+            runtimes/win-x64/native/xanadu-miniaudio.dll \
+            runtimes/win-arm64/native/xanadu-miniaudio.dll \
+            runtimes/linux-x64/native/libxanadu-miniaudio.so \
+            runtimes/linux-arm64/native/libxanadu-miniaudio.so \
+            runtimes/osx-x64/native/libxanadu-miniaudio.dylib \
+            runtimes/osx-arm64/native/libxanadu-miniaudio.dylib \
+            runtimes/android-x64/native/libxanadu-miniaudio.so \
+            runtimes/android-arm64/native/libxanadu-miniaudio.so \
+            native/ios/xanadu-miniaudio.xcframework; do
+            if [ ! -e "xanadu-miniaudio/bin/$file" ]; then
+              echo "::error::Missing native library: $file"
+              missing=1
+            fi
+          done
+          exit $missing
+      # A release tag must name the version that is packed.
+      - name: Check the tag against the package version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version=$(dotnet msbuild Xanadu.Audio.Miniaudio/src/Xanadu.Audio.Miniaudio.Bindings/Xanadu.Audio.Miniaudio.Bindings.csproj -getProperty:Version)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match the package version $version."
+            exit 1
+          fi
+      - run: dotnet run build.cs -- pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nupkg
+          path: |
+            artifacts/*.nupkg
+            artifacts/*.snupkg
+          if-no-files-found: error
+
+  # The packed package as an application uses it: lib/ per target framework, runtimes/<rid>/native, on each OS.
+  package-test:
+    name: Package test ${{ matrix.os }}
+    needs: pack
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-14]
+    steps:
+      - uses: actions/checkout@v4
+      # The SDK from global.json, plus the .NET 10 runtime for the net10.0 build.
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+          dotnet-version: 10.0.x
+      - uses: actions/download-artifact@v4
+        with:
+          name: nupkg
+          path: artifacts
+      - run: dotnet run build.cs -- package-test
+
+  publish:
+    name: Publish
+    needs: [pack, package-test]
+    # Release tags only.
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      contents: write # GitHub release
+      id-token: write # NuGet Trusted Publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nupkg
+          path: artifacts
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      # Exchanges the GitHub OIDC token for a short-lived nuget.org API key.
+      - uses: NuGet/login@v1
+        id: nuget
+        with:
+          user: ${{ secrets.NUGET_USER }}
+      # Pushes the snupkg next to each nupkg, too.
+      - run: dotnet nuget push "artifacts/*.nupkg" --api-key "${{ steps.nuget.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" artifacts/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
