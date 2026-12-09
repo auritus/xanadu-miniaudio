@@ -5675,7 +5675,7 @@ public static unsafe partial class Ma
     /// <summary>Calls <c>ma_spinlock_lock</c>.</summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [return: NativeTypeName("ma_result")]
-    public static MaResult SpinlockLock([NativeTypeName("ma_spinlock *")] uint* pSpinlock)
+    public static MaResult SpinlockLock([NativeTypeName("volatile ma_spinlock *")] uint* pSpinlock)
     {
         var __f = _ma_spinlock_lock;
         if (__f == null)
@@ -5689,7 +5689,7 @@ public static unsafe partial class Ma
     /// <summary>Calls <c>ma_spinlock_lock_noyield</c>.</summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [return: NativeTypeName("ma_result")]
-    public static MaResult SpinlockLockNoyield([NativeTypeName("ma_spinlock *")] uint* pSpinlock)
+    public static MaResult SpinlockLockNoyield([NativeTypeName("volatile ma_spinlock *")] uint* pSpinlock)
     {
         var __f = _ma_spinlock_lock_noyield;
         if (__f == null)
@@ -5703,7 +5703,7 @@ public static unsafe partial class Ma
     /// <summary>Calls <c>ma_spinlock_unlock</c>.</summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [return: NativeTypeName("ma_result")]
-    public static MaResult SpinlockUnlock([NativeTypeName("ma_spinlock *")] uint* pSpinlock)
+    public static MaResult SpinlockUnlock([NativeTypeName("volatile ma_spinlock *")] uint* pSpinlock)
     {
         var __f = _ma_spinlock_unlock;
         if (__f == null)
