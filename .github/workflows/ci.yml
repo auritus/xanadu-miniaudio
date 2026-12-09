@@ -55,7 +55,7 @@ jobs:
           - { name: linux-arm64, os: ubuntu-22.04-arm, rids: linux-arm64 }
           # Visual Studio builds both architectures on an x64 runner.
           - { name: windows, os: windows-latest, rids: win-x64 win-arm64 }
-          - { name: apple, os: macos-14, rids: osx-x64 osx-arm64 ios }
+          - { name: apple, os: macos-15, rids: osx-x64 osx-arm64 ios }
           # The Ubuntu images contain the Android NDK (ANDROID_NDK_HOME).
           - { name: android, os: ubuntu-latest, rids: android-x64 android-arm64 }
     steps:
@@ -89,7 +89,7 @@ jobs:
           - { rid: linux-arm64, os: ubuntu-22.04-arm, artifact: native-linux-arm64 }
           - { rid: win-x64, os: windows-latest, artifact: native-windows }
           - { rid: win-arm64, os: windows-11-arm, artifact: native-windows }
-          - { rid: osx-arm64, os: macos-14, artifact: native-apple }
+          - { rid: osx-arm64, os: macos-15, artifact: native-apple }
           - { rid: osx-x64, os: macos-15-intel, artifact: native-apple }
     steps:
       - uses: actions/checkout@v7
@@ -168,7 +168,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-14]
+        os: [ubuntu-latest, windows-latest, macos-15]
     steps:
       - uses: actions/checkout@v7
       # The SDK from global.json, plus the .NET 10 runtime for the net10.0 build.
