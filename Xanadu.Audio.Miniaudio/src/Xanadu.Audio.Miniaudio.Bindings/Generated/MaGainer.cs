@@ -12,19 +12,19 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaGainer
 {
     [NativeTypeName("ma_gainer_config")]
-    public MaGainerConfig config;
+    public MaGainerConfig Config;
 
     [NativeTypeName("ma_uint32")]
-    public uint t;
+    public uint T;
 
-    public float masterVolume;
+    public float MasterVolume;
 
-    public float* pOldGains;
+    public float* POldGains;
 
-    public float* pNewGains;
+    public float* PNewGains;
 
-    public void* _pHeap;
+    public void* PHeap;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 _ownsHeap;
+    public MaBool32 OwnsHeap;
 }

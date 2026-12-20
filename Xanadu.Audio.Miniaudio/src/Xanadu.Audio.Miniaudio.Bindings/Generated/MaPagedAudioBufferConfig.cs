@@ -12,5 +12,5 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaPagedAudioBufferConfig
 {
     [NativeTypeName("ma_paged_audio_buffer_data *")]
-    public MaPagedAudioBufferData* pData;
+    public MaPagedAudioBufferData* PData;
 }

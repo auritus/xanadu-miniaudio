@@ -12,5 +12,5 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaAtomicUint64
 {
     [NativeTypeName("ma_uint64")]
-    public ulong value;
+    public ulong Value;
 }

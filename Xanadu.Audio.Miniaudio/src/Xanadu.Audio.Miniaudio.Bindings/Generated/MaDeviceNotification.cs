@@ -14,51 +14,51 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaDeviceNotification
 {
     [NativeTypeName("ma_device *")]
-    public MaDevice* pDevice;
+    public MaDevice* PDevice;
 
     [NativeTypeName("ma_device_notification_type")]
-    public MaDeviceNotificationType type;
+    public MaDeviceNotificationType Type;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L6790_C5")]
-    public _data_e__Union data;
+    public _Data_e__Union Data;
 
     [StructLayout(LayoutKind.Explicit)]
-    public partial struct _data_e__Union
+    public partial struct _Data_e__Union
     {
         [FieldOffset(0)]
         [NativeTypeName("__AnonymousRecord_miniaudio_L6792_C9")]
-        public _started_e__Struct started;
+        public _Started_e__Struct Started;
 
         [FieldOffset(0)]
         [NativeTypeName("__AnonymousRecord_miniaudio_L6796_C9")]
-        public _stopped_e__Struct stopped;
+        public _Stopped_e__Struct Stopped;
 
         [FieldOffset(0)]
         [NativeTypeName("__AnonymousRecord_miniaudio_L6800_C9")]
-        public _rerouted_e__Struct rerouted;
+        public _Rerouted_e__Struct Rerouted;
 
         [FieldOffset(0)]
         [NativeTypeName("__AnonymousRecord_miniaudio_L6804_C9")]
-        public _interruption_e__Struct interruption;
+        public _Interruption_e__Struct Interruption;
 
-        public partial struct _started_e__Struct
+        public partial struct _Started_e__Struct
         {
-            public int _unused;
+            public int Unused;
         }
 
-        public partial struct _stopped_e__Struct
+        public partial struct _Stopped_e__Struct
         {
-            public int _unused;
+            public int Unused;
         }
 
-        public partial struct _rerouted_e__Struct
+        public partial struct _Rerouted_e__Struct
         {
-            public int _unused;
+            public int Unused;
         }
 
-        public partial struct _interruption_e__Struct
+        public partial struct _Interruption_e__Struct
         {
-            public int _unused;
+            public int Unused;
         }
     }
 }

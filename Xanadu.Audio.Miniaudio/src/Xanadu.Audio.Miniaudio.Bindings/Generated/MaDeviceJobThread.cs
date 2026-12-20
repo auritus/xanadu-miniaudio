@@ -38,21 +38,21 @@ public unsafe partial struct MaDeviceJobThread
     public static void Free(MaDeviceJobThread* p) => NativeMemory.AlignedFree(p);
 
     /// <summary>Native type <c>ma_thread</c>.</summary>
-    public MaThread* thread
+    public MaThread* Thread
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => (MaThread*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDeviceJobThread__thread);
     }
 
     /// <summary>Native type <c>ma_job_queue</c>.</summary>
-    public MaJobQueue* jobQueue
+    public MaJobQueue* JobQueue
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => (MaJobQueue*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDeviceJobThread__jobQueue);
     }
 
     /// <summary>Native type <c>ma_bool32</c>.</summary>
-    public ref MaBool32 _hasThread
+    public ref MaBool32 HasThread
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaBool32*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDeviceJobThread___hasThread);

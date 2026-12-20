@@ -12,22 +12,22 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaSpatializerListener
 {
     [NativeTypeName("ma_spatializer_listener_config")]
-    public MaSpatializerListenerConfig config;
+    public MaSpatializerListenerConfig Config;
 
     [NativeTypeName("ma_atomic_vec3f")]
-    public MaAtomicVec3f position;
+    public MaAtomicVec3f Position;
 
     [NativeTypeName("ma_atomic_vec3f")]
-    public MaAtomicVec3f direction;
+    public MaAtomicVec3f Direction;
 
     [NativeTypeName("ma_atomic_vec3f")]
-    public MaAtomicVec3f velocity;
+    public MaAtomicVec3f Velocity;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 isEnabled;
+    public MaBool32 IsEnabled;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 _ownsHeap;
+    public MaBool32 OwnsHeap;
 
-    public void* _pHeap;
+    public void* PHeap;
 }

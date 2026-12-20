@@ -12,8 +12,8 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaResourceManagerPipelineStageNotification
 {
     [NativeTypeName("ma_async_notification *")]
-    public void* pNotification;
+    public void* PNotification;
 
     [NativeTypeName("ma_fence *")]
-    public MaFence* pFence;
+    public MaFence* PFence;
 }

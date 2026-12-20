@@ -69,24 +69,24 @@ static unsafe void PlaySine()
     try
     {
         MaDeviceConfig config = DeviceConfigInit(MaDeviceType.Playback);
-        config.playback.format = MaFormat.F32;
-        config.playback.channels = 2;
-        config.sampleRate = 48000;
-        config.dataCallback = &OnData;
-        config.pUserData = waveform;
+        config.Playback.Format = MaFormat.F32;
+        config.Playback.Channels = 2;
+        config.SampleRate = 48000;
+        config.DataCallback = &OnData;
+        config.PUserData = waveform;
         DeviceInit(null, in config, device).ThrowIfFailed();
 
         // The device may have picked other values; read them through the opaque accessors.
         MaWaveformConfig waveConfig = WaveformConfigInit(
-            device->playback.format, device->playback.channels, device->sampleRate,
+            device->Playback.Format, device->Playback.Channels, device->SampleRate,
             MaWaveformType.Sine, amplitude: 0.2, frequency: 440);
         WaveformInit(in waveConfig, waveform).ThrowIfFailed();
 
         Span<byte> name = stackalloc byte[MA_MAX_DEVICE_NAME_LENGTH + 1];
         DeviceGetName(device, MaDeviceType.Playback, name, out nuint nameLength).ThrowIfFailed();
-        string? backend = Marshal.PtrToStringUTF8((nint)GetBackendName(device->pContext->backend));
+        string? backend = Marshal.PtrToStringUTF8((nint)GetBackendName(device->PContext->Backend));
         Console.WriteLine($"Sine on '{Encoding.UTF8.GetString(name[..(int)nameLength])}' via {backend}, " +
-                          $"{device->sampleRate} Hz, {device->playback.channels} channels.");
+                          $"{device->SampleRate} Hz, {device->Playback.Channels} channels.");
 
         DeviceStart(device).ThrowIfFailed();
         Thread.Sleep(2000);
@@ -103,4 +103,4 @@ static unsafe void PlaySine()
 // Runs on miniaudio's audio thread: no allocation, no locks, no managed exceptions escaping.
 [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
 static unsafe void OnData(MaDevice* pDevice, void* pOutput, void* pInput, uint frameCount) =>
-    WaveformReadPcmFrames((MaWaveform*)pDevice->pUserData, pOutput, frameCount, null);
+    WaveformReadPcmFrames((MaWaveform*)pDevice->PUserData, pOutput, frameCount, null);

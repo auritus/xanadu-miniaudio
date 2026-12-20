@@ -38,69 +38,69 @@ public unsafe partial struct MaJobQueue
     public static void Free(MaJobQueue* p) => NativeMemory.AlignedFree(p);
 
     /// <summary>Native type <c>ma_uint32</c>.</summary>
-    public ref uint flags
+    public ref uint Flags
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(uint*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaJobQueue__flags);
     }
 
     /// <summary>Native type <c>ma_uint32</c>.</summary>
-    public ref uint capacity
+    public ref uint Capacity
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(uint*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaJobQueue__capacity);
     }
 
     /// <summary>Native type <c>ma_uint64</c>.</summary>
-    public ref ulong head
+    public ref ulong Head
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(ulong*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaJobQueue__head);
     }
 
     /// <summary>Native type <c>ma_uint64</c>.</summary>
-    public ref ulong tail
+    public ref ulong Tail
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(ulong*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaJobQueue__tail);
     }
 
     /// <summary>Native type <c>ma_semaphore</c>.</summary>
-    public MaSemaphore* sem
+    public MaSemaphore* Sem
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => (MaSemaphore*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaJobQueue__sem);
     }
 
     /// <summary>Native type <c>ma_slot_allocator</c>.</summary>
-    public ref MaSlotAllocator allocator
+    public ref MaSlotAllocator Allocator
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaSlotAllocator*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaJobQueue__allocator);
     }
 
     /// <summary>Native type <c>ma_job *</c>.</summary>
-    public ref MaJob* pJobs
+    public ref MaJob* PJobs
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaJob**)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaJobQueue__pJobs);
     }
 
     /// <summary>Native type <c>ma_spinlock</c>.</summary>
-    public ref uint @lock
+    public ref uint Lock
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(uint*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaJobQueue__lock);
     }
 
-    public ref void* _pHeap
+    public ref void* PHeap
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(void**)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaJobQueue___pHeap);
     }
 
     /// <summary>Native type <c>ma_bool32</c>.</summary>
-    public ref MaBool32 _ownsHeap
+    public ref MaBool32 OwnsHeap
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaBool32*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaJobQueue___ownsHeap);

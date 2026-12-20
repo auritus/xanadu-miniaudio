@@ -12,23 +12,23 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaDataSourceVtable
 {
     [NativeTypeName("ma_result (*)(ma_data_source *, void *, ma_uint64, ma_uint64 *)")]
-    public delegate* unmanaged[Cdecl]<void*, void*, ulong, ulong*, MaResult> onRead;
+    public delegate* unmanaged[Cdecl]<void*, void*, ulong, ulong*, MaResult> OnRead;
 
     [NativeTypeName("ma_result (*)(ma_data_source *, ma_uint64)")]
-    public delegate* unmanaged[Cdecl]<void*, ulong, MaResult> onSeek;
+    public delegate* unmanaged[Cdecl]<void*, ulong, MaResult> OnSeek;
 
     [NativeTypeName("ma_result (*)(ma_data_source *, ma_format *, ma_uint32 *, ma_uint32 *, ma_channel *, size_t)")]
-    public delegate* unmanaged[Cdecl]<void*, MaFormat*, uint*, uint*, byte*, nuint, MaResult> onGetDataFormat;
+    public delegate* unmanaged[Cdecl]<void*, MaFormat*, uint*, uint*, byte*, nuint, MaResult> OnGetDataFormat;
 
     [NativeTypeName("ma_result (*)(ma_data_source *, ma_uint64 *)")]
-    public delegate* unmanaged[Cdecl]<void*, ulong*, MaResult> onGetCursor;
+    public delegate* unmanaged[Cdecl]<void*, ulong*, MaResult> OnGetCursor;
 
     [NativeTypeName("ma_result (*)(ma_data_source *, ma_uint64 *)")]
-    public delegate* unmanaged[Cdecl]<void*, ulong*, MaResult> onGetLength;
+    public delegate* unmanaged[Cdecl]<void*, ulong*, MaResult> OnGetLength;
 
     [NativeTypeName("ma_result (*)(ma_data_source *, ma_bool32)")]
-    public delegate* unmanaged[Cdecl]<void*, MaBool32, MaResult> onSetLooping;
+    public delegate* unmanaged[Cdecl]<void*, MaBool32, MaResult> OnSetLooping;
 
     [NativeTypeName("ma_uint32")]
-    public uint flags;
+    public uint Flags;
 }

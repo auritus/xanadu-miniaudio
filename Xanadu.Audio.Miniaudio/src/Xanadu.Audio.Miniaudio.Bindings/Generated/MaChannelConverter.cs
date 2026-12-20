@@ -14,45 +14,45 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaChannelConverter
 {
     [NativeTypeName("ma_format")]
-    public MaFormat format;
+    public MaFormat Format;
 
     [NativeTypeName("ma_uint32")]
-    public uint channelsIn;
+    public uint ChannelsIn;
 
     [NativeTypeName("ma_uint32")]
-    public uint channelsOut;
+    public uint ChannelsOut;
 
     [NativeTypeName("ma_channel_mix_mode")]
-    public MaChannelMixMode mixingMode;
+    public MaChannelMixMode MixingMode;
 
     [NativeTypeName("ma_channel_conversion_path")]
-    public MaChannelConversionPath conversionPath;
+    public MaChannelConversionPath ConversionPath;
 
     [NativeTypeName("ma_channel *")]
-    public byte* pChannelMapIn;
+    public byte* PChannelMapIn;
 
     [NativeTypeName("ma_channel *")]
-    public byte* pChannelMapOut;
+    public byte* PChannelMapOut;
 
     [NativeTypeName("ma_uint8 *")]
-    public byte* pShuffleTable;
+    public byte* PShuffleTable;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L5571_C5")]
-    public _weights_e__Union weights;
+    public _Weights_e__Union Weights;
 
-    public void* _pHeap;
+    public void* PHeap;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 _ownsHeap;
+    public MaBool32 OwnsHeap;
 
     [StructLayout(LayoutKind.Explicit)]
-    public unsafe partial struct _weights_e__Union
+    public unsafe partial struct _Weights_e__Union
     {
         [FieldOffset(0)]
-        public float** f32;
+        public float** F32;
 
         [FieldOffset(0)]
         [NativeTypeName("ma_int32 **")]
-        public int** s16;
+        public int** S16;
     }
 }

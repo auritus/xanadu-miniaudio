@@ -12,20 +12,20 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaBiquadConfig
 {
     [NativeTypeName("ma_format")]
-    public MaFormat format;
+    public MaFormat Format;
 
     [NativeTypeName("ma_uint32")]
-    public uint channels;
+    public uint Channels;
 
-    public double b0;
+    public double B0;
 
-    public double b1;
+    public double B1;
 
-    public double b2;
+    public double B2;
 
-    public double a0;
+    public double A0;
 
-    public double a1;
+    public double A1;
 
-    public double a2;
+    public double A2;
 }

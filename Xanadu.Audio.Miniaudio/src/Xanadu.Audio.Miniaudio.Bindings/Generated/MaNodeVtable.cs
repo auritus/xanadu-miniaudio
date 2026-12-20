@@ -12,17 +12,17 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaNodeVtable
 {
     [NativeTypeName("void (*)(ma_node *, const float **, ma_uint32 *, float **, ma_uint32 *)")]
-    public delegate* unmanaged[Cdecl]<void*, float**, uint*, float**, uint*, void> onProcess;
+    public delegate* unmanaged[Cdecl]<void*, float**, uint*, float**, uint*, void> OnProcess;
 
     [NativeTypeName("ma_result (*)(ma_node *, ma_uint32, ma_uint32 *)")]
-    public delegate* unmanaged[Cdecl]<void*, uint, uint*, MaResult> onGetRequiredInputFrameCount;
+    public delegate* unmanaged[Cdecl]<void*, uint, uint*, MaResult> OnGetRequiredInputFrameCount;
 
     [NativeTypeName("ma_uint8")]
-    public byte inputBusCount;
+    public byte InputBusCount;
 
     [NativeTypeName("ma_uint8")]
-    public byte outputBusCount;
+    public byte OutputBusCount;
 
     [NativeTypeName("ma_uint32")]
-    public uint flags;
+    public uint Flags;
 }

@@ -15,9 +15,9 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaBiquadCoefficient
 {
     [FieldOffset(0)]
-    public float f32;
+    public float F32;
 
     [FieldOffset(0)]
     [NativeTypeName("ma_int32")]
-    public int s32;
+    public int S32;
 }

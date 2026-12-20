@@ -14,54 +14,54 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaResourceManagerDataBuffer
 {
     [NativeTypeName("ma_data_source_base")]
-    public MaDataSourceBase ds;
+    public MaDataSourceBase Ds;
 
     [NativeTypeName("ma_resource_manager *")]
-    public MaResourceManager* pResourceManager;
+    public MaResourceManager* PResourceManager;
 
     [NativeTypeName("ma_resource_manager_data_buffer_node *")]
-    public MaResourceManagerDataBufferNode* pNode;
+    public MaResourceManagerDataBufferNode* PNode;
 
     [NativeTypeName("ma_uint32")]
-    public uint flags;
+    public uint Flags;
 
     [NativeTypeName("ma_uint32")]
-    public uint executionCounter;
+    public uint ExecutionCounter;
 
     [NativeTypeName("ma_uint32")]
-    public uint executionPointer;
+    public uint ExecutionPointer;
 
     [NativeTypeName("ma_uint64")]
-    public ulong seekTargetInPCMFrames;
+    public ulong SeekTargetInPCMFrames;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 seekToCursorOnNextRead;
+    public MaBool32 SeekToCursorOnNextRead;
 
     [NativeTypeName("ma_result")]
-    public MaResult result;
+    public MaResult Result;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 isLooping;
+    public MaBool32 IsLooping;
 
     [NativeTypeName("ma_atomic_bool32")]
-    public MaAtomicBool32 isConnectorInitialized;
+    public MaAtomicBool32 IsConnectorInitialized;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L10459_C5")]
-    public _connector_e__Union connector;
+    public _Connector_e__Union Connector;
 
     [StructLayout(LayoutKind.Explicit)]
-    public partial struct _connector_e__Union
+    public partial struct _Connector_e__Union
     {
         [FieldOffset(0)]
         [NativeTypeName("ma_decoder")]
-        public MaDecoder decoder;
+        public MaDecoder Decoder;
 
         [FieldOffset(0)]
         [NativeTypeName("ma_audio_buffer")]
-        public MaAudioBuffer buffer;
+        public MaAudioBuffer Buffer;
 
         [FieldOffset(0)]
         [NativeTypeName("ma_paged_audio_buffer")]
-        public MaPagedAudioBuffer pagedBuffer;
+        public MaPagedAudioBuffer PagedBuffer;
     }
 }

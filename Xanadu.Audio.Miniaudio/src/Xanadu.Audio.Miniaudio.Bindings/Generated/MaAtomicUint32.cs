@@ -12,5 +12,5 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaAtomicUint32
 {
     [NativeTypeName("ma_uint32")]
-    public uint value;
+    public uint Value;
 }

@@ -12,210 +12,210 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaDeviceConfig
 {
     [NativeTypeName("ma_device_type")]
-    public MaDeviceType deviceType;
+    public MaDeviceType DeviceType;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRate;
+    public uint SampleRate;
 
     [NativeTypeName("ma_uint32")]
-    public uint periodSizeInFrames;
+    public uint PeriodSizeInFrames;
 
     [NativeTypeName("ma_uint32")]
-    public uint periodSizeInMilliseconds;
+    public uint PeriodSizeInMilliseconds;
 
     [NativeTypeName("ma_uint32")]
-    public uint periods;
+    public uint Periods;
 
     [NativeTypeName("ma_performance_profile")]
-    public MaPerformanceProfile performanceProfile;
+    public MaPerformanceProfile PerformanceProfile;
 
     [NativeTypeName("ma_bool8")]
-    public MaBool8 noPreSilencedOutputBuffer;
+    public MaBool8 NoPreSilencedOutputBuffer;
 
     [NativeTypeName("ma_bool8")]
-    public MaBool8 noClip;
+    public MaBool8 NoClip;
 
     [NativeTypeName("ma_bool8")]
-    public MaBool8 noDisableDenormals;
+    public MaBool8 NoDisableDenormals;
 
     [NativeTypeName("ma_bool8")]
-    public MaBool8 noFixedSizedCallback;
+    public MaBool8 NoFixedSizedCallback;
 
     [NativeTypeName("ma_device_data_proc")]
-    public delegate* unmanaged[Cdecl]<MaDevice*, void*, void*, uint, void> dataCallback;
+    public delegate* unmanaged[Cdecl]<MaDevice*, void*, void*, uint, void> DataCallback;
 
     [NativeTypeName("ma_device_notification_proc")]
-    public delegate* unmanaged[Cdecl]<MaDeviceNotification*, void> notificationCallback;
+    public delegate* unmanaged[Cdecl]<MaDeviceNotification*, void> NotificationCallback;
 
     [NativeTypeName("ma_stop_proc")]
-    public delegate* unmanaged[Cdecl]<MaDevice*, void> stopCallback;
+    public delegate* unmanaged[Cdecl]<MaDevice*, void> StopCallback;
 
-    public void* pUserData;
+    public void* PUserData;
 
     [NativeTypeName("ma_resampler_config")]
-    public MaResamplerConfig resampling;
+    public MaResamplerConfig Resampling;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L7119_C5")]
-    public _playback_e__Struct playback;
+    public _Playback_e__Struct Playback;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L7129_C5")]
-    public _capture_e__Struct capture;
+    public _Capture_e__Struct Capture;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L7140_C5")]
-    public _wasapi_e__Struct wasapi;
+    public _Wasapi_e__Struct Wasapi;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L7150_C5")]
-    public _alsa_e__Struct alsa;
+    public _Alsa_e__Struct Alsa;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L7157_C5")]
-    public _pulse_e__Struct pulse;
+    public _Pulse_e__Struct Pulse;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L7163_C5")]
-    public _coreaudio_e__Struct coreaudio;
+    public _Coreaudio_e__Struct Coreaudio;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L7167_C5")]
-    public _opensl_e__Struct opensl;
+    public _Opensl_e__Struct Opensl;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L7173_C5")]
-    public _aaudio_e__Struct aaudio;
+    public _Aaudio_e__Struct Aaudio;
 
-    public unsafe partial struct _playback_e__Struct
+    public unsafe partial struct _Playback_e__Struct
     {
         [NativeTypeName("const ma_device_id *")]
-        public MaDeviceId* pDeviceID;
+        public MaDeviceId* PDeviceID;
 
         [NativeTypeName("ma_format")]
-        public MaFormat format;
+        public MaFormat Format;
 
         [NativeTypeName("ma_uint32")]
-        public uint channels;
+        public uint Channels;
 
         [NativeTypeName("ma_channel *")]
-        public byte* pChannelMap;
+        public byte* PChannelMap;
 
         [NativeTypeName("ma_channel_mix_mode")]
-        public MaChannelMixMode channelMixMode;
+        public MaChannelMixMode ChannelMixMode;
 
         [NativeTypeName("ma_bool32")]
-        public MaBool32 calculateLFEFromSpatialChannels;
+        public MaBool32 CalculateLFEFromSpatialChannels;
 
         [NativeTypeName("ma_share_mode")]
-        public MaShareMode shareMode;
+        public MaShareMode ShareMode;
     }
 
-    public unsafe partial struct _capture_e__Struct
+    public unsafe partial struct _Capture_e__Struct
     {
         [NativeTypeName("const ma_device_id *")]
-        public MaDeviceId* pDeviceID;
+        public MaDeviceId* PDeviceID;
 
         [NativeTypeName("ma_format")]
-        public MaFormat format;
+        public MaFormat Format;
 
         [NativeTypeName("ma_uint32")]
-        public uint channels;
+        public uint Channels;
 
         [NativeTypeName("ma_channel *")]
-        public byte* pChannelMap;
+        public byte* PChannelMap;
 
         [NativeTypeName("ma_channel_mix_mode")]
-        public MaChannelMixMode channelMixMode;
+        public MaChannelMixMode ChannelMixMode;
 
         [NativeTypeName("ma_bool32")]
-        public MaBool32 calculateLFEFromSpatialChannels;
+        public MaBool32 CalculateLFEFromSpatialChannels;
 
         [NativeTypeName("ma_share_mode")]
-        public MaShareMode shareMode;
+        public MaShareMode ShareMode;
     }
 
-    public partial struct _wasapi_e__Struct
+    public partial struct _Wasapi_e__Struct
     {
         [NativeTypeName("ma_wasapi_usage")]
-        public MaWasapiUsage usage;
+        public MaWasapiUsage Usage;
 
         [NativeTypeName("ma_bool8")]
-        public MaBool8 noAutoConvertSRC;
+        public MaBool8 NoAutoConvertSRC;
 
         [NativeTypeName("ma_bool8")]
-        public MaBool8 noDefaultQualitySRC;
+        public MaBool8 NoDefaultQualitySRC;
 
         [NativeTypeName("ma_bool8")]
-        public MaBool8 noAutoStreamRouting;
+        public MaBool8 NoAutoStreamRouting;
 
         [NativeTypeName("ma_bool8")]
-        public MaBool8 noHardwareOffloading;
+        public MaBool8 NoHardwareOffloading;
 
         [NativeTypeName("ma_uint32")]
-        public uint loopbackProcessID;
+        public uint LoopbackProcessID;
 
         [NativeTypeName("ma_bool8")]
-        public MaBool8 loopbackProcessExclude;
+        public MaBool8 LoopbackProcessExclude;
     }
 
-    public partial struct _alsa_e__Struct
+    public partial struct _Alsa_e__Struct
     {
         [NativeTypeName("ma_bool32")]
-        public MaBool32 noMMap;
+        public MaBool32 NoMMap;
 
         [NativeTypeName("ma_bool32")]
-        public MaBool32 noAutoFormat;
+        public MaBool32 NoAutoFormat;
 
         [NativeTypeName("ma_bool32")]
-        public MaBool32 noAutoChannels;
+        public MaBool32 NoAutoChannels;
 
         [NativeTypeName("ma_bool32")]
-        public MaBool32 noAutoResample;
+        public MaBool32 NoAutoResample;
     }
 
-    public unsafe partial struct _pulse_e__Struct
+    public unsafe partial struct _Pulse_e__Struct
     {
         [NativeTypeName("const char *")]
-        public sbyte* pStreamNamePlayback;
+        public sbyte* PStreamNamePlayback;
 
         [NativeTypeName("const char *")]
-        public sbyte* pStreamNameCapture;
+        public sbyte* PStreamNameCapture;
 
-        public int channelMap;
+        public int ChannelMap;
     }
 
-    public partial struct _coreaudio_e__Struct
+    public partial struct _Coreaudio_e__Struct
     {
         [NativeTypeName("ma_bool32")]
-        public MaBool32 allowNominalSampleRateChange;
+        public MaBool32 AllowNominalSampleRateChange;
     }
 
-    public partial struct _opensl_e__Struct
+    public partial struct _Opensl_e__Struct
     {
         [NativeTypeName("ma_opensl_stream_type")]
-        public MaOpenslStreamType streamType;
+        public MaOpenslStreamType StreamType;
 
         [NativeTypeName("ma_opensl_recording_preset")]
-        public MaOpenslRecordingPreset recordingPreset;
+        public MaOpenslRecordingPreset RecordingPreset;
 
         [NativeTypeName("ma_bool32")]
-        public MaBool32 enableCompatibilityWorkarounds;
+        public MaBool32 EnableCompatibilityWorkarounds;
     }
 
-    public partial struct _aaudio_e__Struct
+    public partial struct _Aaudio_e__Struct
     {
         [NativeTypeName("ma_aaudio_usage")]
-        public MaAaudioUsage usage;
+        public MaAaudioUsage Usage;
 
         [NativeTypeName("ma_aaudio_content_type")]
-        public MaAaudioContentType contentType;
+        public MaAaudioContentType ContentType;
 
         [NativeTypeName("ma_aaudio_input_preset")]
-        public MaAaudioInputPreset inputPreset;
+        public MaAaudioInputPreset InputPreset;
 
         [NativeTypeName("ma_aaudio_allowed_capture_policy")]
-        public MaAaudioAllowedCapturePolicy allowedCapturePolicy;
+        public MaAaudioAllowedCapturePolicy AllowedCapturePolicy;
 
         [NativeTypeName("ma_bool32")]
-        public MaBool32 noAutoStartAfterReroute;
+        public MaBool32 NoAutoStartAfterReroute;
 
         [NativeTypeName("ma_bool32")]
-        public MaBool32 enableCompatibilityWorkarounds;
+        public MaBool32 EnableCompatibilityWorkarounds;
 
         [NativeTypeName("ma_bool32")]
-        public MaBool32 allowSetBufferCapacity;
+        public MaBool32 AllowSetBufferCapacity;
     }
 }

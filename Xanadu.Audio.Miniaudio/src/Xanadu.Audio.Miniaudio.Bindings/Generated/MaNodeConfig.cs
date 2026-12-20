@@ -12,20 +12,20 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaNodeConfig
 {
     [NativeTypeName("const ma_node_vtable *")]
-    public MaNodeVtable* vtable;
+    public MaNodeVtable* Vtable;
 
     [NativeTypeName("ma_node_state")]
-    public MaNodeState initialState;
+    public MaNodeState InitialState;
 
     [NativeTypeName("ma_uint32")]
-    public uint inputBusCount;
+    public uint InputBusCount;
 
     [NativeTypeName("ma_uint32")]
-    public uint outputBusCount;
+    public uint OutputBusCount;
 
     [NativeTypeName("const ma_uint32 *")]
-    public uint* pInputChannels;
+    public uint* PInputChannels;
 
     [NativeTypeName("const ma_uint32 *")]
-    public uint* pOutputChannels;
+    public uint* POutputChannels;
 }

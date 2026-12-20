@@ -14,63 +14,63 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaEngine
 {
     [NativeTypeName("ma_node_graph")]
-    public MaNodeGraph nodeGraph;
+    public MaNodeGraph NodeGraph;
 
     [NativeTypeName("ma_resource_manager *")]
-    public MaResourceManager* pResourceManager;
+    public MaResourceManager* PResourceManager;
 
     [NativeTypeName("ma_device *")]
-    public MaDevice* pDevice;
+    public MaDevice* PDevice;
 
     [NativeTypeName("ma_log *")]
-    public MaLog* pLog;
+    public MaLog* PLog;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRate;
+    public uint SampleRate;
 
     [NativeTypeName("ma_uint32")]
-    public uint listenerCount;
+    public uint ListenerCount;
 
     [NativeTypeName("ma_spatializer_listener[4]")]
-    public _listeners_e__FixedBuffer listeners;
+    public _Listeners_e__FixedBuffer Listeners;
 
     [NativeTypeName("ma_allocation_callbacks")]
-    public MaAllocationCallbacks allocationCallbacks;
+    public MaAllocationCallbacks AllocationCallbacks;
 
     [NativeTypeName("ma_bool8")]
-    public MaBool8 ownsResourceManager;
+    public MaBool8 OwnsResourceManager;
 
     [NativeTypeName("ma_bool8")]
-    public MaBool8 ownsDevice;
+    public MaBool8 OwnsDevice;
 
     [NativeTypeName("ma_spinlock")]
-    public uint inlinedSoundLock;
+    public uint InlinedSoundLock;
 
     [NativeTypeName("ma_sound_inlined *")]
-    public MaSoundInlined* pInlinedSoundHead;
+    public MaSoundInlined* PInlinedSoundHead;
 
     [NativeTypeName("ma_uint32")]
-    public uint inlinedSoundCount;
+    public uint InlinedSoundCount;
 
     [NativeTypeName("ma_uint32")]
-    public uint gainSmoothTimeInFrames;
+    public uint GainSmoothTimeInFrames;
 
     [NativeTypeName("ma_uint32")]
-    public uint defaultVolumeSmoothTimeInPCMFrames;
+    public uint DefaultVolumeSmoothTimeInPCMFrames;
 
     [NativeTypeName("ma_mono_expansion_mode")]
-    public MaMonoExpansionMode monoExpansionMode;
+    public MaMonoExpansionMode MonoExpansionMode;
 
     [NativeTypeName("ma_engine_process_proc")]
-    public delegate* unmanaged[Cdecl]<void*, float*, ulong, void> onProcess;
+    public delegate* unmanaged[Cdecl]<void*, float*, ulong, void> OnProcess;
 
-    public void* pProcessUserData;
+    public void* PProcessUserData;
 
     [NativeTypeName("ma_resampler_config")]
-    public MaResamplerConfig pitchResamplingConfig;
+    public MaResamplerConfig PitchResamplingConfig;
 
     [InlineArray(4)]
-    public partial struct _listeners_e__FixedBuffer
+    public partial struct _Listeners_e__FixedBuffer
     {
         public MaSpatializerListener e0;
     }

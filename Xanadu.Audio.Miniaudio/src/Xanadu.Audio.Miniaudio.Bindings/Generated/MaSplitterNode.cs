@@ -12,5 +12,5 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaSplitterNode
 {
     [NativeTypeName("ma_node_base")]
-    public MaNodeBase @base;
+    public MaNodeBase Base;
 }

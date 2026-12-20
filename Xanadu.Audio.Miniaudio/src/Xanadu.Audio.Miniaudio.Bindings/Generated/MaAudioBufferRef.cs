@@ -12,23 +12,23 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaAudioBufferRef
 {
     [NativeTypeName("ma_data_source_base")]
-    public MaDataSourceBase ds;
+    public MaDataSourceBase Ds;
 
     [NativeTypeName("ma_format")]
-    public MaFormat format;
+    public MaFormat Format;
 
     [NativeTypeName("ma_uint32")]
-    public uint channels;
+    public uint Channels;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRate;
+    public uint SampleRate;
 
     [NativeTypeName("ma_uint64")]
-    public ulong cursor;
+    public ulong Cursor;
 
     [NativeTypeName("ma_uint64")]
-    public ulong sizeInFrames;
+    public ulong SizeInFrames;
 
     [NativeTypeName("const void *")]
-    public void* pData;
+    public void* PData;
 }

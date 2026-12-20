@@ -12,43 +12,43 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaDataConverterConfig
 {
     [NativeTypeName("ma_format")]
-    public MaFormat formatIn;
+    public MaFormat FormatIn;
 
     [NativeTypeName("ma_format")]
-    public MaFormat formatOut;
+    public MaFormat FormatOut;
 
     [NativeTypeName("ma_uint32")]
-    public uint channelsIn;
+    public uint ChannelsIn;
 
     [NativeTypeName("ma_uint32")]
-    public uint channelsOut;
+    public uint ChannelsOut;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRateIn;
+    public uint SampleRateIn;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRateOut;
+    public uint SampleRateOut;
 
     [NativeTypeName("ma_channel *")]
-    public byte* pChannelMapIn;
+    public byte* PChannelMapIn;
 
     [NativeTypeName("ma_channel *")]
-    public byte* pChannelMapOut;
+    public byte* PChannelMapOut;
 
     [NativeTypeName("ma_dither_mode")]
-    public MaDitherMode ditherMode;
+    public MaDitherMode DitherMode;
 
     [NativeTypeName("ma_channel_mix_mode")]
-    public MaChannelMixMode channelMixMode;
+    public MaChannelMixMode ChannelMixMode;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 calculateLFEFromSpatialChannels;
+    public MaBool32 CalculateLFEFromSpatialChannels;
 
-    public float** ppChannelWeights;
+    public float** PpChannelWeights;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 allowDynamicSampleRate;
+    public MaBool32 AllowDynamicSampleRate;
 
     [NativeTypeName("ma_resampler_config")]
-    public MaResamplerConfig resampling;
+    public MaResamplerConfig Resampling;
 }

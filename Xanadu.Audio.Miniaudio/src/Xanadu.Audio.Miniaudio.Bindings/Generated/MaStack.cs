@@ -17,15 +17,15 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaStack
 {
     [NativeTypeName("size_t")]
-    public nuint offset;
+    public nuint Offset;
 
     [NativeTypeName("size_t")]
-    public nuint sizeInBytes;
+    public nuint SizeInBytes;
 
     [NativeTypeName("unsigned char[1]")]
-    public __data_e__FixedBuffer _data;
+    public _Data_e__FixedBuffer Data;
 
-    public partial struct __data_e__FixedBuffer
+    public partial struct _Data_e__FixedBuffer
     {
         public byte e0;
 

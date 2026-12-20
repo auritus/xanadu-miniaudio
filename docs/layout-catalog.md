@@ -17,7 +17,7 @@ arm64, iOS device and simulator):
   does. In C# they have no fields. They provide:
   - `SizeOf` and `AlignOf`: the native values on this platform.
   - `Alloc()` and `Free()`: zeroed, aligned native memory for one instance.
-  - A `ref` property per field whose type is the same everywhere: `device->pUserData`, `device->playback.channels`.
+  - A `ref` property per field whose type is the same everywhere: `device->PUserData`, `device->Playback.Channels`.
   - A pointer property per embedded opaque struct: `resourceManager->log`.
 
 Use opaque structs only through pointers, never by value. Backend-specific members (the anonymous unions) have no

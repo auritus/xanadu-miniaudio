@@ -93,9 +93,9 @@ public unsafe class ApiTests
         try
         {
             MaEngineConfig engineConfig = EngineConfigInit();
-            engineConfig.noDevice = true;
-            engineConfig.channels = Channels;
-            engineConfig.sampleRate = SampleRate;
+            engineConfig.NoDevice = true;
+            engineConfig.Channels = Channels;
+            engineConfig.SampleRate = SampleRate;
             EngineInit(in engineConfig, engine).ThrowIfFailed();
 
             MaWaveformConfig waveConfig = WaveformConfigInit(MaFormat.F32, Channels, SampleRate, MaWaveformType.Sine, 0.5, 440);
@@ -209,19 +209,19 @@ public unsafe class ApiTests
             ContextInit([MaBackend.Null], in contextConfig, context).ThrowIfFailed();
 
             MaDeviceConfig config = DeviceConfigInit(MaDeviceType.Playback);
-            config.playback.format = MaFormat.F32;
-            config.playback.channels = Channels;
-            config.sampleRate = SampleRate;
-            config.dataCallback = &OnData;
-            config.pUserData = userData;
+            config.Playback.Format = MaFormat.F32;
+            config.Playback.Channels = Channels;
+            config.SampleRate = SampleRate;
+            config.DataCallback = &OnData;
+            config.PUserData = userData;
             DeviceInit(context, in config, device).ThrowIfFailed();
 
             // Opaque accessors read the fields at native offsets.
-            Assert.Equal((nint)userData, (nint)device->pUserData);
-            Assert.Equal(SampleRate, device->sampleRate);
-            Assert.Equal(Channels, device->playback.channels);
-            Assert.Equal((nint)context, (nint)device->pContext);
-            Assert.False(device->noClip);
+            Assert.Equal((nint)userData, (nint)device->PUserData);
+            Assert.Equal(SampleRate, device->SampleRate);
+            Assert.Equal(Channels, device->Playback.Channels);
+            Assert.Equal((nint)context, (nint)device->PContext);
+            Assert.False(device->NoClip);
 
             DeviceStart(device).ThrowIfFailed();
             var deadline = DateTime.UtcNow.AddSeconds(5);
@@ -249,5 +249,5 @@ public unsafe class ApiTests
 
     [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
     private static void OnData(MaDevice* pDevice, void* pOutput, void* pInput, uint frameCount) =>
-        Interlocked.Add(ref MaUserData<PlaybackState>.FromNativePointer(pDevice->pUserData).FramesPlayed, frameCount);
+        Interlocked.Add(ref MaUserData<PlaybackState>.FromNativePointer(pDevice->PUserData).FramesPlayed, frameCount);
 }

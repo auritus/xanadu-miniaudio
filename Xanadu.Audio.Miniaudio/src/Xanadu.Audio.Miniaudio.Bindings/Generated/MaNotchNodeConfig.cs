@@ -12,8 +12,8 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaNotchNodeConfig
 {
     [NativeTypeName("ma_node_config")]
-    public MaNodeConfig nodeConfig;
+    public MaNodeConfig NodeConfig;
 
     [NativeTypeName("ma_notch_config")]
-    public MaNotch2Config notch;
+    public MaNotch2Config Notch;
 }

@@ -26,7 +26,8 @@ namespace Xanadu.Audio.Miniaudio.Generator.Commands;
 /// <list type="number">
 /// <item>
 /// ClangSharp runs for the primary target without renames. <see cref="NamingService"/> derives PascalCase names for
-/// types, enum members and functions (ma_engine to MaEngine, MA_SUCCESS to Success, ma_version to Version).
+/// types, enum members, functions and struct fields (ma_engine to MaEngine, MA_SUCCESS to Success, ma_version to
+/// Version, pUserData to PUserData).
 /// </item>
 /// <item>
 /// ClangSharp runs again with these renames. Portable structs are copied unchanged and get <c>Alloc</c> and
@@ -69,8 +70,8 @@ internal sealed class BindingsCommandHandler(
         var methodClassName = context.StaticMethodClassName.Value;
         var externs = methodClass.GetExternMethods();
         var overloads = new OverloadWriter(methodClassName, OverloadTable.Load(context.OverloadsFile), externs, GetEnumNames(primary));
-        var (structGenerators, layoutFields) = CreateStructGenerators(primary, structs);
-        var testDataWriter = new TestDataWriter(primary, structs.Portable);
+        var (structGenerators, layoutFields) = CreateStructGenerators(primary, structs, naming);
+        var testDataWriter = new TestDataWriter(primary, structs.Portable, naming);
 
         EnsureCatalogHas(catalog, testDataWriter.LayoutQueries.Concat(layoutFields.Select(field => field.Query)));
 
@@ -181,7 +182,8 @@ internal sealed class BindingsCommandHandler(
     /// <returns>The generators with their file names, and the <c>MaLayout</c> fields they read.</returns>
     private static (List<(string FileName, IFileGenerator Generator)> Generators, List<LayoutField> LayoutFields) CreateStructGenerators(
         ClangSharpOutput primary,
-        StructSets structs)
+        StructSets structs,
+        INamingService naming)
     {
         var generators = new List<(string FileName, IFileGenerator Generator)>();
         var layoutFields = new List<LayoutField>();
@@ -195,7 +197,7 @@ internal sealed class BindingsCommandHandler(
 
         foreach (var (name, opaqueType) in structs.Opaque.OrderBy(entry => entry.Key))
         {
-            var opaqueStruct = new OpaqueStructWriter(name, opaqueType, primary, opaqueNames);
+            var opaqueStruct = new OpaqueStructWriter(name, opaqueType, primary, opaqueNames, naming);
 
             generators.Add((name.Value + ".cs", opaqueStruct));
             layoutFields.AddRange(opaqueStruct.LayoutFields);

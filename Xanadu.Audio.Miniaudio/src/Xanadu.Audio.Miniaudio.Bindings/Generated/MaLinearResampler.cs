@@ -14,53 +14,53 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaLinearResampler
 {
     [NativeTypeName("ma_linear_resampler_config")]
-    public MaLinearResamplerConfig config;
+    public MaLinearResamplerConfig Config;
 
     [NativeTypeName("ma_uint32")]
-    public uint inAdvanceInt;
+    public uint InAdvanceInt;
 
     [NativeTypeName("ma_uint32")]
-    public uint inAdvanceFrac;
+    public uint InAdvanceFrac;
 
     [NativeTypeName("ma_uint32")]
-    public uint inTimeInt;
+    public uint InTimeInt;
 
     [NativeTypeName("ma_uint32")]
-    public uint inTimeFrac;
+    public uint InTimeFrac;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L5353_C5")]
-    public _x0_e__Union x0;
+    public _X0_e__Union X0;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L5358_C5")]
-    public _x1_e__Union x1;
+    public _X1_e__Union X1;
 
     [NativeTypeName("ma_lpf")]
-    public MaLpf lpf;
+    public MaLpf Lpf;
 
-    public void* _pHeap;
+    public void* PHeap;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 _ownsHeap;
+    public MaBool32 OwnsHeap;
 
     [StructLayout(LayoutKind.Explicit)]
-    public unsafe partial struct _x0_e__Union
+    public unsafe partial struct _X0_e__Union
     {
         [FieldOffset(0)]
-        public float* f32;
+        public float* F32;
 
         [FieldOffset(0)]
         [NativeTypeName("ma_int16 *")]
-        public short* s16;
+        public short* S16;
     }
 
     [StructLayout(LayoutKind.Explicit)]
-    public unsafe partial struct _x1_e__Union
+    public unsafe partial struct _X1_e__Union
     {
         [FieldOffset(0)]
-        public float* f32;
+        public float* F32;
 
         [FieldOffset(0)]
         [NativeTypeName("ma_int16 *")]
-        public short* s16;
+        public short* S16;
     }
 }

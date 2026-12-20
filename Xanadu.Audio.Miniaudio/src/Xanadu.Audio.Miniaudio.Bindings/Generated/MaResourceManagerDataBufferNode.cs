@@ -12,32 +12,32 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaResourceManagerDataBufferNode
 {
     [NativeTypeName("ma_uint32")]
-    public uint hashedName32;
+    public uint HashedName32;
 
     [NativeTypeName("ma_uint32")]
-    public uint refCount;
+    public uint RefCount;
 
     [NativeTypeName("ma_result")]
-    public MaResult result;
+    public MaResult Result;
 
     [NativeTypeName("ma_uint32")]
-    public uint executionCounter;
+    public uint ExecutionCounter;
 
     [NativeTypeName("ma_uint32")]
-    public uint executionPointer;
+    public uint ExecutionPointer;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 isDataOwnedByResourceManager;
+    public MaBool32 IsDataOwnedByResourceManager;
 
     [NativeTypeName("ma_resource_manager_data_supply")]
-    public MaResourceManagerDataSupply data;
+    public MaResourceManagerDataSupply Data;
 
     [NativeTypeName("ma_resource_manager_data_buffer_node *")]
-    public MaResourceManagerDataBufferNode* pParent;
+    public MaResourceManagerDataBufferNode* PParent;
 
     [NativeTypeName("ma_resource_manager_data_buffer_node *")]
-    public MaResourceManagerDataBufferNode* pChildLo;
+    public MaResourceManagerDataBufferNode* PChildLo;
 
     [NativeTypeName("ma_resource_manager_data_buffer_node *")]
-    public MaResourceManagerDataBufferNode* pChildHi;
+    public MaResourceManagerDataBufferNode* PChildHi;
 }

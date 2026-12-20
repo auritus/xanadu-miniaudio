@@ -38,97 +38,97 @@ public unsafe partial struct MaContext
     public static void Free(MaContext* p) => NativeMemory.AlignedFree(p);
 
     /// <summary>Native type <c>ma_backend_callbacks</c>.</summary>
-    public ref MaBackendCallbacks callbacks
+    public ref MaBackendCallbacks Callbacks
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaBackendCallbacks*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaContext__callbacks);
     }
 
     /// <summary>Native type <c>ma_backend</c>.</summary>
-    public ref MaBackend backend
+    public ref MaBackend Backend
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaBackend*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaContext__backend);
     }
 
     /// <summary>Native type <c>ma_log *</c>.</summary>
-    public ref MaLog* pLog
+    public ref MaLog* PLog
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaLog**)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaContext__pLog);
     }
 
     /// <summary>Native type <c>ma_log</c>.</summary>
-    public MaLog* log
+    public MaLog* Log
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => (MaLog*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaContext__log);
     }
 
     /// <summary>Native type <c>ma_thread_priority</c>.</summary>
-    public ref MaThreadPriority threadPriority
+    public ref MaThreadPriority ThreadPriority
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaThreadPriority*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaContext__threadPriority);
     }
 
     /// <summary>Native type <c>size_t</c>.</summary>
-    public ref nuint threadStackSize
+    public ref nuint ThreadStackSize
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(nuint*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaContext__threadStackSize);
     }
 
-    public ref void* pUserData
+    public ref void* PUserData
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(void**)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaContext__pUserData);
     }
 
     /// <summary>Native type <c>ma_allocation_callbacks</c>.</summary>
-    public ref MaAllocationCallbacks allocationCallbacks
+    public ref MaAllocationCallbacks AllocationCallbacks
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaAllocationCallbacks*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaContext__allocationCallbacks);
     }
 
     /// <summary>Native type <c>ma_mutex</c>.</summary>
-    public MaMutex* deviceEnumLock
+    public MaMutex* DeviceEnumLock
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => (MaMutex*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaContext__deviceEnumLock);
     }
 
     /// <summary>Native type <c>ma_mutex</c>.</summary>
-    public MaMutex* deviceInfoLock
+    public MaMutex* DeviceInfoLock
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => (MaMutex*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaContext__deviceInfoLock);
     }
 
     /// <summary>Native type <c>ma_uint32</c>.</summary>
-    public ref uint deviceInfoCapacity
+    public ref uint DeviceInfoCapacity
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(uint*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaContext__deviceInfoCapacity);
     }
 
     /// <summary>Native type <c>ma_uint32</c>.</summary>
-    public ref uint playbackDeviceInfoCount
+    public ref uint PlaybackDeviceInfoCount
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(uint*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaContext__playbackDeviceInfoCount);
     }
 
     /// <summary>Native type <c>ma_uint32</c>.</summary>
-    public ref uint captureDeviceInfoCount
+    public ref uint CaptureDeviceInfoCount
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(uint*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaContext__captureDeviceInfoCount);
     }
 
     /// <summary>Native type <c>ma_device_info *</c>.</summary>
-    public ref MaDeviceInfo* pDeviceInfos
+    public ref MaDeviceInfo* PDeviceInfos
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaDeviceInfo**)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaContext__pDeviceInfos);

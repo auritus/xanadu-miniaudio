@@ -12,5 +12,5 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaLcg
 {
     [NativeTypeName("ma_uint32")]
-    public uint state;
+    public uint State;
 }

@@ -16,8 +16,8 @@ public partial struct MaTimer
 {
     [FieldOffset(0)]
     [NativeTypeName("ma_int64")]
-    public long counter;
+    public long Counter;
 
     [FieldOffset(0)]
-    public double counterD;
+    public double CounterD;
 }

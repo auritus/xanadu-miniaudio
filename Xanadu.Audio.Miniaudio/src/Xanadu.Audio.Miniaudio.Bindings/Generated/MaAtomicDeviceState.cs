@@ -12,5 +12,5 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaAtomicDeviceState
 {
     [NativeTypeName("ma_device_state")]
-    public MaDeviceState value;
+    public MaDeviceState Value;
 }

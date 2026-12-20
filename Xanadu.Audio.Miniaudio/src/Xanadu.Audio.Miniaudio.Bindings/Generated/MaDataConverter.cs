@@ -12,52 +12,52 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaDataConverter
 {
     [NativeTypeName("ma_format")]
-    public MaFormat formatIn;
+    public MaFormat FormatIn;
 
     [NativeTypeName("ma_format")]
-    public MaFormat formatOut;
+    public MaFormat FormatOut;
 
     [NativeTypeName("ma_uint32")]
-    public uint channelsIn;
+    public uint ChannelsIn;
 
     [NativeTypeName("ma_uint32")]
-    public uint channelsOut;
+    public uint ChannelsOut;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRateIn;
+    public uint SampleRateIn;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRateOut;
+    public uint SampleRateOut;
 
     [NativeTypeName("ma_dither_mode")]
-    public MaDitherMode ditherMode;
+    public MaDitherMode DitherMode;
 
     [NativeTypeName("ma_data_converter_execution_path")]
-    public MaDataConverterExecutionPath executionPath;
+    public MaDataConverterExecutionPath ExecutionPath;
 
     [NativeTypeName("ma_channel_converter")]
-    public MaChannelConverter channelConverter;
+    public MaChannelConverter ChannelConverter;
 
     [NativeTypeName("ma_resampler")]
-    public MaResampler resampler;
+    public MaResampler Resampler;
 
     [NativeTypeName("ma_bool8")]
-    public MaBool8 hasPreFormatConversion;
+    public MaBool8 HasPreFormatConversion;
 
     [NativeTypeName("ma_bool8")]
-    public MaBool8 hasPostFormatConversion;
+    public MaBool8 HasPostFormatConversion;
 
     [NativeTypeName("ma_bool8")]
-    public MaBool8 hasChannelConverter;
+    public MaBool8 HasChannelConverter;
 
     [NativeTypeName("ma_bool8")]
-    public MaBool8 hasResampler;
+    public MaBool8 HasResampler;
 
     [NativeTypeName("ma_bool8")]
-    public MaBool8 isPassthrough;
+    public MaBool8 IsPassthrough;
 
     [NativeTypeName("ma_bool8")]
-    public MaBool8 _ownsHeap;
+    public MaBool8 OwnsHeap;
 
-    public void* _pHeap;
+    public void* PHeap;
 }

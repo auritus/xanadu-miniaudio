@@ -45,17 +45,17 @@ Low-level output with an own data callback:
 ```csharp
 MaDevice* device = MaDevice.Alloc();               // native size, also for opaque structs
 MaDeviceConfig config = DeviceConfigInit(MaDeviceType.Playback);
-config.playback.format = MaFormat.F32;
-config.dataCallback = &OnData;
+config.Playback.Format = MaFormat.F32;
+config.DataCallback = &OnData;
 using var userData = new MaUserData<State>(state);        // dispose after DeviceUninit
-config.pUserData = userData;
+config.PUserData = userData;
 DeviceInit(null, in config, device).ThrowIfFailed();
 DeviceStart(device).ThrowIfFailed();
 
 [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
 static void OnData(MaDevice* pDevice, void* pOutput, void* pInput, uint frameCount)
 {
-    var state = MaUserData<State>.FromNativePointer(pDevice->pUserData);   // no allocation on the audio thread
+    var state = MaUserData<State>.FromNativePointer(pDevice->PUserData);   // no allocation on the audio thread
     // write frameCount frames to pOutput
 }
 ```

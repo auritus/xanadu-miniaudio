@@ -12,19 +12,19 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaBpf
 {
     [NativeTypeName("ma_format")]
-    public MaFormat format;
+    public MaFormat Format;
 
     [NativeTypeName("ma_uint32")]
-    public uint channels;
+    public uint Channels;
 
     [NativeTypeName("ma_uint32")]
-    public uint bpf2Count;
+    public uint Bpf2Count;
 
     [NativeTypeName("ma_bpf2 *")]
-    public MaBpf2* pBPF2;
+    public MaBpf2* PBPF2;
 
-    public void* _pHeap;
+    public void* PHeap;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 _ownsHeap;
+    public MaBool32 OwnsHeap;
 }

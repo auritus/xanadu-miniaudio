@@ -12,37 +12,37 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaNodeOutputBus
 {
     [NativeTypeName("ma_node *")]
-    public void* pNode;
+    public void* PNode;
 
     [NativeTypeName("ma_uint8")]
-    public byte outputBusIndex;
+    public byte OutputBusIndex;
 
     [NativeTypeName("ma_uint8")]
-    public byte channels;
+    public byte Channels;
 
     [NativeTypeName("ma_uint8")]
-    public byte inputNodeInputBusIndex;
+    public byte InputNodeInputBusIndex;
 
     [NativeTypeName("ma_uint32")]
-    public uint flags;
+    public uint Flags;
 
     [NativeTypeName("ma_uint32")]
-    public uint refCount;
+    public uint RefCount;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 isAttached;
+    public MaBool32 IsAttached;
 
     [NativeTypeName("ma_spinlock")]
-    public uint @lock;
+    public uint Lock;
 
-    public float volume;
-
-    [NativeTypeName("ma_node_output_bus *")]
-    public MaNodeOutputBus* pNext;
+    public float Volume;
 
     [NativeTypeName("ma_node_output_bus *")]
-    public MaNodeOutputBus* pPrev;
+    public MaNodeOutputBus* PNext;
+
+    [NativeTypeName("ma_node_output_bus *")]
+    public MaNodeOutputBus* PPrev;
 
     [NativeTypeName("ma_node *")]
-    public void* pInputNode;
+    public void* PInputNode;
 }

@@ -12,5 +12,5 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaLoshelf2
 {
     [NativeTypeName("ma_biquad")]
-    public MaBiquad bq;
+    public MaBiquad Bq;
 }

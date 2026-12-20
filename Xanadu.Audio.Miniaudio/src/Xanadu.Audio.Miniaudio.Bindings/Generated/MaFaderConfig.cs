@@ -12,11 +12,11 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaFaderConfig
 {
     [NativeTypeName("ma_format")]
-    public MaFormat format;
+    public MaFormat Format;
 
     [NativeTypeName("ma_uint32")]
-    public uint channels;
+    public uint Channels;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRate;
+    public uint SampleRate;
 }

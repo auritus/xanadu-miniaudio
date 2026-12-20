@@ -12,5 +12,5 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaDuplexRb
 {
     [NativeTypeName("ma_pcm_rb")]
-    public MaPcmRb rb;
+    public MaPcmRb Rb;
 }

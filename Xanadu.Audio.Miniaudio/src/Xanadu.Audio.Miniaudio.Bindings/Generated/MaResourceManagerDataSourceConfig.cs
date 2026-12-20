@@ -12,32 +12,32 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaResourceManagerDataSourceConfig
 {
     [NativeTypeName("const char *")]
-    public sbyte* pFilePath;
+    public sbyte* PFilePath;
 
     [NativeTypeName("const wchar_t *")]
-    public MaWchar* pFilePathW;
+    public MaWchar* PFilePathW;
 
     [NativeTypeName("const ma_resource_manager_pipeline_notifications *")]
-    public MaResourceManagerPipelineNotifications* pNotifications;
+    public MaResourceManagerPipelineNotifications* PNotifications;
 
     [NativeTypeName("ma_uint64")]
-    public ulong initialSeekPointInPCMFrames;
+    public ulong InitialSeekPointInPCMFrames;
 
     [NativeTypeName("ma_uint64")]
-    public ulong rangeBegInPCMFrames;
+    public ulong RangeBegInPCMFrames;
 
     [NativeTypeName("ma_uint64")]
-    public ulong rangeEndInPCMFrames;
+    public ulong RangeEndInPCMFrames;
 
     [NativeTypeName("ma_uint64")]
-    public ulong loopPointBegInPCMFrames;
+    public ulong LoopPointBegInPCMFrames;
 
     [NativeTypeName("ma_uint64")]
-    public ulong loopPointEndInPCMFrames;
+    public ulong LoopPointEndInPCMFrames;
 
     [NativeTypeName("ma_uint32")]
-    public uint flags;
+    public uint Flags;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 isLooping;
+    public MaBool32 IsLooping;
 }

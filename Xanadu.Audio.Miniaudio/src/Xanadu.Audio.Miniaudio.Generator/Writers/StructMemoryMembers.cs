@@ -4,6 +4,7 @@
 // MIT License (see LICENSE file for details)
 // --------------------------------------------------------------------------------
 
+using System.Collections.Generic;
 using System.IO;
 
 namespace Xanadu.Audio.Miniaudio.Generator.Writers;
@@ -14,6 +15,11 @@ namespace Xanadu.Audio.Miniaudio.Generator.Writers;
 /// </summary>
 internal static class StructMemoryMembers
 {
+    /// <summary>
+    /// Gets the names of the members, which no field of a struct may have.
+    /// </summary>
+    public static IReadOnlyList<string> Names { get; } = ["SizeOf", "AlignOf", "Alloc", "Free"];
+
     /// <summary>
     /// Writes the members, indented for the body of the struct.
     /// </summary>

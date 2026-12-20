@@ -64,8 +64,137 @@ public class NamingServiceTests
     {
         var naming = Create();
 
-        Assert.Equal(new CSharpName("pUserData"), naming.GetCSharpName(new CName("pUserData")));
-        Assert.Equal(new CName("pUserData"), naming.GetCName(new CSharpName("pUserData")));
+        Assert.Equal(new CSharpName("MA_VERSION_MAJOR"), naming.GetCSharpName(new CName("MA_VERSION_MAJOR")));
+        Assert.Equal(new CName("MA_VERSION_MAJOR"), naming.GetCName(new CSharpName("MA_VERSION_MAJOR")));
+    }
+
+    [Fact]
+    public void FieldsBecomePascalCaseByQualifiedName()
+    {
+        var naming = Create(types:
+        [
+            "public struct ma_device_config { public void* pUserData; public uint channelsIn; }",
+            "public struct ma_decoder { public void* _pHeap; public int @lock; }",
+        ]);
+        var config = new CName("ma_device_config");
+        var decoder = new CName("ma_decoder");
+
+        Assert.Equal(new CSharpName("PUserData"), naming.GetCSharpName(new CName("ma_device_config.pUserData")));
+        Assert.Equal(new CSharpName("ChannelsIn"), naming.GetFieldCSharpName(config, new CName("channelsIn")));
+        Assert.Equal(new CSharpName("PHeap"), naming.GetFieldCSharpName(decoder, new CName("_pHeap")));
+        Assert.Equal(new CSharpName("Lock"), naming.GetFieldCSharpName(decoder, new CName("lock")));
+        Assert.Equal(new CName("_pHeap"), naming.GetFieldCName(decoder, new CSharpName("PHeap")));
+        // A parameter with the name of a field keeps it: the field is renamed by its qualified name only.
+        Assert.False(naming.CNameToCSharpNameMap.ContainsKey(new CName("pUserData")));
+    }
+
+    [Fact]
+    public void FieldsOfAnonymousRecordsAreRenamedThroughTheRecordName()
+    {
+        var naming = Create(types:
+        [
+            """
+            public struct ma_device
+            {
+                [NativeTypeName("__AnonymousRecord_miniaudio_L10_C5")]
+                public _playback_e__Struct playback;
+
+                [NativeTypeName("__AnonymousRecord_miniaudio_L20_C5")]
+                public _Anonymous_e__Union Anonymous;
+
+                public partial struct _playback_e__Struct
+                {
+                    public uint channels;
+                }
+
+                public partial struct _Anonymous_e__Union
+                {
+                    public int wasapi;
+                }
+            }
+            """,
+        ]);
+
+        Assert.Equal(new CSharpName("Playback"), naming.GetCSharpName(new CName("ma_device.playback")));
+        Assert.Equal(
+            new CSharpName("Channels"),
+            naming.GetCSharpName(new CName("ma_device.__AnonymousRecord_miniaudio_L10_C5.channels")));
+        Assert.Equal(
+            new CSharpName("Wasapi"),
+            naming.GetCSharpName(new CName("ma_device.__AnonymousRecord_miniaudio_L20_C5.wasapi")));
+        // ClangSharp's own member for the unnamed union keeps its name.
+        Assert.False(naming.CNameToCSharpNameMap.ContainsKey(new CName("ma_device.Anonymous")));
+    }
+
+    [Fact]
+    public void FieldsOfAnonymousRecordArraysAreRenamedThroughTheRecordName()
+    {
+        var naming = Create(types:
+        [
+            """
+            public struct ma_device_info
+            {
+                [NativeTypeName("struct (anonymous struct at externals/miniaudio/miniaudio.h:7093:5)[64]")]
+                public _nativeDataFormats_e__FixedBuffer nativeDataFormats;
+
+                public partial struct _nativeDataFormats_e__Struct
+                {
+                    public uint sampleRate;
+                }
+
+                public partial struct _nativeDataFormats_e__FixedBuffer
+                {
+                    public _nativeDataFormats_e__Struct e0;
+                }
+            }
+            """,
+        ]);
+
+        Assert.Equal(new CSharpName("NativeDataFormats"), naming.GetCSharpName(new CName("ma_device_info.nativeDataFormats")));
+        Assert.Equal(
+            new CSharpName("SampleRate"),
+            naming.GetCSharpName(new CName("ma_device_info.__AnonymousRecord_miniaudio_L7093_C5.sampleRate")));
+    }
+
+    [Fact]
+    public void FieldsThatClashAfterRenamingAreReported()
+    {
+        var e = Assert.Throws<GeneratorException>(() => Create(types:
+        [
+            "public struct ma_foo { public void* pHeap; public void* _pHeap; }",
+            "public struct ma_bar { public int free; }",
+            "public struct ma_baz { public int maBaz; }",
+        ]));
+
+        Assert.Contains("ma_foo._pHeap and ma_foo.pHeap both become PHeap.", e.Message);
+        Assert.Contains("ma_bar.free and a generated member both become Free.", e.Message);
+        Assert.Contains("ma_baz.maBaz and the struct name both become MaBaz.", e.Message);
+    }
+
+    [Fact]
+    public void PromotedFieldsClashWithTheFieldsOfTheOuterStruct()
+    {
+        var e = Assert.Throws<GeneratorException>(() => Create(types:
+        [
+            """
+            public struct ma_foo
+            {
+                public int format;
+
+                [NativeTypeName("__AnonymousRecord_miniaudio_L10_C5")]
+                public _Anonymous_e__Union Anonymous;
+
+                public partial struct _Anonymous_e__Union
+                {
+                    public int _format;
+                }
+            }
+            """,
+        ]));
+
+        Assert.Contains(
+            "ma_foo.__AnonymousRecord_miniaudio_L10_C5._format and ma_foo.format both become Format.",
+            e.Message);
     }
 
     [Fact]

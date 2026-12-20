@@ -17,132 +17,132 @@ public partial struct MaDeviceId
 {
     [FieldOffset(0)]
     [NativeTypeName("ma_wchar_win32[64]")]
-    public _wasapi_e__FixedBuffer wasapi;
+    public _Wasapi_e__FixedBuffer Wasapi;
 
     [FieldOffset(0)]
     [NativeTypeName("ma_uint8[16]")]
-    public _dsound_e__FixedBuffer dsound;
+    public _Dsound_e__FixedBuffer Dsound;
 
     [FieldOffset(0)]
     [NativeTypeName("ma_uint32")]
-    public uint winmm;
+    public uint Winmm;
 
     [FieldOffset(0)]
     [NativeTypeName("char[256]")]
-    public _alsa_e__FixedBuffer alsa;
+    public _Alsa_e__FixedBuffer Alsa;
 
     [FieldOffset(0)]
     [NativeTypeName("char[256]")]
-    public _pulse_e__FixedBuffer pulse;
+    public _Pulse_e__FixedBuffer Pulse;
 
     [FieldOffset(0)]
-    public int jack;
-
-    [FieldOffset(0)]
-    [NativeTypeName("char[256]")]
-    public _coreaudio_e__FixedBuffer coreaudio;
+    public int Jack;
 
     [FieldOffset(0)]
     [NativeTypeName("char[256]")]
-    public _sndio_e__FixedBuffer sndio;
+    public _Coreaudio_e__FixedBuffer Coreaudio;
 
     [FieldOffset(0)]
     [NativeTypeName("char[256]")]
-    public _audio4_e__FixedBuffer audio4;
+    public _Sndio_e__FixedBuffer Sndio;
+
+    [FieldOffset(0)]
+    [NativeTypeName("char[256]")]
+    public _Audio4_e__FixedBuffer Audio4;
 
     [FieldOffset(0)]
     [NativeTypeName("char[64]")]
-    public _oss_e__FixedBuffer oss;
+    public _Oss_e__FixedBuffer Oss;
 
     [FieldOffset(0)]
     [NativeTypeName("ma_int32")]
-    public int aaudio;
+    public int Aaudio;
 
     [FieldOffset(0)]
     [NativeTypeName("ma_uint32")]
-    public uint opensl;
+    public uint Opensl;
 
     [FieldOffset(0)]
     [NativeTypeName("char[32]")]
-    public _webaudio_e__FixedBuffer webaudio;
+    public _Webaudio_e__FixedBuffer Webaudio;
 
     [FieldOffset(0)]
     [NativeTypeName("__AnonymousRecord_miniaudio_L7063_C5")]
-    public _custom_e__Union custom;
+    public _Custom_e__Union Custom;
 
     [FieldOffset(0)]
-    public int nullbackend;
+    public int Nullbackend;
 
     [StructLayout(LayoutKind.Explicit)]
-    public unsafe partial struct _custom_e__Union
+    public unsafe partial struct _Custom_e__Union
     {
         [FieldOffset(0)]
-        public int i;
+        public int I;
 
         [FieldOffset(0)]
         [NativeTypeName("char[256]")]
-        public _s_e__FixedBuffer s;
+        public _S_e__FixedBuffer S;
 
         [FieldOffset(0)]
-        public void* p;
+        public void* P;
 
         [InlineArray(256)]
-        public partial struct _s_e__FixedBuffer
+        public partial struct _S_e__FixedBuffer
         {
             public sbyte e0;
         }
     }
 
     [InlineArray(64)]
-    public partial struct _wasapi_e__FixedBuffer
+    public partial struct _Wasapi_e__FixedBuffer
     {
         public ushort e0;
     }
 
     [InlineArray(16)]
-    public partial struct _dsound_e__FixedBuffer
+    public partial struct _Dsound_e__FixedBuffer
     {
         public byte e0;
     }
 
     [InlineArray(256)]
-    public partial struct _alsa_e__FixedBuffer
+    public partial struct _Alsa_e__FixedBuffer
     {
         public sbyte e0;
     }
 
     [InlineArray(256)]
-    public partial struct _pulse_e__FixedBuffer
+    public partial struct _Pulse_e__FixedBuffer
     {
         public sbyte e0;
     }
 
     [InlineArray(256)]
-    public partial struct _coreaudio_e__FixedBuffer
+    public partial struct _Coreaudio_e__FixedBuffer
     {
         public sbyte e0;
     }
 
     [InlineArray(256)]
-    public partial struct _sndio_e__FixedBuffer
+    public partial struct _Sndio_e__FixedBuffer
     {
         public sbyte e0;
     }
 
     [InlineArray(256)]
-    public partial struct _audio4_e__FixedBuffer
+    public partial struct _Audio4_e__FixedBuffer
     {
         public sbyte e0;
     }
 
     [InlineArray(64)]
-    public partial struct _oss_e__FixedBuffer
+    public partial struct _Oss_e__FixedBuffer
     {
         public sbyte e0;
     }
 
     [InlineArray(32)]
-    public partial struct _webaudio_e__FixedBuffer
+    public partial struct _Webaudio_e__FixedBuffer
     {
         public sbyte e0;
     }

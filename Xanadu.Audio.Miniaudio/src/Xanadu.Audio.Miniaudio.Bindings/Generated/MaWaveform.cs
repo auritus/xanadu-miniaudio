@@ -12,12 +12,12 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaWaveform
 {
     [NativeTypeName("ma_data_source_base")]
-    public MaDataSourceBase ds;
+    public MaDataSourceBase Ds;
 
     [NativeTypeName("ma_waveform_config")]
-    public MaWaveformConfig config;
+    public MaWaveformConfig Config;
 
-    public double advance;
+    public double Advance;
 
-    public double time;
+    public double Time;
 }

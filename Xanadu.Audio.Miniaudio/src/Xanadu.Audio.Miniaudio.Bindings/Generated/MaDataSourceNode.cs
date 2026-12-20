@@ -12,8 +12,8 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaDataSourceNode
 {
     [NativeTypeName("ma_node_base")]
-    public MaNodeBase @base;
+    public MaNodeBase Base;
 
     [NativeTypeName("ma_data_source *")]
-    public void* pDataSource;
+    public void* PDataSource;
 }

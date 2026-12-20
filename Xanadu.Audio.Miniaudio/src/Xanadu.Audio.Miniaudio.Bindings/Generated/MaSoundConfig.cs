@@ -12,64 +12,64 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaSoundConfig
 {
     [NativeTypeName("const char *")]
-    public sbyte* pFilePath;
+    public sbyte* PFilePath;
 
     [NativeTypeName("const wchar_t *")]
-    public MaWchar* pFilePathW;
+    public MaWchar* PFilePathW;
 
     [NativeTypeName("ma_data_source *")]
-    public void* pDataSource;
+    public void* PDataSource;
 
     [NativeTypeName("ma_node *")]
-    public void* pInitialAttachment;
+    public void* PInitialAttachment;
 
     [NativeTypeName("ma_uint32")]
-    public uint initialAttachmentInputBusIndex;
+    public uint InitialAttachmentInputBusIndex;
 
     [NativeTypeName("ma_uint32")]
-    public uint channelsIn;
+    public uint ChannelsIn;
 
     [NativeTypeName("ma_uint32")]
-    public uint channelsOut;
+    public uint ChannelsOut;
 
     [NativeTypeName("ma_mono_expansion_mode")]
-    public MaMonoExpansionMode monoExpansionMode;
+    public MaMonoExpansionMode MonoExpansionMode;
 
     [NativeTypeName("ma_uint32")]
-    public uint flags;
+    public uint Flags;
 
     [NativeTypeName("ma_uint32")]
-    public uint volumeSmoothTimeInPCMFrames;
+    public uint VolumeSmoothTimeInPCMFrames;
 
     [NativeTypeName("ma_uint64")]
-    public ulong initialSeekPointInPCMFrames;
+    public ulong InitialSeekPointInPCMFrames;
 
     [NativeTypeName("ma_uint64")]
-    public ulong rangeBegInPCMFrames;
+    public ulong RangeBegInPCMFrames;
 
     [NativeTypeName("ma_uint64")]
-    public ulong rangeEndInPCMFrames;
+    public ulong RangeEndInPCMFrames;
 
     [NativeTypeName("ma_uint64")]
-    public ulong loopPointBegInPCMFrames;
+    public ulong LoopPointBegInPCMFrames;
 
     [NativeTypeName("ma_uint64")]
-    public ulong loopPointEndInPCMFrames;
+    public ulong LoopPointEndInPCMFrames;
 
     [NativeTypeName("ma_sound_end_proc")]
-    public delegate* unmanaged[Cdecl]<void*, MaSound*, void> endCallback;
+    public delegate* unmanaged[Cdecl]<void*, MaSound*, void> EndCallback;
 
-    public void* pEndCallbackUserData;
+    public void* PEndCallbackUserData;
 
     [NativeTypeName("ma_resampler_config")]
-    public MaResamplerConfig pitchResampling;
+    public MaResamplerConfig PitchResampling;
 
     [NativeTypeName("ma_resource_manager_pipeline_notifications")]
-    public MaResourceManagerPipelineNotifications initNotifications;
+    public MaResourceManagerPipelineNotifications InitNotifications;
 
     [NativeTypeName("ma_fence *")]
-    public MaFence* pDoneFence;
+    public MaFence* PDoneFence;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 isLooping;
+    public MaBool32 IsLooping;
 }

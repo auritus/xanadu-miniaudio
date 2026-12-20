@@ -12,17 +12,17 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaEncoderConfig
 {
     [NativeTypeName("ma_encoding_format")]
-    public MaEncodingFormat encodingFormat;
+    public MaEncodingFormat EncodingFormat;
 
     [NativeTypeName("ma_format")]
-    public MaFormat format;
+    public MaFormat Format;
 
     [NativeTypeName("ma_uint32")]
-    public uint channels;
+    public uint Channels;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRate;
+    public uint SampleRate;
 
     [NativeTypeName("ma_allocation_callbacks")]
-    public MaAllocationCallbacks allocationCallbacks;
+    public MaAllocationCallbacks AllocationCallbacks;
 }

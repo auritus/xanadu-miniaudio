@@ -12,19 +12,19 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaLpf1
 {
     [NativeTypeName("ma_format")]
-    public MaFormat format;
+    public MaFormat Format;
 
     [NativeTypeName("ma_uint32")]
-    public uint channels;
+    public uint Channels;
 
     [NativeTypeName("ma_biquad_coefficient")]
-    public MaBiquadCoefficient a;
+    public MaBiquadCoefficient A;
 
     [NativeTypeName("ma_biquad_coefficient *")]
-    public MaBiquadCoefficient* pR1;
+    public MaBiquadCoefficient* PR1;
 
-    public void* _pHeap;
+    public void* PHeap;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 _ownsHeap;
+    public MaBool32 OwnsHeap;
 }

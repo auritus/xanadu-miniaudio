@@ -12,8 +12,8 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaAsyncNotificationPoll
 {
     [NativeTypeName("ma_async_notification_callbacks")]
-    public MaAsyncNotificationCallbacks cb;
+    public MaAsyncNotificationCallbacks Cb;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 signalled;
+    public MaBool32 Signalled;
 }

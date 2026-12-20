@@ -12,25 +12,25 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaChannelConverterConfig
 {
     [NativeTypeName("ma_format")]
-    public MaFormat format;
+    public MaFormat Format;
 
     [NativeTypeName("ma_uint32")]
-    public uint channelsIn;
+    public uint ChannelsIn;
 
     [NativeTypeName("ma_uint32")]
-    public uint channelsOut;
+    public uint ChannelsOut;
 
     [NativeTypeName("const ma_channel *")]
-    public byte* pChannelMapIn;
+    public byte* PChannelMapIn;
 
     [NativeTypeName("const ma_channel *")]
-    public byte* pChannelMapOut;
+    public byte* PChannelMapOut;
 
     [NativeTypeName("ma_channel_mix_mode")]
-    public MaChannelMixMode mixingMode;
+    public MaChannelMixMode MixingMode;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 calculateLFEFromSpatialChannels;
+    public MaBool32 CalculateLFEFromSpatialChannels;
 
-    public float** ppWeights;
+    public float** PpWeights;
 }

@@ -12,15 +12,15 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaFader
 {
     [NativeTypeName("ma_fader_config")]
-    public MaFaderConfig config;
+    public MaFaderConfig Config;
 
-    public float volumeBeg;
+    public float VolumeBeg;
 
-    public float volumeEnd;
+    public float VolumeEnd;
 
     [NativeTypeName("ma_uint64")]
-    public ulong lengthInFrames;
+    public ulong LengthInFrames;
 
     [NativeTypeName("ma_int64")]
-    public long cursorInFrames;
+    public long CursorInFrames;
 }

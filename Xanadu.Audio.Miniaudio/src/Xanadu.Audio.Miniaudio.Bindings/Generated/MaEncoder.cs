@@ -14,44 +14,44 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaEncoder
 {
     [NativeTypeName("ma_encoder_config")]
-    public MaEncoderConfig config;
+    public MaEncoderConfig Config;
 
     [NativeTypeName("ma_encoder_write_proc")]
-    public delegate* unmanaged[Cdecl]<MaEncoder*, void*, nuint, nuint*, MaResult> onWrite;
+    public delegate* unmanaged[Cdecl]<MaEncoder*, void*, nuint, nuint*, MaResult> OnWrite;
 
     [NativeTypeName("ma_encoder_seek_proc")]
-    public delegate* unmanaged[Cdecl]<MaEncoder*, long, MaSeekOrigin, MaResult> onSeek;
+    public delegate* unmanaged[Cdecl]<MaEncoder*, long, MaSeekOrigin, MaResult> OnSeek;
 
     [NativeTypeName("ma_encoder_init_proc")]
-    public delegate* unmanaged[Cdecl]<MaEncoder*, MaResult> onInit;
+    public delegate* unmanaged[Cdecl]<MaEncoder*, MaResult> OnInit;
 
     [NativeTypeName("ma_encoder_uninit_proc")]
-    public delegate* unmanaged[Cdecl]<MaEncoder*, void> onUninit;
+    public delegate* unmanaged[Cdecl]<MaEncoder*, void> OnUninit;
 
     [NativeTypeName("ma_encoder_write_pcm_frames_proc")]
-    public delegate* unmanaged[Cdecl]<MaEncoder*, void*, ulong, ulong*, MaResult> onWritePCMFrames;
+    public delegate* unmanaged[Cdecl]<MaEncoder*, void*, ulong, ulong*, MaResult> OnWritePCMFrames;
 
-    public void* pUserData;
+    public void* PUserData;
 
-    public void* pInternalEncoder;
+    public void* PInternalEncoder;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L10149_C5")]
-    public _data_e__Union data;
+    public _Data_e__Union Data;
 
     [StructLayout(LayoutKind.Explicit)]
-    public partial struct _data_e__Union
+    public partial struct _Data_e__Union
     {
         [FieldOffset(0)]
         [NativeTypeName("__AnonymousRecord_miniaudio_L10151_C9")]
-        public _vfs_e__Struct vfs;
+        public _Vfs_e__Struct Vfs;
 
-        public unsafe partial struct _vfs_e__Struct
+        public unsafe partial struct _Vfs_e__Struct
         {
             [NativeTypeName("ma_vfs *")]
-            public void* pVFS;
+            public void* PVFS;
 
             [NativeTypeName("ma_vfs_file")]
-            public void* file;
+            public void* File;
         }
     }
 }

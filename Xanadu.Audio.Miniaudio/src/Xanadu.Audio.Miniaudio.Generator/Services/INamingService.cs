@@ -30,6 +30,22 @@ internal interface INamingService
     /// Gets the C# name of a C name.
     /// </summary>
     /// <param name="name">The C name.</param>
-    /// <returns>The C# name, or <paramref name="name"/> unchanged if it has no rename (fields, constants).</returns>
+    /// <returns>The C# name, or <paramref name="name"/> unchanged if it has no rename (constants).</returns>
     CSharpName GetCSharpName(CName name);
+
+    /// <summary>
+    /// Gets the C name of a field of a top-level struct.
+    /// </summary>
+    /// <param name="type">The C name of the struct.</param>
+    /// <param name="field">The C# name of the field.</param>
+    /// <returns>The C name, or <paramref name="field"/> unchanged if it is not a renamed field.</returns>
+    CName GetFieldCName(CName type, CSharpName field);
+
+    /// <summary>
+    /// Gets the C# name of a field of a top-level struct.
+    /// </summary>
+    /// <param name="type">The C name of the struct.</param>
+    /// <param name="field">The C name of the field.</param>
+    /// <returns>The C# name, or <paramref name="field"/> unchanged if it is not a renamed field.</returns>
+    CSharpName GetFieldCSharpName(CName type, CName field);
 }

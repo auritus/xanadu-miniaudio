@@ -12,22 +12,22 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaNodeGraph
 {
     [NativeTypeName("ma_node_base")]
-    public MaNodeBase @base;
+    public MaNodeBase Base;
 
     [NativeTypeName("ma_node_base")]
-    public MaNodeBase endpoint;
+    public MaNodeBase Endpoint;
 
-    public float* pProcessingCache;
-
-    [NativeTypeName("ma_uint32")]
-    public uint processingCacheFramesRemaining;
+    public float* PProcessingCache;
 
     [NativeTypeName("ma_uint32")]
-    public uint processingSizeInFrames;
+    public uint ProcessingCacheFramesRemaining;
+
+    [NativeTypeName("ma_uint32")]
+    public uint ProcessingSizeInFrames;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 isReading;
+    public MaBool32 IsReading;
 
     [NativeTypeName("ma_stack *")]
-    public MaStack* pPreMixStack;
+    public MaStack* PPreMixStack;
 }

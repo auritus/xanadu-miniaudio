@@ -12,20 +12,20 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaDelayConfig
 {
     [NativeTypeName("ma_uint32")]
-    public uint channels;
+    public uint Channels;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRate;
+    public uint SampleRate;
 
     [NativeTypeName("ma_uint32")]
-    public uint delayInFrames;
+    public uint DelayInFrames;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 delayStart;
+    public MaBool32 DelayStart;
 
-    public float wet;
+    public float Wet;
 
-    public float dry;
+    public float Dry;
 
-    public float decay;
+    public float Decay;
 }

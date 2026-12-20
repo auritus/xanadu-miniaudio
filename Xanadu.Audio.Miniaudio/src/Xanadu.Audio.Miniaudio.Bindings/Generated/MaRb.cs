@@ -11,29 +11,29 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 
 public unsafe partial struct MaRb
 {
-    public void* pBuffer;
+    public void* PBuffer;
 
     [NativeTypeName("ma_uint32")]
-    public uint subbufferSizeInBytes;
+    public uint SubbufferSizeInBytes;
 
     [NativeTypeName("ma_uint32")]
-    public uint subbufferCount;
+    public uint SubbufferCount;
 
     [NativeTypeName("ma_uint32")]
-    public uint subbufferStrideInBytes;
+    public uint SubbufferStrideInBytes;
 
     [NativeTypeName("ma_uint32")]
-    public uint encodedReadOffset;
+    public uint EncodedReadOffset;
 
     [NativeTypeName("ma_uint32")]
-    public uint encodedWriteOffset;
+    public uint EncodedWriteOffset;
 
     [NativeTypeName("ma_bool8")]
-    public MaBool8 ownsBuffer;
+    public MaBool8 OwnsBuffer;
 
     [NativeTypeName("ma_bool8")]
-    public MaBool8 clearOnWriteAcquire;
+    public MaBool8 ClearOnWriteAcquire;
 
     [NativeTypeName("ma_allocation_callbacks")]
-    public MaAllocationCallbacks allocationCallbacks;
+    public MaAllocationCallbacks AllocationCallbacks;
 }

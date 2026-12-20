@@ -12,17 +12,17 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaDecodingBackendVtable
 {
     [NativeTypeName("ma_result (*)(void *, ma_read_proc, ma_seek_proc, ma_tell_proc, void *, const ma_decoding_backend_config *, const ma_allocation_callbacks *, ma_data_source **)")]
-    public delegate* unmanaged[Cdecl]<void*, delegate* unmanaged[Cdecl]<void*, void*, nuint, nuint*, MaResult>, delegate* unmanaged[Cdecl]<void*, long, MaSeekOrigin, MaResult>, delegate* unmanaged[Cdecl]<void*, long*, MaResult>, void*, MaDecodingBackendConfig*, MaAllocationCallbacks*, void**, MaResult> onInit;
+    public delegate* unmanaged[Cdecl]<void*, delegate* unmanaged[Cdecl]<void*, void*, nuint, nuint*, MaResult>, delegate* unmanaged[Cdecl]<void*, long, MaSeekOrigin, MaResult>, delegate* unmanaged[Cdecl]<void*, long*, MaResult>, void*, MaDecodingBackendConfig*, MaAllocationCallbacks*, void**, MaResult> OnInit;
 
     [NativeTypeName("ma_result (*)(void *, const char *, const ma_decoding_backend_config *, const ma_allocation_callbacks *, ma_data_source **)")]
-    public delegate* unmanaged[Cdecl]<void*, sbyte*, MaDecodingBackendConfig*, MaAllocationCallbacks*, void**, MaResult> onInitFile;
+    public delegate* unmanaged[Cdecl]<void*, sbyte*, MaDecodingBackendConfig*, MaAllocationCallbacks*, void**, MaResult> OnInitFile;
 
     [NativeTypeName("ma_result (*)(void *, const wchar_t *, const ma_decoding_backend_config *, const ma_allocation_callbacks *, ma_data_source **)")]
-    public delegate* unmanaged[Cdecl]<void*, MaWchar*, MaDecodingBackendConfig*, MaAllocationCallbacks*, void**, MaResult> onInitFileW;
+    public delegate* unmanaged[Cdecl]<void*, MaWchar*, MaDecodingBackendConfig*, MaAllocationCallbacks*, void**, MaResult> OnInitFileW;
 
     [NativeTypeName("ma_result (*)(void *, const void *, size_t, const ma_decoding_backend_config *, const ma_allocation_callbacks *, ma_data_source **)")]
-    public delegate* unmanaged[Cdecl]<void*, void*, nuint, MaDecodingBackendConfig*, MaAllocationCallbacks*, void**, MaResult> onInitMemory;
+    public delegate* unmanaged[Cdecl]<void*, void*, nuint, MaDecodingBackendConfig*, MaAllocationCallbacks*, void**, MaResult> OnInitMemory;
 
     [NativeTypeName("void (*)(void *, ma_data_source *, const ma_allocation_callbacks *)")]
-    public delegate* unmanaged[Cdecl]<void*, void*, MaAllocationCallbacks*, void> onUninit;
+    public delegate* unmanaged[Cdecl]<void*, void*, MaAllocationCallbacks*, void> OnUninit;
 }

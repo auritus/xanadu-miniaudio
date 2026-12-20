@@ -12,66 +12,66 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaSpatializer
 {
     [NativeTypeName("ma_uint32")]
-    public uint channelsIn;
+    public uint ChannelsIn;
 
     [NativeTypeName("ma_uint32")]
-    public uint channelsOut;
+    public uint ChannelsOut;
 
     [NativeTypeName("ma_channel *")]
-    public byte* pChannelMapIn;
+    public byte* PChannelMapIn;
 
     [NativeTypeName("ma_attenuation_model")]
-    public MaAttenuationModel attenuationModel;
+    public MaAttenuationModel AttenuationModel;
 
     [NativeTypeName("ma_positioning")]
-    public MaPositioning positioning;
+    public MaPositioning Positioning;
 
     [NativeTypeName("ma_handedness")]
-    public MaHandedness handedness;
+    public MaHandedness Handedness;
 
-    public float minGain;
+    public float MinGain;
 
-    public float maxGain;
+    public float MaxGain;
 
-    public float minDistance;
+    public float MinDistance;
 
-    public float maxDistance;
+    public float MaxDistance;
 
-    public float rolloff;
+    public float Rolloff;
 
-    public float coneInnerAngleInRadians;
+    public float ConeInnerAngleInRadians;
 
-    public float coneOuterAngleInRadians;
+    public float ConeOuterAngleInRadians;
 
-    public float coneOuterGain;
+    public float ConeOuterGain;
 
-    public float dopplerFactor;
+    public float DopplerFactor;
 
-    public float directionalAttenuationFactor;
+    public float DirectionalAttenuationFactor;
 
     [NativeTypeName("ma_uint32")]
-    public uint gainSmoothTimeInFrames;
+    public uint GainSmoothTimeInFrames;
 
     [NativeTypeName("ma_atomic_vec3f")]
-    public MaAtomicVec3f position;
+    public MaAtomicVec3f Position;
 
     [NativeTypeName("ma_atomic_vec3f")]
-    public MaAtomicVec3f direction;
+    public MaAtomicVec3f Direction;
 
     [NativeTypeName("ma_atomic_vec3f")]
-    public MaAtomicVec3f velocity;
+    public MaAtomicVec3f Velocity;
 
-    public float dopplerPitch;
+    public float DopplerPitch;
 
-    public float minSpatializationChannelGain;
+    public float MinSpatializationChannelGain;
 
     [NativeTypeName("ma_gainer")]
-    public MaGainer gainer;
+    public MaGainer Gainer;
 
-    public float* pNewChannelGainsOut;
+    public float* PNewChannelGainsOut;
 
-    public void* _pHeap;
+    public void* PHeap;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 _ownsHeap;
+    public MaBool32 OwnsHeap;
 }

@@ -12,8 +12,8 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaResourceManagerPipelineNotifications
 {
     [NativeTypeName("ma_resource_manager_pipeline_stage_notification")]
-    public MaResourceManagerPipelineStageNotification init;
+    public MaResourceManagerPipelineStageNotification Init;
 
     [NativeTypeName("ma_resource_manager_pipeline_stage_notification")]
-    public MaResourceManagerPipelineStageNotification done;
+    public MaResourceManagerPipelineStageNotification Done;
 }

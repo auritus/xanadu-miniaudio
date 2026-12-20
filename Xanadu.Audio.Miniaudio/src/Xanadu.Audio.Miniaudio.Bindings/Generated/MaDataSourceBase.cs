@@ -12,29 +12,29 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaDataSourceBase
 {
     [NativeTypeName("const ma_data_source_vtable *")]
-    public MaDataSourceVtable* vtable;
+    public MaDataSourceVtable* Vtable;
 
     [NativeTypeName("ma_uint64")]
-    public ulong rangeBegInFrames;
+    public ulong RangeBegInFrames;
 
     [NativeTypeName("ma_uint64")]
-    public ulong rangeEndInFrames;
+    public ulong RangeEndInFrames;
 
     [NativeTypeName("ma_uint64")]
-    public ulong loopBegInFrames;
+    public ulong LoopBegInFrames;
 
     [NativeTypeName("ma_uint64")]
-    public ulong loopEndInFrames;
+    public ulong LoopEndInFrames;
 
     [NativeTypeName("ma_data_source *")]
-    public void* pCurrent;
+    public void* PCurrent;
 
     [NativeTypeName("ma_data_source *")]
-    public void* pNext;
+    public void* PNext;
 
     [NativeTypeName("ma_data_source_get_next_proc")]
-    public delegate* unmanaged[Cdecl]<void*, void*> onGetNext;
+    public delegate* unmanaged[Cdecl]<void*, void*> OnGetNext;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 isLooping;
+    public MaBool32 IsLooping;
 }

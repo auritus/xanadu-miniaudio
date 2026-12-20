@@ -11,9 +11,9 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 
 public partial struct MaVec3f
 {
-    public float x;
+    public float X;
 
-    public float y;
+    public float Y;
 
-    public float z;
+    public float Z;
 }

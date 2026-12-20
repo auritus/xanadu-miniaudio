@@ -14,38 +14,38 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaResampler
 {
     [NativeTypeName("ma_resampling_backend *")]
-    public void* pBackend;
+    public void* PBackend;
 
     [NativeTypeName("ma_resampling_backend_vtable *")]
-    public MaResamplingBackendVtable* pBackendVTable;
+    public MaResamplingBackendVtable* PBackendVTable;
 
-    public void* pBackendUserData;
+    public void* PBackendUserData;
 
     [NativeTypeName("ma_format")]
-    public MaFormat format;
+    public MaFormat Format;
 
     [NativeTypeName("ma_uint32")]
-    public uint channels;
+    public uint Channels;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRateIn;
+    public uint SampleRateIn;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRateOut;
+    public uint SampleRateOut;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L5433_C5")]
-    public _state_e__Union state;
+    public _State_e__Union State;
 
-    public void* _pHeap;
+    public void* PHeap;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 _ownsHeap;
+    public MaBool32 OwnsHeap;
 
     [StructLayout(LayoutKind.Explicit)]
-    public partial struct _state_e__Union
+    public partial struct _State_e__Union
     {
         [FieldOffset(0)]
         [NativeTypeName("ma_linear_resampler")]
-        public MaLinearResampler linear;
+        public MaLinearResampler Linear;
     }
 }
