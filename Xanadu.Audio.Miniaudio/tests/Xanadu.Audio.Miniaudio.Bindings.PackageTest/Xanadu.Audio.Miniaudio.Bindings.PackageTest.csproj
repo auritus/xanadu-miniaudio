@@ -3,14 +3,12 @@
   <!--
     Consumes the packed Xanadu.Audio.Miniaudio.Bindings from artifacts/ (command "pack" of build.cs), as an application
     would: lib/ for the target framework, runtimes/<rid>/native for the native library. Run with
-    the command "package-test" of build.cs. Not part of the solution, because it needs the package first.
+    the command "package-test" of build.cs. In the solution, but not built or restored with it, because it needs the
+    package first.
   -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework />
-    <TargetFrameworks>$(LibraryTargetFrameworks)</TargetFrameworks>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <IsPackable>false</IsPackable>
 
     <!-- The package comes from nuget.config next to this file, not from Directory.Packages.props. -->
     <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>

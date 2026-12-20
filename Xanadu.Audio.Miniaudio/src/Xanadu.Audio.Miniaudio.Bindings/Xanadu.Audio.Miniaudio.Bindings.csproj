@@ -1,21 +1,21 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- Multi-targeting needs an empty TargetFramework (Directory.Build.props sets one for single-target projects). -->
-    <TargetFramework />
-    <TargetFrameworks>$(LibraryTargetFrameworks)</TargetFrameworks>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <RootNamespace>Xanadu.Audio.Miniaudio.Bindings</RootNamespace>
-    <PackageId>Xanadu.Audio.Miniaudio.Bindings</PackageId>
     <IsAotCompatible>true</IsAotCompatible>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
 
-    <!-- Generated code: no XML docs for most members; C identifiers (lower case) by design. -->
+    <!--
+      Generated code: 
+        - no XML docs for most members; 
+        - C identifiers (lower case) by design.
+    -->
     <NoWarn>$(NoWarn);CS1591;IDE1006</NoWarn>
   </PropertyGroup>
 
   <!--
-    Version: the miniaudio version plus a revision for changes of the bindings, e.g. 0.11.25.1.
+    Version: the miniaudio version plus a revision for changes of the bindings.
     MiniaudioVersion comes from Directory.Build.props, which the generator writes from miniaudio.h.
   -->
   <PropertyGroup>
@@ -24,8 +24,10 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <Authors>Marius Keuck</Authors>
     <Description>C# bindings for miniaudio $(MiniaudioVersion) on Windows, Linux, macOS, Android and iOS, with the native library. Function pointers instead of DllImport, platform-independent through a native layout catalog.</Description>
+
+    <IsPackable>true</IsPackable>
+    <PackageId>Xanadu.Audio.Miniaudio.Bindings</PackageId>
     <PackageTags>audio;miniaudio;sound;native;bindings;game</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -64,7 +66,10 @@
           Pack="true"
           PackagePath="runtimes" />
 
-    <!-- iOS: the xcframework from build.cs (command "native", RID ios), added to iOS apps by buildTransitive/Xanadu.Audio.Miniaudio.Bindings.targets. -->
+    <!-- 
+      iOS: the xcframework from build.cs (command "native", RID ios),
+      added to iOS apps by buildTransitive/Xanadu.Audio.Miniaudio.Bindings.targets.
+    -->
     <None Include="$(_Xanadu_Ios)**\*"
           Pack="true"
           PackagePath="native\ios" />

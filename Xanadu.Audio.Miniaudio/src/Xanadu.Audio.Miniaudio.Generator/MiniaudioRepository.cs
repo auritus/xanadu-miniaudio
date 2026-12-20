@@ -5,6 +5,7 @@
 // --------------------------------------------------------------------------------
 
 using System;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -46,7 +47,9 @@ internal sealed partial class MiniaudioRepository : ICodeRepository
     {
         var parts = VersionDefine()
             .Matches(File.ReadAllText(HeaderFile.FullName))
-            .ToDictionary(match => match.Groups[1].Value, match => int.Parse(match.Groups[2].Value));
+            .ToDictionary(
+                match => match.Groups[1].Value,
+                match => int.Parse(match.Groups[2].Value, CultureInfo.InvariantCulture));
 
         int Part(string name) => parts.TryGetValue(name, out var value)
             ? value

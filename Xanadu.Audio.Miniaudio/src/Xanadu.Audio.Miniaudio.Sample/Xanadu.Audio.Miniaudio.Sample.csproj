@@ -1,8 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <!-- An executable: one target framework, so that dotnet run needs no framework option. -->
+    <TargetFramework>$(Xanadu_TargetFramework)</TargetFramework>
+    <TargetFrameworks />
     <OutputType>Exe</OutputType>
-    <IsPackable>false</IsPackable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 

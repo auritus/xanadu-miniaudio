@@ -6,7 +6,6 @@
 
 using System.IO;
 using System.Linq;
-using System.Text;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -55,44 +54,38 @@ internal sealed class MethodClassWriter(ClassDeclarationSyntax methodClass) : IF
     /// Creates the public wrapper of a DllImport, which calls the function pointer field.
     /// </summary>
     /// <remarks>
-    /// The wrapper is parsed from text, so it is built in a <see cref="StringBuilder"/>; it is not written to a file directly.
+    /// The wrapper is parsed from a text template; it is not written to a file directly.
     /// </remarks>
     private static MemberDeclarationSyntax ToWrapper(MethodDeclarationSyntax method, CSharpParseOptions options)
     {
-        const string Indent = "    ";
-
         var export = method.GetExportName();
-        var isVoid = method.ReturnType.ToString() == "void";
+        var returnKeyword = method.ReturnType.ToString() == "void" ? string.Empty : "return ";
         var arguments = string.Join(", ", method.ParameterList.Parameters.Select(p => p.Identifier.Text));
 
-        // Keep [return: NativeTypeName(...)]; drop [DllImport].
-        var attributes = method.AttributeLists
+        // Keep [return: NativeTypeName(...)]; drop [DllImport]. One line each, with the wrapper's indentation.
+        var attributes = string.Concat(method.AttributeLists
             .Where(l => !l.Attributes.Any(a => a.Name.ToString() == "DllImport"))
-            .Select(l => l.ToString());
+            .Select(l => $"    {l}\n"));
 
-        var sb = new StringBuilder();
+        // The template lines carry the wrapper's indentation; {{attributes}} brings its own.
+        var text = $$"""
+                /// <summary>Calls <c>{{export}}</c>.</summary>
+                [MethodImpl(MethodImplOptions.AggressiveInlining)]
+            {{attributes}}    public static {{method.ReturnType}} {{method.Identifier.Text}}{{method.ParameterList}}
+                {
+                    var __f = _{{export}};
+                    if (__f == null)
+                    {
+                        ThrowNotLoaded("{{export}}");
+                    }
 
-        sb.AppendLine($"{Indent}/// <summary>Calls <c>{export}</c>.</summary>");
-        sb.AppendLine($"{Indent}[MethodImpl(MethodImplOptions.AggressiveInlining)]");
+                    {{returnKeyword}}__f({{arguments}});
+                }
 
-        foreach (var attribute in attributes)
-        {
-            sb.AppendLine(Indent + attribute);
-        }
-
-        sb.AppendLine($"{Indent}public static {method.ReturnType} {method.Identifier.Text}{method.ParameterList}");
-        sb.AppendLine($"{Indent}{{");
-        sb.AppendLine($"{Indent}    var __f = _{export};");
-        sb.AppendLine($"{Indent}    if (__f == null)");
-        sb.AppendLine($"{Indent}    {{");
-        sb.AppendLine($"{Indent}        ThrowNotLoaded(\"{export}\");");
-        sb.AppendLine($"{Indent}    }}");
-        sb.AppendLine();
-        sb.AppendLine($"{Indent}    {(isVoid ? "" : "return ")}__f({arguments});");
-        sb.AppendLine($"{Indent}}}");
+            """;
 
         // Blank lines before the original method, then the wrapper's own indentation.
-        var wrapper = SyntaxFactory.ParseMemberDeclaration(sb.ToString(), options: options)!;
+        var wrapper = SyntaxFactory.ParseMemberDeclaration(text, options: options)!;
 
         return wrapper.WithLeadingTrivia(
             method.GetLeadingTrivia()

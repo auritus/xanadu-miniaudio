@@ -146,7 +146,7 @@ internal sealed class OpaqueStructWriter : IFileGenerator
         FieldDeclarationSyntax field,
         VariableDeclaratorSyntax variable,
         TypeDecl owner,
-        ISet<string> nestedToCopy)
+        SortedSet<string> nestedToCopy)
     {
         var cName = variable.Identifier.ValueText;
         var byPointer = false;
