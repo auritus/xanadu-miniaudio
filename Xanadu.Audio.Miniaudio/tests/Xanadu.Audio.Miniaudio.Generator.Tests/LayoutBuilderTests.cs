@@ -4,6 +4,7 @@
 // MIT License (see LICENSE file for details)
 // --------------------------------------------------------------------------------
 
+using System;
 using Xanadu.Audio.Miniaudio.Generator.LayoutCatalog;
 using Xanadu.Audio.Miniaudio.Generator.Model;
 using Xunit;
@@ -82,7 +83,7 @@ public class LayoutBuilderTests
             ["public enum ma_format { ma_format_f32 = 5 }"],
             ["public enum ma_format { ma_format_f32 = 6 }"]));
 
-        Assert.Contains(e.Errors, error => error.StartsWith("Enum ma_format has different values"));
+        Assert.Contains(e.Errors, error => error.StartsWith("Enum ma_format has different values", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -92,7 +93,7 @@ public class LayoutBuilderTests
             ["public static unsafe partial class Ma { public static extern int ma_tell(int* p); }"],
             ["public static unsafe partial class Ma { public static extern int ma_tell(long* p); }"]));
 
-        Assert.Contains(e.Errors, error => error.StartsWith("ma_tell differs between targets"));
+        Assert.Contains(e.Errors, error => error.StartsWith("ma_tell differs between targets", StringComparison.Ordinal));
     }
 
     private static Layout Create(string[] windows, string[] linux, CName[]? predefinedOpaqueTypes = null) =>

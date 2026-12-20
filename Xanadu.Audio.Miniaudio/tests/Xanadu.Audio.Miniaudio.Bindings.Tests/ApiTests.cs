@@ -64,9 +64,9 @@ public unsafe class ApiTests
     [Fact]
     public void SpanOverloadsPassLength()
     {
-        Span<MaBackend> backends = stackalloc MaBackend[MA_BACKEND_COUNT];
+        Span<MaBackend> backends = stackalloc MaBackend[BackendCount];
         GetEnabledBackends(backends, out nuint count).ThrowIfFailed();
-        Assert.InRange(count, 1u, (nuint)MA_BACKEND_COUNT);
+        Assert.InRange(count, 1u, (nuint)BackendCount);
         Assert.Contains(MaBackend.Null, backends[..(int)count].ToArray());
 
         Span<byte> channelMap = stackalloc byte[2];

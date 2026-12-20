@@ -1,12 +1,29 @@
 <Project>
+  <!--
+    Target frameworks, maintained here only:
+      - Xanadu_TargetFrameworks: the default, for the bindings, their tests and the package test.
+      - Xanadu_TargetFramework: executables (generator, sample) and the tests of the generator.
+  -->
   <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
+    <Xanadu_TargetFrameworks>net10.0;net11.0</Xanadu_TargetFrameworks>
+    <Xanadu_TargetFramework>net11.0</Xanadu_TargetFramework>
+    <TargetFrameworks>$(Xanadu_TargetFrameworks)</TargetFrameworks>
+  </PropertyGroup>
+
+  <!-- A fixed analysis level: an SDK update does not bring new rules, which TreatWarningsAsErrors would fail on. -->
+  <PropertyGroup>
     <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>11.0-recommended</AnalysisLevel>
+  </PropertyGroup>
 
-    <!-- The bindings and their tests: every supported .NET version. -->
-    <LibraryTargetFrameworks>net10.0;net11.0</LibraryTargetFrameworks>
+  <PropertyGroup>
+    <Authors>Marius Keuck</Authors>
+    <Copyright>Copyright (c) 2026 Marius Keuck</Copyright>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
 
-    <!-- CI builds are deterministic, with repository-relative paths in the PDBs (Source Link). -->
-    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
   </PropertyGroup>
 </Project>

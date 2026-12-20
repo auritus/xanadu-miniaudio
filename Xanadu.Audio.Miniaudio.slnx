@@ -46,5 +46,9 @@
   <Folder Name="/Xanadu.Audio.Miniaudio/tests/">
     <Project Path="Xanadu.Audio.Miniaudio/tests/Xanadu.Audio.Miniaudio.Generator.Tests/Xanadu.Audio.Miniaudio.Generator.Tests.csproj" />
     <Project Path="Xanadu.Audio.Miniaudio/tests/Xanadu.Audio.Miniaudio.Bindings.Tests/Xanadu.Audio.Miniaudio.Bindings.Tests.csproj" />
+    <!-- Needs the package in artifacts/ (build.cs pack): not built or restored with the solution. -->
+    <Project Path="Xanadu.Audio.Miniaudio/tests/Xanadu.Audio.Miniaudio.Bindings.PackageTest/Xanadu.Audio.Miniaudio.Bindings.PackageTest.csproj">
+      <Build Project="false" />
+    </Project>
   </Folder>
 </Solution>

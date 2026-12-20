@@ -102,7 +102,8 @@ the release steps and updating miniaudio.
 
 - 64-bit only.
 - The bindings need `xanadu-miniaudio`; a build of plain miniaudio has no catalog.
-- Function-like macros are not generated. `MA_BACKEND_COUNT` and one flag alias are hand-written (`Ma.Constants.cs`).
+- Function-like macros are not generated. `MA_BACKEND_COUNT` (`BackendCount`) and one flag alias
+  (`JobTypeResourceManagerQueueFlagNonBlocking`) are hand-written (`Ma.Constants.cs`).
 - Excluded: `ma_log_postf`/`ma_log_postv` (varargs) and the deprecated `ma_resource_manager_job*` aliases.
 - The backend-specific unions of `MaContext` and `MaDevice` have no accessors.
 
