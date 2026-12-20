@@ -12,7 +12,7 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaLogCallback
 {
     [NativeTypeName("ma_log_callback_proc")]
-    public delegate* unmanaged[Cdecl]<void*, uint, sbyte*, void> onLog;
+    public delegate* unmanaged[Cdecl]<void*, uint, sbyte*, void> OnLog;
 
-    public void* pUserData;
+    public void* PUserData;
 }

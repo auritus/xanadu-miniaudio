@@ -14,66 +14,66 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaResourceManagerDataStream
 {
     [NativeTypeName("ma_data_source_base")]
-    public MaDataSourceBase ds;
+    public MaDataSourceBase Ds;
 
     [NativeTypeName("ma_resource_manager *")]
-    public MaResourceManager* pResourceManager;
+    public MaResourceManager* PResourceManager;
 
     [NativeTypeName("ma_uint32")]
-    public uint flags;
+    public uint Flags;
 
     [NativeTypeName("ma_decoder")]
-    public MaDecoder decoder;
+    public MaDecoder Decoder;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 isDecoderInitialized;
+    public MaBool32 IsDecoderInitialized;
 
     [NativeTypeName("ma_uint64")]
-    public ulong totalLengthInPCMFrames;
+    public ulong TotalLengthInPCMFrames;
 
     [NativeTypeName("ma_uint32")]
-    public uint relativeCursor;
+    public uint RelativeCursor;
 
     [NativeTypeName("ma_uint64")]
-    public ulong absoluteCursor;
+    public ulong AbsoluteCursor;
 
     [NativeTypeName("ma_uint32")]
-    public uint currentPageIndex;
+    public uint CurrentPageIndex;
 
     [NativeTypeName("ma_uint32")]
-    public uint executionCounter;
+    public uint ExecutionCounter;
 
     [NativeTypeName("ma_uint32")]
-    public uint executionPointer;
+    public uint ExecutionPointer;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 isLooping;
+    public MaBool32 IsLooping;
 
-    public void* pPageData;
+    public void* PPageData;
 
     [NativeTypeName("ma_uint32[2]")]
-    public _pageFrameCount_e__FixedBuffer pageFrameCount;
+    public _PageFrameCount_e__FixedBuffer PageFrameCount;
 
     [NativeTypeName("ma_result")]
-    public MaResult result;
+    public MaResult Result;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 isDecoderAtEnd;
+    public MaBool32 IsDecoderAtEnd;
 
     [NativeTypeName("ma_bool32[2]")]
-    public _isPageValid_e__FixedBuffer isPageValid;
+    public _IsPageValid_e__FixedBuffer IsPageValid;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 seekCounter;
+    public MaBool32 SeekCounter;
 
     [InlineArray(2)]
-    public partial struct _pageFrameCount_e__FixedBuffer
+    public partial struct _PageFrameCount_e__FixedBuffer
     {
         public uint e0;
     }
 
     [InlineArray(2)]
-    public partial struct _isPageValid_e__FixedBuffer
+    public partial struct _IsPageValid_e__FixedBuffer
     {
         public MaBool32 e0;
     }

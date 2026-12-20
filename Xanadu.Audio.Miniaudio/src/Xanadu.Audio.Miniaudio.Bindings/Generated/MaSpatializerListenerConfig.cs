@@ -12,22 +12,22 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaSpatializerListenerConfig
 {
     [NativeTypeName("ma_uint32")]
-    public uint channelsOut;
+    public uint ChannelsOut;
 
     [NativeTypeName("ma_channel *")]
-    public byte* pChannelMapOut;
+    public byte* PChannelMapOut;
 
     [NativeTypeName("ma_handedness")]
-    public MaHandedness handedness;
+    public MaHandedness Handedness;
 
-    public float coneInnerAngleInRadians;
+    public float ConeInnerAngleInRadians;
 
-    public float coneOuterAngleInRadians;
+    public float ConeOuterAngleInRadians;
 
-    public float coneOuterGain;
+    public float ConeOuterGain;
 
-    public float speedOfSound;
+    public float SpeedOfSound;
 
     [NativeTypeName("ma_vec3f")]
-    public MaVec3f worldUp;
+    public MaVec3f WorldUp;
 }

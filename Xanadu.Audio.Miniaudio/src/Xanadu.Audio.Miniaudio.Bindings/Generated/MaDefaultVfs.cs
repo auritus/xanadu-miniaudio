@@ -12,8 +12,8 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaDefaultVfs
 {
     [NativeTypeName("ma_vfs_callbacks")]
-    public MaVfsCallbacks cb;
+    public MaVfsCallbacks Cb;
 
     [NativeTypeName("ma_allocation_callbacks")]
-    public MaAllocationCallbacks allocationCallbacks;
+    public MaAllocationCallbacks AllocationCallbacks;
 }

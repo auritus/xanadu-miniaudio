@@ -12,8 +12,8 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaPeakNodeConfig
 {
     [NativeTypeName("ma_node_config")]
-    public MaNodeConfig nodeConfig;
+    public MaNodeConfig NodeConfig;
 
     [NativeTypeName("ma_peak_config")]
-    public MaPeak2Config peak;
+    public MaPeak2Config Peak;
 }

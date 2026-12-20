@@ -19,7 +19,7 @@
     MiniaudioVersion comes from Directory.Build.props, which the generator writes from miniaudio.h.
   -->
   <PropertyGroup>
-    <PackageRevision>1</PackageRevision>
+    <PackageRevision>2</PackageRevision>
     <Version>$(MiniaudioVersion).$(PackageRevision)</Version>
   </PropertyGroup>
 

@@ -14,44 +14,44 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaDeviceInfo
 {
     [NativeTypeName("ma_device_id")]
-    public MaDeviceId id;
+    public MaDeviceId Id;
 
     [NativeTypeName("char[256]")]
-    public _name_e__FixedBuffer name;
+    public _Name_e__FixedBuffer Name;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 isDefault;
+    public MaBool32 IsDefault;
 
     [NativeTypeName("ma_uint32")]
-    public uint nativeDataFormatCount;
+    public uint NativeDataFormatCount;
 
     [NativeTypeName("struct (anonymous struct at externals/miniaudio/miniaudio.h:7093:5)[64]")]
-    public _nativeDataFormats_e__FixedBuffer nativeDataFormats;
+    public _NativeDataFormats_e__FixedBuffer NativeDataFormats;
 
-    public partial struct _nativeDataFormats_e__Struct
+    public partial struct _NativeDataFormats_e__Struct
     {
         [NativeTypeName("ma_format")]
-        public MaFormat format;
+        public MaFormat Format;
 
         [NativeTypeName("ma_uint32")]
-        public uint channels;
+        public uint Channels;
 
         [NativeTypeName("ma_uint32")]
-        public uint sampleRate;
+        public uint SampleRate;
 
         [NativeTypeName("ma_uint32")]
-        public uint flags;
+        public uint Flags;
     }
 
     [InlineArray(256)]
-    public partial struct _name_e__FixedBuffer
+    public partial struct _Name_e__FixedBuffer
     {
         public sbyte e0;
     }
 
     [InlineArray(64)]
-    public partial struct _nativeDataFormats_e__FixedBuffer
+    public partial struct _NativeDataFormats_e__FixedBuffer
     {
-        public _nativeDataFormats_e__Struct e0;
+        public _NativeDataFormats_e__Struct e0;
     }
 }

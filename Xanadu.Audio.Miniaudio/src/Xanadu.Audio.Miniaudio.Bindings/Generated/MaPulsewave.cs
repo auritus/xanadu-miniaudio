@@ -12,8 +12,8 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaPulsewave
 {
     [NativeTypeName("ma_waveform")]
-    public MaWaveform waveform;
+    public MaWaveform Waveform;
 
     [NativeTypeName("ma_pulsewave_config")]
-    public MaPulsewaveConfig config;
+    public MaPulsewaveConfig Config;
 }

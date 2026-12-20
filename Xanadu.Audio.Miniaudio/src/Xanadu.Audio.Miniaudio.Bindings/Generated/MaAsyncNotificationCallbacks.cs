@@ -12,5 +12,5 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaAsyncNotificationCallbacks
 {
     [NativeTypeName("void (*)(ma_async_notification *)")]
-    public delegate* unmanaged[Cdecl]<void*, void> onSignal;
+    public delegate* unmanaged[Cdecl]<void*, void> OnSignal;
 }

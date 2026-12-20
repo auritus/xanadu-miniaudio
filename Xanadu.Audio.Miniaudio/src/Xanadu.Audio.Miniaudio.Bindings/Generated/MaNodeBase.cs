@@ -14,71 +14,71 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaNodeBase
 {
     [NativeTypeName("ma_node_graph *")]
-    public MaNodeGraph* pNodeGraph;
+    public MaNodeGraph* PNodeGraph;
 
     [NativeTypeName("const ma_node_vtable *")]
-    public MaNodeVtable* vtable;
+    public MaNodeVtable* Vtable;
 
     [NativeTypeName("ma_uint32")]
-    public uint inputBusCount;
+    public uint InputBusCount;
 
     [NativeTypeName("ma_uint32")]
-    public uint outputBusCount;
+    public uint OutputBusCount;
 
     [NativeTypeName("ma_node_input_bus *")]
-    public MaNodeInputBus* pInputBuses;
+    public MaNodeInputBus* PInputBuses;
 
     [NativeTypeName("ma_node_output_bus *")]
-    public MaNodeOutputBus* pOutputBuses;
+    public MaNodeOutputBus* POutputBuses;
 
-    public float* pCachedData;
-
-    [NativeTypeName("ma_uint16")]
-    public ushort cachedDataCapInFramesPerBus;
+    public float* PCachedData;
 
     [NativeTypeName("ma_uint16")]
-    public ushort cachedFrameCountOut;
+    public ushort CachedDataCapInFramesPerBus;
 
     [NativeTypeName("ma_uint16")]
-    public ushort cachedFrameCountIn;
+    public ushort CachedFrameCountOut;
 
     [NativeTypeName("ma_uint16")]
-    public ushort consumedFrameCountIn;
+    public ushort CachedFrameCountIn;
+
+    [NativeTypeName("ma_uint16")]
+    public ushort ConsumedFrameCountIn;
 
     [NativeTypeName("ma_node_state")]
-    public MaNodeState state;
+    public MaNodeState State;
 
     [NativeTypeName("ma_uint64[2]")]
-    public _stateTimes_e__FixedBuffer stateTimes;
+    public _StateTimes_e__FixedBuffer StateTimes;
 
     [NativeTypeName("ma_uint64")]
-    public ulong localTime;
+    public ulong LocalTime;
 
     [NativeTypeName("ma_node_input_bus[2]")]
-    public __inputBuses_e__FixedBuffer _inputBuses;
+    public _InputBuses_e__FixedBuffer InputBuses;
 
     [NativeTypeName("ma_node_output_bus[2]")]
-    public __outputBuses_e__FixedBuffer _outputBuses;
+    public _OutputBuses_e__FixedBuffer OutputBuses;
 
-    public void* _pHeap;
+    public void* PHeap;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 _ownsHeap;
+    public MaBool32 OwnsHeap;
 
     [InlineArray(2)]
-    public partial struct _stateTimes_e__FixedBuffer
+    public partial struct _StateTimes_e__FixedBuffer
     {
         public ulong e0;
     }
 
     [InlineArray(2)]
-    public partial struct __inputBuses_e__FixedBuffer
+    public partial struct _InputBuses_e__FixedBuffer
     {
         public MaNodeInputBus e0;
     }
 
     [InlineArray(2)]
-    public partial struct __outputBuses_e__FixedBuffer
+    public partial struct _OutputBuses_e__FixedBuffer
     {
         public MaNodeOutputBus e0;
     }

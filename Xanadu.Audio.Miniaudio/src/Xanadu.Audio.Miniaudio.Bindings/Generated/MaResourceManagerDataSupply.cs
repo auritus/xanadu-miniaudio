@@ -14,66 +14,66 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaResourceManagerDataSupply
 {
     [NativeTypeName("ma_resource_manager_data_supply_type")]
-    public MaResourceManagerDataSupplyType type;
+    public MaResourceManagerDataSupplyType Type;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L10407_C5")]
-    public _backend_e__Union backend;
+    public _Backend_e__Union Backend;
 
     [StructLayout(LayoutKind.Explicit)]
-    public partial struct _backend_e__Union
+    public partial struct _Backend_e__Union
     {
         [FieldOffset(0)]
         [NativeTypeName("__AnonymousRecord_miniaudio_L10409_C9")]
-        public _encoded_e__Struct encoded;
+        public _Encoded_e__Struct Encoded;
 
         [FieldOffset(0)]
         [NativeTypeName("__AnonymousRecord_miniaudio_L10414_C9")]
-        public _decoded_e__Struct decoded;
+        public _Decoded_e__Struct Decoded;
 
         [FieldOffset(0)]
         [NativeTypeName("__AnonymousRecord_miniaudio_L10423_C9")]
-        public _decodedPaged_e__Struct decodedPaged;
+        public _DecodedPaged_e__Struct DecodedPaged;
 
-        public unsafe partial struct _encoded_e__Struct
+        public unsafe partial struct _Encoded_e__Struct
         {
             [NativeTypeName("const void *")]
-            public void* pData;
+            public void* PData;
 
             [NativeTypeName("size_t")]
-            public nuint sizeInBytes;
+            public nuint SizeInBytes;
         }
 
-        public unsafe partial struct _decoded_e__Struct
+        public unsafe partial struct _Decoded_e__Struct
         {
             [NativeTypeName("const void *")]
-            public void* pData;
+            public void* PData;
 
             [NativeTypeName("ma_uint64")]
-            public ulong totalFrameCount;
+            public ulong TotalFrameCount;
 
             [NativeTypeName("ma_uint64")]
-            public ulong decodedFrameCount;
+            public ulong DecodedFrameCount;
 
             [NativeTypeName("ma_format")]
-            public MaFormat format;
+            public MaFormat Format;
 
             [NativeTypeName("ma_uint32")]
-            public uint channels;
+            public uint Channels;
 
             [NativeTypeName("ma_uint32")]
-            public uint sampleRate;
+            public uint SampleRate;
         }
 
-        public partial struct _decodedPaged_e__Struct
+        public partial struct _DecodedPaged_e__Struct
         {
             [NativeTypeName("ma_paged_audio_buffer_data")]
-            public MaPagedAudioBufferData data;
+            public MaPagedAudioBufferData Data;
 
             [NativeTypeName("ma_uint64")]
-            public ulong decodedFrameCount;
+            public ulong DecodedFrameCount;
 
             [NativeTypeName("ma_uint32")]
-            public uint sampleRate;
+            public uint SampleRate;
         }
     }
 }

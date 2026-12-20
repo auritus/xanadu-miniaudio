@@ -11,14 +11,14 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 
 public unsafe partial struct MaAllocationCallbacks
 {
-    public void* pUserData;
+    public void* PUserData;
 
     [NativeTypeName("void *(*)(size_t, void *)")]
-    public delegate* unmanaged[Cdecl]<nuint, void*, void*> onMalloc;
+    public delegate* unmanaged[Cdecl]<nuint, void*, void*> OnMalloc;
 
     [NativeTypeName("void *(*)(void *, size_t, void *)")]
-    public delegate* unmanaged[Cdecl]<void*, nuint, void*, void*> onRealloc;
+    public delegate* unmanaged[Cdecl]<void*, nuint, void*, void*> OnRealloc;
 
     [NativeTypeName("void (*)(void *, void *)")]
-    public delegate* unmanaged[Cdecl]<void*, void*, void> onFree;
+    public delegate* unmanaged[Cdecl]<void*, void*, void> OnFree;
 }

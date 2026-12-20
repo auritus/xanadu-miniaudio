@@ -12,5 +12,5 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaDataSourceConfig
 {
     [NativeTypeName("const ma_data_source_vtable *")]
-    public MaDataSourceVtable* vtable;
+    public MaDataSourceVtable* Vtable;
 }

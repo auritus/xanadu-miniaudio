@@ -12,8 +12,8 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaGainerConfig
 {
     [NativeTypeName("ma_uint32")]
-    public uint channels;
+    public uint Channels;
 
     [NativeTypeName("ma_uint32")]
-    public uint smoothTimeInFrames;
+    public uint SmoothTimeInFrames;
 }

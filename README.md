@@ -40,13 +40,13 @@ Callbacks are of type `delegate* unmanaged[Cdecl]`; use methods annotated with `
 ```csharp
 using var userData = new MaUserData<State>(state);      // dispose after DeviceUninit
 
-config.pUserData = userData;
-config.dataCallback = &OnData;
+config.PUserData = userData;
+config.DataCallback = &OnData;
 
 [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
 static void OnData(MaDevice* pDevice, void* pOutput, void* pInput, uint frameCount)
 {
-    var state = MaUserData<State>.FromNativePointer(pDevice->pUserData);
+    var state = MaUserData<State>.FromNativePointer(pDevice->PUserData);
 }
 ```
 

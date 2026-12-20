@@ -14,89 +14,89 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaDecoder
 {
     [NativeTypeName("ma_data_source_base")]
-    public MaDataSourceBase ds;
+    public MaDataSourceBase Ds;
 
     [NativeTypeName("ma_data_source *")]
-    public void* pBackend;
+    public void* PBackend;
 
     [NativeTypeName("const ma_decoding_backend_vtable *")]
-    public MaDecodingBackendVtable* pBackendVTable;
+    public MaDecodingBackendVtable* PBackendVTable;
 
-    public void* pBackendUserData;
+    public void* PBackendUserData;
 
     [NativeTypeName("ma_decoder_read_proc")]
-    public delegate* unmanaged[Cdecl]<MaDecoder*, void*, nuint, nuint*, MaResult> onRead;
+    public delegate* unmanaged[Cdecl]<MaDecoder*, void*, nuint, nuint*, MaResult> OnRead;
 
     [NativeTypeName("ma_decoder_seek_proc")]
-    public delegate* unmanaged[Cdecl]<MaDecoder*, long, MaSeekOrigin, MaResult> onSeek;
+    public delegate* unmanaged[Cdecl]<MaDecoder*, long, MaSeekOrigin, MaResult> OnSeek;
 
     [NativeTypeName("ma_decoder_tell_proc")]
-    public delegate* unmanaged[Cdecl]<MaDecoder*, long*, MaResult> onTell;
+    public delegate* unmanaged[Cdecl]<MaDecoder*, long*, MaResult> OnTell;
 
-    public void* pUserData;
+    public void* PUserData;
 
     [NativeTypeName("ma_uint64")]
-    public ulong readPointerInPCMFrames;
+    public ulong ReadPointerInPCMFrames;
 
     [NativeTypeName("ma_format")]
-    public MaFormat outputFormat;
+    public MaFormat OutputFormat;
 
     [NativeTypeName("ma_uint32")]
-    public uint outputChannels;
+    public uint OutputChannels;
 
     [NativeTypeName("ma_uint32")]
-    public uint outputSampleRate;
+    public uint OutputSampleRate;
 
     [NativeTypeName("ma_data_converter")]
-    public MaDataConverter converter;
+    public MaDataConverter Converter;
 
-    public void* pInputCache;
-
-    [NativeTypeName("ma_uint64")]
-    public ulong inputCacheCap;
+    public void* PInputCache;
 
     [NativeTypeName("ma_uint64")]
-    public ulong inputCacheConsumed;
+    public ulong InputCacheCap;
 
     [NativeTypeName("ma_uint64")]
-    public ulong inputCacheRemaining;
+    public ulong InputCacheConsumed;
+
+    [NativeTypeName("ma_uint64")]
+    public ulong InputCacheRemaining;
 
     [NativeTypeName("ma_allocation_callbacks")]
-    public MaAllocationCallbacks allocationCallbacks;
+    public MaAllocationCallbacks AllocationCallbacks;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L10018_C5")]
-    public _data_e__Union data;
+    public _Data_e__Union Data;
 
     [StructLayout(LayoutKind.Explicit)]
-    public partial struct _data_e__Union
+    public partial struct _Data_e__Union
     {
         [FieldOffset(0)]
         [NativeTypeName("__AnonymousRecord_miniaudio_L10020_C9")]
-        public _vfs_e__Struct vfs;
+        public _Vfs_e__Struct Vfs;
 
         [FieldOffset(0)]
         [NativeTypeName("__AnonymousRecord_miniaudio_L10025_C9")]
-        public _memory_e__Struct memory;
+        public _Memory_e__Struct Memory;
 
-        public unsafe partial struct _vfs_e__Struct
+        public unsafe partial struct _Vfs_e__Struct
         {
             [NativeTypeName("ma_vfs *")]
-            public void* pVFS;
+            public void* PVFS;
 
             [NativeTypeName("ma_vfs_file")]
-            public void* file;
+            public void* File;
         }
 
-        public unsafe partial struct _memory_e__Struct
+        public unsafe partial struct _Memory_e__Struct
         {
             [NativeTypeName("const ma_uint8 *")]
-            public byte* pData;
+            public byte* PData;
 
             [NativeTypeName("size_t")]
-            public nuint dataSize;
+            public nuint DataSize;
 
             [NativeTypeName("size_t")]
-            public nuint currentReadPos;
+            public nuint CurrentReadPos;
         }
     }
 }

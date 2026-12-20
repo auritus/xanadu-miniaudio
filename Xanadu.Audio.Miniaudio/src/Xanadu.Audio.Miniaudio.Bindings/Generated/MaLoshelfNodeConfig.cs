@@ -12,8 +12,8 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaLoshelfNodeConfig
 {
     [NativeTypeName("ma_node_config")]
-    public MaNodeConfig nodeConfig;
+    public MaNodeConfig NodeConfig;
 
     [NativeTypeName("ma_loshelf_config")]
-    public MaLoshelf2Config loshelf;
+    public MaLoshelf2Config Loshelf;
 }

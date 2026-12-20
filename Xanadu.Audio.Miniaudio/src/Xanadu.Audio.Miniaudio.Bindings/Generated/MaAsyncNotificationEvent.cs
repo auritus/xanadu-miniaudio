@@ -38,14 +38,14 @@ public unsafe partial struct MaAsyncNotificationEvent
     public static void Free(MaAsyncNotificationEvent* p) => NativeMemory.AlignedFree(p);
 
     /// <summary>Native type <c>ma_async_notification_callbacks</c>.</summary>
-    public ref MaAsyncNotificationCallbacks cb
+    public ref MaAsyncNotificationCallbacks Cb
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaAsyncNotificationCallbacks*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaAsyncNotificationEvent__cb);
     }
 
     /// <summary>Native type <c>ma_event</c>.</summary>
-    public MaEvent* e
+    public MaEvent* E
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => (MaEvent*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaAsyncNotificationEvent__e);

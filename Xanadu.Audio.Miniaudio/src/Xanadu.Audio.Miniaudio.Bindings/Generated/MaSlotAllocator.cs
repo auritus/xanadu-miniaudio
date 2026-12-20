@@ -12,19 +12,19 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaSlotAllocator
 {
     [NativeTypeName("ma_slot_allocator_group *")]
-    public MaSlotAllocatorGroup* pGroups;
+    public MaSlotAllocatorGroup* PGroups;
 
     [NativeTypeName("ma_uint32 *")]
-    public uint* pSlots;
+    public uint* PSlots;
 
     [NativeTypeName("ma_uint32")]
-    public uint count;
+    public uint Count;
 
     [NativeTypeName("ma_uint32")]
-    public uint capacity;
+    public uint Capacity;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 _ownsHeap;
+    public MaBool32 OwnsHeap;
 
-    public void* _pHeap;
+    public void* PHeap;
 }

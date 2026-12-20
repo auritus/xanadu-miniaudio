@@ -12,31 +12,31 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaResamplerConfig
 {
     [NativeTypeName("ma_format")]
-    public MaFormat format;
+    public MaFormat Format;
 
     [NativeTypeName("ma_uint32")]
-    public uint channels;
+    public uint Channels;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRateIn;
+    public uint SampleRateIn;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRateOut;
+    public uint SampleRateOut;
 
     [NativeTypeName("ma_resample_algorithm")]
-    public MaResampleAlgorithm algorithm;
+    public MaResampleAlgorithm Algorithm;
 
     [NativeTypeName("ma_resampling_backend_vtable *")]
-    public MaResamplingBackendVtable* pBackendVTable;
+    public MaResamplingBackendVtable* PBackendVTable;
 
-    public void* pBackendUserData;
+    public void* PBackendUserData;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L5416_C5")]
-    public _linear_e__Struct linear;
+    public _Linear_e__Struct Linear;
 
-    public partial struct _linear_e__Struct
+    public partial struct _Linear_e__Struct
     {
         [NativeTypeName("ma_uint32")]
-        public uint lpfOrder;
+        public uint LpfOrder;
     }
 }

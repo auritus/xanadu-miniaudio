@@ -12,41 +12,41 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaBackendCallbacks
 {
     [NativeTypeName("ma_result (*)(ma_context *, const ma_context_config *, ma_backend_callbacks *)")]
-    public delegate* unmanaged[Cdecl]<MaContext*, MaContextConfig*, MaBackendCallbacks*, MaResult> onContextInit;
+    public delegate* unmanaged[Cdecl]<MaContext*, MaContextConfig*, MaBackendCallbacks*, MaResult> OnContextInit;
 
     [NativeTypeName("ma_result (*)(ma_context *)")]
-    public delegate* unmanaged[Cdecl]<MaContext*, MaResult> onContextUninit;
+    public delegate* unmanaged[Cdecl]<MaContext*, MaResult> OnContextUninit;
 
     [NativeTypeName("ma_result (*)(ma_context *, ma_enum_devices_callback_proc, void *)")]
-    public delegate* unmanaged[Cdecl]<MaContext*, delegate* unmanaged[Cdecl]<MaContext*, MaDeviceType, MaDeviceInfo*, void*, MaBool32>, void*, MaResult> onContextEnumerateDevices;
+    public delegate* unmanaged[Cdecl]<MaContext*, delegate* unmanaged[Cdecl]<MaContext*, MaDeviceType, MaDeviceInfo*, void*, MaBool32>, void*, MaResult> OnContextEnumerateDevices;
 
     [NativeTypeName("ma_result (*)(ma_context *, ma_device_type, const ma_device_id *, ma_device_info *)")]
-    public delegate* unmanaged[Cdecl]<MaContext*, MaDeviceType, MaDeviceId*, MaDeviceInfo*, MaResult> onContextGetDeviceInfo;
+    public delegate* unmanaged[Cdecl]<MaContext*, MaDeviceType, MaDeviceId*, MaDeviceInfo*, MaResult> OnContextGetDeviceInfo;
 
     [NativeTypeName("ma_result (*)(ma_device *, const ma_device_config *, ma_device_descriptor *, ma_device_descriptor *)")]
-    public delegate* unmanaged[Cdecl]<MaDevice*, MaDeviceConfig*, MaDeviceDescriptor*, MaDeviceDescriptor*, MaResult> onDeviceInit;
+    public delegate* unmanaged[Cdecl]<MaDevice*, MaDeviceConfig*, MaDeviceDescriptor*, MaDeviceDescriptor*, MaResult> OnDeviceInit;
 
     [NativeTypeName("ma_result (*)(ma_device *)")]
-    public delegate* unmanaged[Cdecl]<MaDevice*, MaResult> onDeviceUninit;
+    public delegate* unmanaged[Cdecl]<MaDevice*, MaResult> OnDeviceUninit;
 
     [NativeTypeName("ma_result (*)(ma_device *)")]
-    public delegate* unmanaged[Cdecl]<MaDevice*, MaResult> onDeviceStart;
+    public delegate* unmanaged[Cdecl]<MaDevice*, MaResult> OnDeviceStart;
 
     [NativeTypeName("ma_result (*)(ma_device *)")]
-    public delegate* unmanaged[Cdecl]<MaDevice*, MaResult> onDeviceStop;
+    public delegate* unmanaged[Cdecl]<MaDevice*, MaResult> OnDeviceStop;
 
     [NativeTypeName("ma_result (*)(ma_device *, void *, ma_uint32, ma_uint32 *)")]
-    public delegate* unmanaged[Cdecl]<MaDevice*, void*, uint, uint*, MaResult> onDeviceRead;
+    public delegate* unmanaged[Cdecl]<MaDevice*, void*, uint, uint*, MaResult> OnDeviceRead;
 
     [NativeTypeName("ma_result (*)(ma_device *, const void *, ma_uint32, ma_uint32 *)")]
-    public delegate* unmanaged[Cdecl]<MaDevice*, void*, uint, uint*, MaResult> onDeviceWrite;
+    public delegate* unmanaged[Cdecl]<MaDevice*, void*, uint, uint*, MaResult> OnDeviceWrite;
 
     [NativeTypeName("ma_result (*)(ma_device *)")]
-    public delegate* unmanaged[Cdecl]<MaDevice*, MaResult> onDeviceDataLoop;
+    public delegate* unmanaged[Cdecl]<MaDevice*, MaResult> OnDeviceDataLoop;
 
     [NativeTypeName("ma_result (*)(ma_device *)")]
-    public delegate* unmanaged[Cdecl]<MaDevice*, MaResult> onDeviceDataLoopWakeup;
+    public delegate* unmanaged[Cdecl]<MaDevice*, MaResult> OnDeviceDataLoopWakeup;
 
     [NativeTypeName("ma_result (*)(ma_device *, ma_device_type, ma_device_info *)")]
-    public delegate* unmanaged[Cdecl]<MaDevice*, MaDeviceType, MaDeviceInfo*, MaResult> onDeviceGetInfo;
+    public delegate* unmanaged[Cdecl]<MaDevice*, MaDeviceType, MaDeviceInfo*, MaResult> OnDeviceGetInfo;
 }

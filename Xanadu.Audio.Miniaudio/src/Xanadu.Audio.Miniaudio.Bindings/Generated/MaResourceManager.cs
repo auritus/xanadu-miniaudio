@@ -38,42 +38,42 @@ public unsafe partial struct MaResourceManager
     public static void Free(MaResourceManager* p) => NativeMemory.AlignedFree(p);
 
     /// <summary>Native type <c>ma_resource_manager_config</c>.</summary>
-    public ref MaResourceManagerConfig config
+    public ref MaResourceManagerConfig Config
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaResourceManagerConfig*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaResourceManager__config);
     }
 
     /// <summary>Native type <c>ma_resource_manager_data_buffer_node *</c>.</summary>
-    public ref MaResourceManagerDataBufferNode* pRootDataBufferNode
+    public ref MaResourceManagerDataBufferNode* PRootDataBufferNode
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaResourceManagerDataBufferNode**)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaResourceManager__pRootDataBufferNode);
     }
 
     /// <summary>Native type <c>ma_mutex</c>.</summary>
-    public MaMutex* dataBufferBSTLock
+    public MaMutex* DataBufferBSTLock
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => (MaMutex*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaResourceManager__dataBufferBSTLock);
     }
 
     /// <summary>Native type <c>ma_job_queue</c>.</summary>
-    public MaJobQueue* jobQueue
+    public MaJobQueue* JobQueue
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => (MaJobQueue*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaResourceManager__jobQueue);
     }
 
     /// <summary>Native type <c>ma_default_vfs</c>.</summary>
-    public ref MaDefaultVfs defaultVFS
+    public ref MaDefaultVfs DefaultVFS
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaDefaultVfs*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaResourceManager__defaultVFS);
     }
 
     /// <summary>Native type <c>ma_log</c>.</summary>
-    public MaLog* log
+    public MaLog* Log
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => (MaLog*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaResourceManager__log);

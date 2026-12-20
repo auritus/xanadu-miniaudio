@@ -38,14 +38,14 @@ public unsafe partial struct MaFence
     public static void Free(MaFence* p) => NativeMemory.AlignedFree(p);
 
     /// <summary>Native type <c>ma_event</c>.</summary>
-    public MaEvent* e
+    public MaEvent* E
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => (MaEvent*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaFence__e);
     }
 
     /// <summary>Native type <c>ma_uint32</c>.</summary>
-    public ref uint counter
+    public ref uint Counter
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(uint*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaFence__counter);

@@ -14,274 +14,274 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaJob
 {
     [NativeTypeName("__AnonymousRecord_miniaudio_L6424_C5")]
-    public _toc_e__Union toc;
+    public _Toc_e__Union Toc;
 
     [NativeTypeName("ma_uint64")]
-    public ulong next;
+    public ulong Next;
 
     [NativeTypeName("ma_uint32")]
-    public uint order;
+    public uint Order;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L6437_C5")]
-    public _data_e__Union data;
+    public _Data_e__Union Data;
 
     [StructLayout(LayoutKind.Explicit)]
-    public partial struct _toc_e__Union
+    public partial struct _Toc_e__Union
     {
         [FieldOffset(0)]
         [NativeTypeName("__AnonymousRecord_miniaudio_L6426_C9")]
-        public _breakup_e__Struct breakup;
+        public _Breakup_e__Struct Breakup;
 
         [FieldOffset(0)]
         [NativeTypeName("ma_uint64")]
-        public ulong allocation;
+        public ulong Allocation;
 
-        public partial struct _breakup_e__Struct
+        public partial struct _Breakup_e__Struct
         {
             [NativeTypeName("ma_uint16")]
-            public ushort code;
+            public ushort Code;
 
             [NativeTypeName("ma_uint16")]
-            public ushort slot;
+            public ushort Slot;
 
             [NativeTypeName("ma_uint32")]
-            public uint refcount;
+            public uint Refcount;
         }
     }
 
     [StructLayout(LayoutKind.Explicit)]
-    public partial struct _data_e__Union
+    public partial struct _Data_e__Union
     {
         [FieldOffset(0)]
         [NativeTypeName("__AnonymousRecord_miniaudio_L6440_C9")]
-        public _custom_e__Struct custom;
+        public _Custom_e__Struct Custom;
 
         [FieldOffset(0)]
         [NativeTypeName("__AnonymousRecord_miniaudio_L6448_C9")]
-        public _resourceManager_e__Union resourceManager;
+        public _ResourceManager_e__Union ResourceManager;
 
         [FieldOffset(0)]
         [NativeTypeName("__AnonymousRecord_miniaudio_L6526_C9")]
-        public _device_e__Union device;
+        public _Device_e__Union Device;
 
-        public unsafe partial struct _custom_e__Struct
+        public unsafe partial struct _Custom_e__Struct
         {
             [NativeTypeName("ma_job_proc")]
-            public delegate* unmanaged[Cdecl]<MaJob*, MaResult> proc;
+            public delegate* unmanaged[Cdecl]<MaJob*, MaResult> Proc;
 
             [NativeTypeName("ma_uintptr")]
-            public ulong data0;
+            public ulong Data0;
 
             [NativeTypeName("ma_uintptr")]
-            public ulong data1;
+            public ulong Data1;
         }
 
         [StructLayout(LayoutKind.Explicit)]
-        public partial struct _resourceManager_e__Union
+        public partial struct _ResourceManager_e__Union
         {
             [FieldOffset(0)]
             [NativeTypeName("__AnonymousRecord_miniaudio_L6450_C13")]
-            public _loadDataBufferNode_e__Struct loadDataBufferNode;
+            public _LoadDataBufferNode_e__Struct LoadDataBufferNode;
 
             [FieldOffset(0)]
             [NativeTypeName("__AnonymousRecord_miniaudio_L6462_C13")]
-            public _freeDataBufferNode_e__Struct freeDataBufferNode;
+            public _FreeDataBufferNode_e__Struct FreeDataBufferNode;
 
             [FieldOffset(0)]
             [NativeTypeName("__AnonymousRecord_miniaudio_L6469_C13")]
-            public _pageDataBufferNode_e__Struct pageDataBufferNode;
+            public _PageDataBufferNode_e__Struct PageDataBufferNode;
 
             [FieldOffset(0)]
             [NativeTypeName("__AnonymousRecord_miniaudio_L6478_C13")]
-            public _loadDataBuffer_e__Struct loadDataBuffer;
+            public _LoadDataBuffer_e__Struct LoadDataBuffer;
 
             [FieldOffset(0)]
             [NativeTypeName("__AnonymousRecord_miniaudio_L6491_C13")]
-            public _freeDataBuffer_e__Struct freeDataBuffer;
+            public _FreeDataBuffer_e__Struct FreeDataBuffer;
 
             [FieldOffset(0)]
             [NativeTypeName("__AnonymousRecord_miniaudio_L6498_C13")]
-            public _loadDataStream_e__Struct loadDataStream;
+            public _LoadDataStream_e__Struct LoadDataStream;
 
             [FieldOffset(0)]
             [NativeTypeName("__AnonymousRecord_miniaudio_L6507_C13")]
-            public _freeDataStream_e__Struct freeDataStream;
+            public _FreeDataStream_e__Struct FreeDataStream;
 
             [FieldOffset(0)]
             [NativeTypeName("__AnonymousRecord_miniaudio_L6513_C13")]
-            public _pageDataStream_e__Struct pageDataStream;
+            public _PageDataStream_e__Struct PageDataStream;
 
             [FieldOffset(0)]
             [NativeTypeName("__AnonymousRecord_miniaudio_L6518_C13")]
-            public _seekDataStream_e__Struct seekDataStream;
+            public _SeekDataStream_e__Struct SeekDataStream;
 
-            public unsafe partial struct _loadDataBufferNode_e__Struct
+            public unsafe partial struct _LoadDataBufferNode_e__Struct
             {
-                public void* pResourceManager;
+                public void* PResourceManager;
 
-                public void* pDataBufferNode;
+                public void* PDataBufferNode;
 
                 [NativeTypeName("char *")]
-                public sbyte* pFilePath;
+                public sbyte* PFilePath;
 
                 [NativeTypeName("wchar_t *")]
-                public MaWchar* pFilePathW;
+                public MaWchar* PFilePathW;
 
                 [NativeTypeName("ma_uint32")]
-                public uint flags;
+                public uint Flags;
 
                 [NativeTypeName("ma_async_notification *")]
-                public void* pInitNotification;
+                public void* PInitNotification;
 
                 [NativeTypeName("ma_async_notification *")]
-                public void* pDoneNotification;
+                public void* PDoneNotification;
 
                 [NativeTypeName("ma_fence *")]
-                public MaFence* pInitFence;
+                public MaFence* PInitFence;
 
                 [NativeTypeName("ma_fence *")]
-                public MaFence* pDoneFence;
+                public MaFence* PDoneFence;
             }
 
-            public unsafe partial struct _freeDataBufferNode_e__Struct
+            public unsafe partial struct _FreeDataBufferNode_e__Struct
             {
-                public void* pResourceManager;
+                public void* PResourceManager;
 
-                public void* pDataBufferNode;
+                public void* PDataBufferNode;
 
                 [NativeTypeName("ma_async_notification *")]
-                public void* pDoneNotification;
+                public void* PDoneNotification;
 
                 [NativeTypeName("ma_fence *")]
-                public MaFence* pDoneFence;
+                public MaFence* PDoneFence;
             }
 
-            public unsafe partial struct _pageDataBufferNode_e__Struct
+            public unsafe partial struct _PageDataBufferNode_e__Struct
             {
-                public void* pResourceManager;
+                public void* PResourceManager;
 
-                public void* pDataBufferNode;
+                public void* PDataBufferNode;
 
-                public void* pDecoder;
+                public void* PDecoder;
 
                 [NativeTypeName("ma_async_notification *")]
-                public void* pDoneNotification;
+                public void* PDoneNotification;
 
                 [NativeTypeName("ma_fence *")]
-                public MaFence* pDoneFence;
+                public MaFence* PDoneFence;
             }
 
-            public unsafe partial struct _loadDataBuffer_e__Struct
+            public unsafe partial struct _LoadDataBuffer_e__Struct
             {
-                public void* pDataBuffer;
+                public void* PDataBuffer;
 
                 [NativeTypeName("ma_async_notification *")]
-                public void* pInitNotification;
+                public void* PInitNotification;
 
                 [NativeTypeName("ma_async_notification *")]
-                public void* pDoneNotification;
+                public void* PDoneNotification;
 
                 [NativeTypeName("ma_fence *")]
-                public MaFence* pInitFence;
+                public MaFence* PInitFence;
 
                 [NativeTypeName("ma_fence *")]
-                public MaFence* pDoneFence;
+                public MaFence* PDoneFence;
 
                 [NativeTypeName("ma_uint64")]
-                public ulong rangeBegInPCMFrames;
+                public ulong RangeBegInPCMFrames;
 
                 [NativeTypeName("ma_uint64")]
-                public ulong rangeEndInPCMFrames;
+                public ulong RangeEndInPCMFrames;
 
                 [NativeTypeName("ma_uint64")]
-                public ulong loopPointBegInPCMFrames;
+                public ulong LoopPointBegInPCMFrames;
 
                 [NativeTypeName("ma_uint64")]
-                public ulong loopPointEndInPCMFrames;
+                public ulong LoopPointEndInPCMFrames;
 
                 [NativeTypeName("ma_uint32")]
-                public uint isLooping;
+                public uint IsLooping;
             }
 
-            public unsafe partial struct _freeDataBuffer_e__Struct
+            public unsafe partial struct _FreeDataBuffer_e__Struct
             {
-                public void* pDataBuffer;
+                public void* PDataBuffer;
 
                 [NativeTypeName("ma_async_notification *")]
-                public void* pDoneNotification;
+                public void* PDoneNotification;
 
                 [NativeTypeName("ma_fence *")]
-                public MaFence* pDoneFence;
+                public MaFence* PDoneFence;
             }
 
-            public unsafe partial struct _loadDataStream_e__Struct
+            public unsafe partial struct _LoadDataStream_e__Struct
             {
-                public void* pDataStream;
+                public void* PDataStream;
 
                 [NativeTypeName("char *")]
-                public sbyte* pFilePath;
+                public sbyte* PFilePath;
 
                 [NativeTypeName("wchar_t *")]
-                public MaWchar* pFilePathW;
+                public MaWchar* PFilePathW;
 
                 [NativeTypeName("ma_uint64")]
-                public ulong initialSeekPoint;
+                public ulong InitialSeekPoint;
 
                 [NativeTypeName("ma_async_notification *")]
-                public void* pInitNotification;
+                public void* PInitNotification;
 
                 [NativeTypeName("ma_fence *")]
-                public MaFence* pInitFence;
+                public MaFence* PInitFence;
             }
 
-            public unsafe partial struct _freeDataStream_e__Struct
+            public unsafe partial struct _FreeDataStream_e__Struct
             {
-                public void* pDataStream;
+                public void* PDataStream;
 
                 [NativeTypeName("ma_async_notification *")]
-                public void* pDoneNotification;
+                public void* PDoneNotification;
 
                 [NativeTypeName("ma_fence *")]
-                public MaFence* pDoneFence;
+                public MaFence* PDoneFence;
             }
 
-            public unsafe partial struct _pageDataStream_e__Struct
+            public unsafe partial struct _PageDataStream_e__Struct
             {
-                public void* pDataStream;
+                public void* PDataStream;
 
                 [NativeTypeName("ma_uint32")]
-                public uint pageIndex;
+                public uint PageIndex;
             }
 
-            public unsafe partial struct _seekDataStream_e__Struct
+            public unsafe partial struct _SeekDataStream_e__Struct
             {
-                public void* pDataStream;
+                public void* PDataStream;
 
                 [NativeTypeName("ma_uint64")]
-                public ulong frameIndex;
+                public ulong FrameIndex;
             }
         }
 
         [StructLayout(LayoutKind.Explicit)]
-        public partial struct _device_e__Union
+        public partial struct _Device_e__Union
         {
             [FieldOffset(0)]
             [NativeTypeName("__AnonymousRecord_miniaudio_L6528_C13")]
-            public _aaudio_e__Union aaudio;
+            public _Aaudio_e__Union Aaudio;
 
             [StructLayout(LayoutKind.Explicit)]
-            public partial struct _aaudio_e__Union
+            public partial struct _Aaudio_e__Union
             {
                 [FieldOffset(0)]
                 [NativeTypeName("__AnonymousRecord_miniaudio_L6530_C17")]
-                public _reroute_e__Struct reroute;
+                public _Reroute_e__Struct Reroute;
 
-                public unsafe partial struct _reroute_e__Struct
+                public unsafe partial struct _Reroute_e__Struct
                 {
-                    public void* pDevice;
+                    public void* PDevice;
 
                     [NativeTypeName("ma_uint32")]
-                    public uint deviceType;
+                    public uint DeviceType;
                 }
             }
         }

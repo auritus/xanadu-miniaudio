@@ -17,18 +17,18 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaAudioBuffer
 {
     [NativeTypeName("ma_audio_buffer_ref")]
-    public MaAudioBufferRef @ref;
+    public MaAudioBufferRef Ref;
 
     [NativeTypeName("ma_allocation_callbacks")]
-    public MaAllocationCallbacks allocationCallbacks;
+    public MaAllocationCallbacks AllocationCallbacks;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 ownsData;
+    public MaBool32 OwnsData;
 
     [NativeTypeName("ma_uint8[1]")]
-    public __pExtraData_e__FixedBuffer _pExtraData;
+    public _PExtraData_e__FixedBuffer PExtraData;
 
-    public partial struct __pExtraData_e__FixedBuffer
+    public partial struct _PExtraData_e__FixedBuffer
     {
         public byte e0;
 

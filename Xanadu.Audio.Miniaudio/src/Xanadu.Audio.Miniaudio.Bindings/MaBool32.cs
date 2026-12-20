@@ -11,7 +11,7 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 
 /// <summary>
 /// C <c>ma_bool32</c> (a 4-byte integer, remapped in miniaudio.rsp). Converts implicitly to and from <see cref="bool"/>,
-/// so <c>if (Ma.SoundAtEnd(sound))</c> and <c>config.noDevice = true</c> work. Any non-zero value is true.
+/// so <c>if (Ma.SoundAtEnd(sound))</c> and <c>config.NoDevice = true</c> work. Any non-zero value is true.
 /// </summary>
 public readonly struct MaBool32(uint value) : IEquatable<MaBool32>
 {

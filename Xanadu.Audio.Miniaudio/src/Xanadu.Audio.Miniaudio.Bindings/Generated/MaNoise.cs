@@ -14,46 +14,46 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaNoise
 {
     [NativeTypeName("ma_data_source_base")]
-    public MaDataSourceBase ds;
+    public MaDataSourceBase Ds;
 
     [NativeTypeName("ma_noise_config")]
-    public MaNoiseConfig config;
+    public MaNoiseConfig Config;
 
     [NativeTypeName("ma_lcg")]
-    public MaLcg lcg;
+    public MaLcg Lcg;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L10265_C5")]
-    public _state_e__Union state;
+    public _State_e__Union State;
 
-    public void* _pHeap;
+    public void* PHeap;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 _ownsHeap;
+    public MaBool32 OwnsHeap;
 
     [StructLayout(LayoutKind.Explicit)]
-    public partial struct _state_e__Union
+    public partial struct _State_e__Union
     {
         [FieldOffset(0)]
         [NativeTypeName("__AnonymousRecord_miniaudio_L10267_C9")]
-        public _pink_e__Struct pink;
+        public _Pink_e__Struct Pink;
 
         [FieldOffset(0)]
         [NativeTypeName("__AnonymousRecord_miniaudio_L10273_C9")]
-        public _brownian_e__Struct brownian;
+        public _Brownian_e__Struct Brownian;
 
-        public unsafe partial struct _pink_e__Struct
+        public unsafe partial struct _Pink_e__Struct
         {
-            public double** bin;
+            public double** Bin;
 
-            public double* accumulation;
+            public double* Accumulation;
 
             [NativeTypeName("ma_uint32 *")]
-            public uint* counter;
+            public uint* Counter;
         }
 
-        public unsafe partial struct _brownian_e__Struct
+        public unsafe partial struct _Brownian_e__Struct
         {
-            public double* accumulation;
+            public double* Accumulation;
         }
     }
 }

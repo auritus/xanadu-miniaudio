@@ -12,28 +12,28 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaHpf
 {
     [NativeTypeName("ma_format")]
-    public MaFormat format;
+    public MaFormat Format;
 
     [NativeTypeName("ma_uint32")]
-    public uint channels;
+    public uint Channels;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRate;
+    public uint SampleRate;
 
     [NativeTypeName("ma_uint32")]
-    public uint hpf1Count;
+    public uint Hpf1Count;
 
     [NativeTypeName("ma_uint32")]
-    public uint hpf2Count;
+    public uint Hpf2Count;
 
     [NativeTypeName("ma_hpf1 *")]
-    public MaHpf1* pHPF1;
+    public MaHpf1* PHPF1;
 
     [NativeTypeName("ma_hpf2 *")]
-    public MaHpf2* pHPF2;
+    public MaHpf2* PHPF2;
 
-    public void* _pHeap;
+    public void* PHeap;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 _ownsHeap;
+    public MaBool32 OwnsHeap;
 }

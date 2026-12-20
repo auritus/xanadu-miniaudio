@@ -12,14 +12,14 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaNodeInputBus
 {
     [NativeTypeName("ma_node_output_bus")]
-    public MaNodeOutputBus head;
+    public MaNodeOutputBus Head;
 
     [NativeTypeName("ma_uint32")]
-    public uint nextCounter;
+    public uint NextCounter;
 
     [NativeTypeName("ma_spinlock")]
-    public uint @lock;
+    public uint Lock;
 
     [NativeTypeName("ma_uint8")]
-    public byte channels;
+    public byte Channels;
 }

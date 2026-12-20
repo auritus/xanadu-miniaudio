@@ -12,8 +12,8 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaDelayNodeConfig
 {
     [NativeTypeName("ma_node_config")]
-    public MaNodeConfig nodeConfig;
+    public MaNodeConfig NodeConfig;
 
     [NativeTypeName("ma_delay_config")]
-    public MaDelayConfig delay;
+    public MaDelayConfig Delay;
 }

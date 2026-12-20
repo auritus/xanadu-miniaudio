@@ -38,354 +38,354 @@ public unsafe partial struct MaDevice
     public static void Free(MaDevice* p) => NativeMemory.AlignedFree(p);
 
     /// <summary>Native type <c>ma_context *</c>.</summary>
-    public ref MaContext* pContext
+    public ref MaContext* PContext
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaContext**)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__pContext);
     }
 
     /// <summary>Native type <c>ma_device_type</c>.</summary>
-    public ref MaDeviceType type
+    public ref MaDeviceType Type
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaDeviceType*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__type);
     }
 
     /// <summary>Native type <c>ma_uint32</c>.</summary>
-    public ref uint sampleRate
+    public ref uint SampleRate
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(uint*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__sampleRate);
     }
 
     /// <summary>Native type <c>ma_atomic_device_state</c>.</summary>
-    public ref MaAtomicDeviceState state
+    public ref MaAtomicDeviceState State
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaAtomicDeviceState*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__state);
     }
 
     /// <summary>Native type <c>ma_device_data_proc</c>.</summary>
-    public ref delegate* unmanaged[Cdecl]<MaDevice*, void*, void*, uint, void> onData
+    public ref delegate* unmanaged[Cdecl]<MaDevice*, void*, void*, uint, void> OnData
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(delegate* unmanaged[Cdecl]<MaDevice*, void*, void*, uint, void>*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__onData);
     }
 
     /// <summary>Native type <c>ma_device_notification_proc</c>.</summary>
-    public ref delegate* unmanaged[Cdecl]<MaDeviceNotification*, void> onNotification
+    public ref delegate* unmanaged[Cdecl]<MaDeviceNotification*, void> OnNotification
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(delegate* unmanaged[Cdecl]<MaDeviceNotification*, void>*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__onNotification);
     }
 
     /// <summary>Native type <c>ma_stop_proc</c>.</summary>
-    public ref delegate* unmanaged[Cdecl]<MaDevice*, void> onStop
+    public ref delegate* unmanaged[Cdecl]<MaDevice*, void> OnStop
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(delegate* unmanaged[Cdecl]<MaDevice*, void>*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__onStop);
     }
 
-    public ref void* pUserData
+    public ref void* PUserData
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(void**)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__pUserData);
     }
 
     /// <summary>Native type <c>ma_mutex</c>.</summary>
-    public MaMutex* startStopLock
+    public MaMutex* StartStopLock
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => (MaMutex*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__startStopLock);
     }
 
     /// <summary>Native type <c>ma_event</c>.</summary>
-    public MaEvent* wakeupEvent
+    public MaEvent* WakeupEvent
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => (MaEvent*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__wakeupEvent);
     }
 
     /// <summary>Native type <c>ma_event</c>.</summary>
-    public MaEvent* startEvent
+    public MaEvent* StartEvent
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => (MaEvent*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__startEvent);
     }
 
     /// <summary>Native type <c>ma_event</c>.</summary>
-    public MaEvent* stopEvent
+    public MaEvent* StopEvent
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => (MaEvent*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__stopEvent);
     }
 
     /// <summary>Native type <c>ma_thread</c>.</summary>
-    public MaThread* thread
+    public MaThread* Thread
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => (MaThread*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__thread);
     }
 
     /// <summary>Native type <c>ma_result</c>.</summary>
-    public ref MaResult workResult
+    public ref MaResult WorkResult
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaResult*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__workResult);
     }
 
     /// <summary>Native type <c>ma_bool8</c>.</summary>
-    public ref MaBool8 isOwnerOfContext
+    public ref MaBool8 IsOwnerOfContext
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaBool8*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__isOwnerOfContext);
     }
 
     /// <summary>Native type <c>ma_bool8</c>.</summary>
-    public ref MaBool8 noPreSilencedOutputBuffer
+    public ref MaBool8 NoPreSilencedOutputBuffer
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaBool8*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__noPreSilencedOutputBuffer);
     }
 
     /// <summary>Native type <c>ma_bool8</c>.</summary>
-    public ref MaBool8 noClip
+    public ref MaBool8 NoClip
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaBool8*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__noClip);
     }
 
     /// <summary>Native type <c>ma_bool8</c>.</summary>
-    public ref MaBool8 noDisableDenormals
+    public ref MaBool8 NoDisableDenormals
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaBool8*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__noDisableDenormals);
     }
 
     /// <summary>Native type <c>ma_bool8</c>.</summary>
-    public ref MaBool8 noFixedSizedCallback
+    public ref MaBool8 NoFixedSizedCallback
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaBool8*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__noFixedSizedCallback);
     }
 
     /// <summary>Native type <c>ma_atomic_float</c>.</summary>
-    public ref MaAtomicFloat masterVolumeFactor
+    public ref MaAtomicFloat MasterVolumeFactor
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaAtomicFloat*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__masterVolumeFactor);
     }
 
     /// <summary>Native type <c>ma_duplex_rb</c>.</summary>
-    public ref MaDuplexRb duplexRB
+    public ref MaDuplexRb DuplexRB
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaDuplexRb*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__duplexRB);
     }
 
     /// <summary>Native type <c>__AnonymousRecord_miniaudio_L7804_C5</c>.</summary>
-    public ref _resampling_e__Struct resampling
+    public ref _Resampling_e__Struct Resampling
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => ref *(_resampling_e__Struct*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__resampling);
+        get => ref *(_Resampling_e__Struct*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__resampling);
     }
 
     /// <summary>Native type <c>__AnonymousRecord_miniaudio_L7814_C5</c>.</summary>
-    public ref _playback_e__Struct playback
+    public ref _Playback_e__Struct Playback
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => ref *(_playback_e__Struct*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__playback);
+        get => ref *(_Playback_e__Struct*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__playback);
     }
 
     /// <summary>Native type <c>__AnonymousRecord_miniaudio_L7840_C5</c>.</summary>
-    public ref _capture_e__Struct capture
+    public ref _Capture_e__Struct Capture
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => ref *(_capture_e__Struct*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__capture);
+        get => ref *(_Capture_e__Struct*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaDevice__capture);
     }
 
-    public unsafe partial struct _capture_e__Struct
+    public unsafe partial struct _Capture_e__Struct
     {
         [NativeTypeName("ma_device_id *")]
-        public MaDeviceId* pID;
+        public MaDeviceId* PID;
 
         [NativeTypeName("ma_device_id")]
-        public MaDeviceId id;
+        public MaDeviceId Id;
 
         [NativeTypeName("char[256]")]
-        public _name_e__FixedBuffer name;
+        public _Name_e__FixedBuffer Name;
 
         [NativeTypeName("ma_share_mode")]
-        public MaShareMode shareMode;
+        public MaShareMode ShareMode;
 
         [NativeTypeName("ma_format")]
-        public MaFormat format;
+        public MaFormat Format;
 
         [NativeTypeName("ma_uint32")]
-        public uint channels;
+        public uint Channels;
 
         [NativeTypeName("ma_channel[254]")]
-        public _channelMap_e__FixedBuffer channelMap;
+        public _ChannelMap_e__FixedBuffer ChannelMap;
 
         [NativeTypeName("ma_format")]
-        public MaFormat internalFormat;
+        public MaFormat InternalFormat;
 
         [NativeTypeName("ma_uint32")]
-        public uint internalChannels;
+        public uint InternalChannels;
 
         [NativeTypeName("ma_uint32")]
-        public uint internalSampleRate;
+        public uint InternalSampleRate;
 
         [NativeTypeName("ma_channel[254]")]
-        public _internalChannelMap_e__FixedBuffer internalChannelMap;
+        public _InternalChannelMap_e__FixedBuffer InternalChannelMap;
 
         [NativeTypeName("ma_uint32")]
-        public uint internalPeriodSizeInFrames;
+        public uint InternalPeriodSizeInFrames;
 
         [NativeTypeName("ma_uint32")]
-        public uint internalPeriods;
+        public uint InternalPeriods;
 
         [NativeTypeName("ma_channel_mix_mode")]
-        public MaChannelMixMode channelMixMode;
+        public MaChannelMixMode ChannelMixMode;
 
         [NativeTypeName("ma_bool32")]
-        public MaBool32 calculateLFEFromSpatialChannels;
+        public MaBool32 CalculateLFEFromSpatialChannels;
 
         [NativeTypeName("ma_data_converter")]
-        public MaDataConverter converter;
+        public MaDataConverter Converter;
 
-        public void* pIntermediaryBuffer;
-
-        [NativeTypeName("ma_uint32")]
-        public uint intermediaryBufferCap;
+        public void* PIntermediaryBuffer;
 
         [NativeTypeName("ma_uint32")]
-        public uint intermediaryBufferLen;
+        public uint IntermediaryBufferCap;
+
+        [NativeTypeName("ma_uint32")]
+        public uint IntermediaryBufferLen;
 
         [InlineArray(256)]
-        public partial struct _name_e__FixedBuffer
+        public partial struct _Name_e__FixedBuffer
         {
             public sbyte e0;
         }
 
         [InlineArray(254)]
-        public partial struct _channelMap_e__FixedBuffer
+        public partial struct _ChannelMap_e__FixedBuffer
         {
             public byte e0;
         }
 
         [InlineArray(254)]
-        public partial struct _internalChannelMap_e__FixedBuffer
+        public partial struct _InternalChannelMap_e__FixedBuffer
         {
             public byte e0;
         }
     }
 
-    public unsafe partial struct _playback_e__Struct
+    public unsafe partial struct _Playback_e__Struct
     {
         [NativeTypeName("ma_device_id *")]
-        public MaDeviceId* pID;
+        public MaDeviceId* PID;
 
         [NativeTypeName("ma_device_id")]
-        public MaDeviceId id;
+        public MaDeviceId Id;
 
         [NativeTypeName("char[256]")]
-        public _name_e__FixedBuffer name;
+        public _Name_e__FixedBuffer Name;
 
         [NativeTypeName("ma_share_mode")]
-        public MaShareMode shareMode;
+        public MaShareMode ShareMode;
 
         [NativeTypeName("ma_format")]
-        public MaFormat format;
+        public MaFormat Format;
 
         [NativeTypeName("ma_uint32")]
-        public uint channels;
+        public uint Channels;
 
         [NativeTypeName("ma_channel[254]")]
-        public _channelMap_e__FixedBuffer channelMap;
+        public _ChannelMap_e__FixedBuffer ChannelMap;
 
         [NativeTypeName("ma_format")]
-        public MaFormat internalFormat;
+        public MaFormat InternalFormat;
 
         [NativeTypeName("ma_uint32")]
-        public uint internalChannels;
+        public uint InternalChannels;
 
         [NativeTypeName("ma_uint32")]
-        public uint internalSampleRate;
+        public uint InternalSampleRate;
 
         [NativeTypeName("ma_channel[254]")]
-        public _internalChannelMap_e__FixedBuffer internalChannelMap;
+        public _InternalChannelMap_e__FixedBuffer InternalChannelMap;
 
         [NativeTypeName("ma_uint32")]
-        public uint internalPeriodSizeInFrames;
+        public uint InternalPeriodSizeInFrames;
 
         [NativeTypeName("ma_uint32")]
-        public uint internalPeriods;
+        public uint InternalPeriods;
 
         [NativeTypeName("ma_channel_mix_mode")]
-        public MaChannelMixMode channelMixMode;
+        public MaChannelMixMode ChannelMixMode;
 
         [NativeTypeName("ma_bool32")]
-        public MaBool32 calculateLFEFromSpatialChannels;
+        public MaBool32 CalculateLFEFromSpatialChannels;
 
         [NativeTypeName("ma_data_converter")]
-        public MaDataConverter converter;
+        public MaDataConverter Converter;
 
-        public void* pIntermediaryBuffer;
-
-        [NativeTypeName("ma_uint32")]
-        public uint intermediaryBufferCap;
+        public void* PIntermediaryBuffer;
 
         [NativeTypeName("ma_uint32")]
-        public uint intermediaryBufferLen;
+        public uint IntermediaryBufferCap;
 
-        public void* pInputCache;
+        [NativeTypeName("ma_uint32")]
+        public uint IntermediaryBufferLen;
 
-        [NativeTypeName("ma_uint64")]
-        public ulong inputCacheCap;
-
-        [NativeTypeName("ma_uint64")]
-        public ulong inputCacheConsumed;
+        public void* PInputCache;
 
         [NativeTypeName("ma_uint64")]
-        public ulong inputCacheRemaining;
+        public ulong InputCacheCap;
+
+        [NativeTypeName("ma_uint64")]
+        public ulong InputCacheConsumed;
+
+        [NativeTypeName("ma_uint64")]
+        public ulong InputCacheRemaining;
 
         [InlineArray(256)]
-        public partial struct _name_e__FixedBuffer
+        public partial struct _Name_e__FixedBuffer
         {
             public sbyte e0;
         }
 
         [InlineArray(254)]
-        public partial struct _channelMap_e__FixedBuffer
+        public partial struct _ChannelMap_e__FixedBuffer
         {
             public byte e0;
         }
 
         [InlineArray(254)]
-        public partial struct _internalChannelMap_e__FixedBuffer
+        public partial struct _InternalChannelMap_e__FixedBuffer
         {
             public byte e0;
         }
     }
 
-    public unsafe partial struct _resampling_e__Struct
+    public unsafe partial struct _Resampling_e__Struct
     {
         [NativeTypeName("ma_resample_algorithm")]
-        public MaResampleAlgorithm algorithm;
+        public MaResampleAlgorithm Algorithm;
 
         [NativeTypeName("ma_resampling_backend_vtable *")]
-        public MaResamplingBackendVtable* pBackendVTable;
+        public MaResamplingBackendVtable* PBackendVTable;
 
-        public void* pBackendUserData;
+        public void* PBackendUserData;
 
         [NativeTypeName("__AnonymousRecord_miniaudio_L7809_C9")]
-        public _linear_e__Struct linear;
+        public _Linear_e__Struct Linear;
 
-        public partial struct _linear_e__Struct
+        public partial struct _Linear_e__Struct
         {
             [NativeTypeName("ma_uint32")]
-            public uint lpfOrder;
+            public uint LpfOrder;
         }
     }
 }

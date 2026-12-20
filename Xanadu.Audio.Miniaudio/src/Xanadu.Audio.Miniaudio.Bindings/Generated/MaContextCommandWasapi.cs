@@ -13,54 +13,54 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 
 public unsafe partial struct MaContextCommandWasapi
 {
-    public int code;
+    public int Code;
 
     [NativeTypeName("ma_event *")]
-    public MaEvent* pEvent;
+    public MaEvent* PEvent;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L7351_C5")]
-    public _data_e__Union data;
+    public _Data_e__Union Data;
 
     [StructLayout(LayoutKind.Explicit)]
-    public partial struct _data_e__Union
+    public partial struct _Data_e__Union
     {
         [FieldOffset(0)]
         [NativeTypeName("__AnonymousRecord_miniaudio_L7353_C9")]
-        public _quit_e__Struct quit;
+        public _Quit_e__Struct Quit;
 
         [FieldOffset(0)]
         [NativeTypeName("__AnonymousRecord_miniaudio_L7357_C9")]
-        public _createAudioClient_e__Struct createAudioClient;
+        public _CreateAudioClient_e__Struct CreateAudioClient;
 
         [FieldOffset(0)]
         [NativeTypeName("__AnonymousRecord_miniaudio_L7364_C9")]
-        public _releaseAudioClient_e__Struct releaseAudioClient;
+        public _ReleaseAudioClient_e__Struct ReleaseAudioClient;
 
-        public partial struct _quit_e__Struct
+        public partial struct _Quit_e__Struct
         {
-            public int _unused;
+            public int Unused;
         }
 
-        public unsafe partial struct _createAudioClient_e__Struct
+        public unsafe partial struct _CreateAudioClient_e__Struct
         {
             [NativeTypeName("ma_device_type")]
-            public MaDeviceType deviceType;
+            public MaDeviceType DeviceType;
 
-            public void* pAudioClient;
+            public void* PAudioClient;
 
-            public void** ppAudioClientService;
+            public void** PpAudioClientService;
 
             [NativeTypeName("ma_result *")]
-            public MaResult* pResult;
+            public MaResult* PResult;
         }
 
-        public unsafe partial struct _releaseAudioClient_e__Struct
+        public unsafe partial struct _ReleaseAudioClient_e__Struct
         {
             [NativeTypeName("ma_device *")]
-            public MaDevice* pDevice;
+            public MaDevice* PDevice;
 
             [NativeTypeName("ma_device_type")]
-            public MaDeviceType deviceType;
+            public MaDeviceType DeviceType;
         }
     }
 }

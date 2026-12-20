@@ -12,13 +12,13 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaDelay
 {
     [NativeTypeName("ma_delay_config")]
-    public MaDelayConfig config;
+    public MaDelayConfig Config;
 
     [NativeTypeName("ma_uint32")]
-    public uint cursor;
+    public uint Cursor;
 
     [NativeTypeName("ma_uint32")]
-    public uint bufferSizeInFrames;
+    public uint BufferSizeInFrames;
 
-    public float* pBuffer;
+    public float* PBuffer;
 }

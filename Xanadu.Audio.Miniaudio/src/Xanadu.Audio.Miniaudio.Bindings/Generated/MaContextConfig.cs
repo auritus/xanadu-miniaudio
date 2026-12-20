@@ -12,82 +12,82 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaContextConfig
 {
     [NativeTypeName("ma_log *")]
-    public MaLog* pLog;
+    public MaLog* PLog;
 
     [NativeTypeName("ma_thread_priority")]
-    public MaThreadPriority threadPriority;
+    public MaThreadPriority ThreadPriority;
 
     [NativeTypeName("size_t")]
-    public nuint threadStackSize;
+    public nuint ThreadStackSize;
 
-    public void* pUserData;
+    public void* PUserData;
 
     [NativeTypeName("ma_allocation_callbacks")]
-    public MaAllocationCallbacks allocationCallbacks;
+    public MaAllocationCallbacks AllocationCallbacks;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L7317_C5")]
-    public _dsound_e__Struct dsound;
+    public _Dsound_e__Struct Dsound;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L7321_C5")]
-    public _alsa_e__Struct alsa;
+    public _Alsa_e__Struct Alsa;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L7325_C5")]
-    public _pulse_e__Struct pulse;
+    public _Pulse_e__Struct Pulse;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L7331_C5")]
-    public _coreaudio_e__Struct coreaudio;
+    public _Coreaudio_e__Struct Coreaudio;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L7338_C5")]
-    public _jack_e__Struct jack;
+    public _Jack_e__Struct Jack;
 
     [NativeTypeName("ma_backend_callbacks")]
-    public MaBackendCallbacks custom;
+    public MaBackendCallbacks Custom;
 
-    public unsafe partial struct _dsound_e__Struct
+    public unsafe partial struct _Dsound_e__Struct
     {
         [NativeTypeName("ma_handle")]
-        public void* hWnd;
+        public void* HWnd;
     }
 
-    public partial struct _alsa_e__Struct
+    public partial struct _Alsa_e__Struct
     {
         [NativeTypeName("ma_bool32")]
-        public MaBool32 useVerboseDeviceEnumeration;
+        public MaBool32 UseVerboseDeviceEnumeration;
     }
 
-    public unsafe partial struct _pulse_e__Struct
+    public unsafe partial struct _Pulse_e__Struct
     {
         [NativeTypeName("const char *")]
-        public sbyte* pApplicationName;
+        public sbyte* PApplicationName;
 
         [NativeTypeName("const char *")]
-        public sbyte* pServerName;
+        public sbyte* PServerName;
 
         [NativeTypeName("ma_bool32")]
-        public MaBool32 tryAutoSpawn;
+        public MaBool32 TryAutoSpawn;
     }
 
-    public partial struct _coreaudio_e__Struct
+    public partial struct _Coreaudio_e__Struct
     {
         [NativeTypeName("ma_ios_session_category")]
-        public MaIosSessionCategory sessionCategory;
+        public MaIosSessionCategory SessionCategory;
 
         [NativeTypeName("ma_uint32")]
-        public uint sessionCategoryOptions;
+        public uint SessionCategoryOptions;
 
         [NativeTypeName("ma_bool32")]
-        public MaBool32 noAudioSessionActivate;
+        public MaBool32 NoAudioSessionActivate;
 
         [NativeTypeName("ma_bool32")]
-        public MaBool32 noAudioSessionDeactivate;
+        public MaBool32 NoAudioSessionDeactivate;
     }
 
-    public unsafe partial struct _jack_e__Struct
+    public unsafe partial struct _Jack_e__Struct
     {
         [NativeTypeName("const char *")]
-        public sbyte* pClientName;
+        public sbyte* PClientName;
 
         [NativeTypeName("ma_bool32")]
-        public MaBool32 tryStartServer;
+        public MaBool32 TryStartServer;
     }
 }

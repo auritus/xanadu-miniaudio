@@ -12,5 +12,5 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaAtomicFloat
 {
     [NativeTypeName("ma_float")]
-    public float value;
+    public float Value;
 }

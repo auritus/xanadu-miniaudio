@@ -24,9 +24,9 @@ unsafe
     }
 
     MaEngineConfig config = EngineConfigInit();
-    config.noDevice = true;
-    config.channels = 2;
-    config.sampleRate = 48000;
+    config.NoDevice = true;
+    config.Channels = 2;
+    config.SampleRate = 48000;
 
     MaEngine* engine = MaEngine.Alloc();
 

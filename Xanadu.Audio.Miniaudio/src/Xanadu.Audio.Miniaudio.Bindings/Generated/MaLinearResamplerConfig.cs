@@ -12,19 +12,19 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaLinearResamplerConfig
 {
     [NativeTypeName("ma_format")]
-    public MaFormat format;
+    public MaFormat Format;
 
     [NativeTypeName("ma_uint32")]
-    public uint channels;
+    public uint Channels;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRateIn;
+    public uint SampleRateIn;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRateOut;
+    public uint SampleRateOut;
 
     [NativeTypeName("ma_uint32")]
-    public uint lpfOrder;
+    public uint LpfOrder;
 
-    public double lpfNyquistFactor;
+    public double LpfNyquistFactor;
 }

@@ -15,8 +15,8 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 /// <remarks>
 /// <code>
 /// using var userData = new MaUserData&lt;State&gt;(state);
-/// config.pUserData = userData;                                                 // before DeviceInit
-/// var state = MaUserData&lt;State&gt;.FromNativePointer(pDevice->pUserData);   // in the [UnmanagedCallersOnly] callback
+/// config.PUserData = userData;                                                 // before DeviceInit
+/// var state = MaUserData&lt;State&gt;.FromNativePointer(pDevice->PUserData);   // in the [UnmanagedCallersOnly] callback
 /// </code>
 /// The handle keeps the object alive until <see cref="Dispose"/>; dispose only after the native object is
 /// uninitialized. <see cref="FromNativePointer"/> does not allocate and is safe to call on the audio thread.

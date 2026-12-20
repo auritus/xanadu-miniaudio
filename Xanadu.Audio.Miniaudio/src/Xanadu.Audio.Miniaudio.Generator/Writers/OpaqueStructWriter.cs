@@ -13,6 +13,7 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Xanadu.Audio.Miniaudio.Generator.ClangSharp;
 using Xanadu.Audio.Miniaudio.Generator.Extensions;
 using Xanadu.Audio.Miniaudio.Generator.Model;
+using Xanadu.Audio.Miniaudio.Generator.Services;
 
 namespace Xanadu.Audio.Miniaudio.Generator.Writers;
 
@@ -32,11 +33,13 @@ internal sealed class OpaqueStructWriter : IFileGenerator
     /// <param name="opaqueType">The catalog entry of the struct: its C name and the fields that the catalog lists.</param>
     /// <param name="output">The output of the primary target, generated with C# names.</param>
     /// <param name="opaqueNames">The C# names of all opaque structs; embedded ones become pointer properties.</param>
+    /// <param name="naming">Gives the C# names of the fields that the catalog lists by their C names.</param>
     public OpaqueStructWriter(
         CSharpName name,
         OpaqueType opaqueType,
         ClangSharpOutput output,
-        IReadOnlySet<CSharpName> opaqueNames)
+        IReadOnlySet<CSharpName> opaqueNames,
+        INamingService naming)
     {
         _name = name;
         _cType = opaqueType.TypeName;
@@ -51,14 +54,20 @@ internal sealed class OpaqueStructWriter : IFileGenerator
 
         _usings.UnionWith(((CompilationUnitSyntax)typeDecl.Syntax.SyntaxTree.GetRoot()).Usings.Select(u => u.Name!.ToString()));
 
-        var catalogFields = opaqueType.MemberNames.Select(fieldName => fieldName.Value).ToHashSet(StringComparer.Ordinal);
+        // The catalog lists C names; the declaration has C# names.
+        var catalogFields = opaqueType.MemberNames.ToDictionary(
+            fieldName => naming.GetFieldCSharpName(_cType, fieldName).Value,
+            StringComparer.Ordinal);
         var nestedToCopy = new SortedSet<string>(StringComparer.Ordinal);
 
         foreach (var field in ((StructDeclarationSyntax)typeDecl.Syntax).EnumerateInstanceFields())
         {
-            foreach (var variable in field.Declaration.Variables.Where(v => catalogFields.Contains(v.Identifier.ValueText)))
+            foreach (var variable in field.Declaration.Variables)
             {
-                _accessors.Add(CreateAccessor(output, opaqueNames, field, variable, typeDecl, nestedToCopy));
+                if (catalogFields.TryGetValue(variable.Identifier.ValueText, out var cField))
+                {
+                    _accessors.Add(CreateAccessor(output, opaqueNames, field, variable, cField, typeDecl, nestedToCopy));
+                }
             }
         }
 
@@ -145,10 +154,10 @@ internal sealed class OpaqueStructWriter : IFileGenerator
         IReadOnlySet<CSharpName> opaqueNames,
         FieldDeclarationSyntax field,
         VariableDeclaratorSyntax variable,
+        CName cField,
         TypeDecl owner,
         SortedSet<string> nestedToCopy)
     {
-        var cName = variable.Identifier.ValueText;
         var byPointer = false;
 
         // Unresolved names are remapped typedefs (MaBool8, MaMutex): opaque ones by name, the others portable.
@@ -170,7 +179,7 @@ internal sealed class OpaqueStructWriter : IFileGenerator
             field.Declaration.Type.ToString(),
             field.AttributeLists.GetNativeTypeName(),
             byPointer,
-            AddLayoutField(cName, new LayoutQuery(LayoutOperator.OffsetOf, _cType, new CName(cName))));
+            AddLayoutField(cField.Value, new LayoutQuery(LayoutOperator.OffsetOf, _cType, cField)));
     }
 
     private static void WriteAccessor(TextWriter writer, Accessor accessor)

@@ -12,13 +12,13 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaPanner
 {
     [NativeTypeName("ma_format")]
-    public MaFormat format;
+    public MaFormat Format;
 
     [NativeTypeName("ma_uint32")]
-    public uint channels;
+    public uint Channels;
 
     [NativeTypeName("ma_pan_mode")]
-    public MaPanMode mode;
+    public MaPanMode Mode;
 
-    public float pan;
+    public float Pan;
 }

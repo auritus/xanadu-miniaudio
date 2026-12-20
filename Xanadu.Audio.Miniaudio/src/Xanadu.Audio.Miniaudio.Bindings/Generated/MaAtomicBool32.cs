@@ -12,5 +12,5 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaAtomicBool32
 {
     [NativeTypeName("ma_bool32")]
-    public MaBool32 value;
+    public MaBool32 Value;
 }

@@ -12,8 +12,8 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaBiquadNode
 {
     [NativeTypeName("ma_node_base")]
-    public MaNodeBase baseNode;
+    public MaNodeBase BaseNode;
 
     [NativeTypeName("ma_biquad")]
-    public MaBiquad biquad;
+    public MaBiquad Biquad;
 }

@@ -12,8 +12,8 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaJobQueueConfig
 {
     [NativeTypeName("ma_uint32")]
-    public uint flags;
+    public uint Flags;
 
     [NativeTypeName("ma_uint32")]
-    public uint capacity;
+    public uint Capacity;
 }

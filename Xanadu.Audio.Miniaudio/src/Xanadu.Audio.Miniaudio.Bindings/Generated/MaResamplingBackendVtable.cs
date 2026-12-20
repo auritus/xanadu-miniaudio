@@ -12,32 +12,32 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaResamplingBackendVtable
 {
     [NativeTypeName("ma_result (*)(void *, const ma_resampler_config *, size_t *)")]
-    public delegate* unmanaged[Cdecl]<void*, MaResamplerConfig*, nuint*, MaResult> onGetHeapSize;
+    public delegate* unmanaged[Cdecl]<void*, MaResamplerConfig*, nuint*, MaResult> OnGetHeapSize;
 
     [NativeTypeName("ma_result (*)(void *, const ma_resampler_config *, void *, ma_resampling_backend **)")]
-    public delegate* unmanaged[Cdecl]<void*, MaResamplerConfig*, void*, void**, MaResult> onInit;
+    public delegate* unmanaged[Cdecl]<void*, MaResamplerConfig*, void*, void**, MaResult> OnInit;
 
     [NativeTypeName("void (*)(void *, ma_resampling_backend *, const ma_allocation_callbacks *)")]
-    public delegate* unmanaged[Cdecl]<void*, void*, MaAllocationCallbacks*, void> onUninit;
+    public delegate* unmanaged[Cdecl]<void*, void*, MaAllocationCallbacks*, void> OnUninit;
 
     [NativeTypeName("ma_result (*)(void *, ma_resampling_backend *, const void *, ma_uint64 *, void *, ma_uint64 *)")]
-    public delegate* unmanaged[Cdecl]<void*, void*, void*, ulong*, void*, ulong*, MaResult> onProcess;
+    public delegate* unmanaged[Cdecl]<void*, void*, void*, ulong*, void*, ulong*, MaResult> OnProcess;
 
     [NativeTypeName("ma_result (*)(void *, ma_resampling_backend *, ma_uint32, ma_uint32)")]
-    public delegate* unmanaged[Cdecl]<void*, void*, uint, uint, MaResult> onSetRate;
+    public delegate* unmanaged[Cdecl]<void*, void*, uint, uint, MaResult> OnSetRate;
 
     [NativeTypeName("ma_uint64 (*)(void *, const ma_resampling_backend *)")]
-    public delegate* unmanaged[Cdecl]<void*, void*, ulong> onGetInputLatency;
+    public delegate* unmanaged[Cdecl]<void*, void*, ulong> OnGetInputLatency;
 
     [NativeTypeName("ma_uint64 (*)(void *, const ma_resampling_backend *)")]
-    public delegate* unmanaged[Cdecl]<void*, void*, ulong> onGetOutputLatency;
+    public delegate* unmanaged[Cdecl]<void*, void*, ulong> OnGetOutputLatency;
 
     [NativeTypeName("ma_result (*)(void *, const ma_resampling_backend *, ma_uint64, ma_uint64 *)")]
-    public delegate* unmanaged[Cdecl]<void*, void*, ulong, ulong*, MaResult> onGetRequiredInputFrameCount;
+    public delegate* unmanaged[Cdecl]<void*, void*, ulong, ulong*, MaResult> OnGetRequiredInputFrameCount;
 
     [NativeTypeName("ma_result (*)(void *, const ma_resampling_backend *, ma_uint64, ma_uint64 *)")]
-    public delegate* unmanaged[Cdecl]<void*, void*, ulong, ulong*, MaResult> onGetExpectedOutputFrameCount;
+    public delegate* unmanaged[Cdecl]<void*, void*, ulong, ulong*, MaResult> OnGetExpectedOutputFrameCount;
 
     [NativeTypeName("ma_result (*)(void *, ma_resampling_backend *)")]
-    public delegate* unmanaged[Cdecl]<void*, void*, MaResult> onReset;
+    public delegate* unmanaged[Cdecl]<void*, void*, MaResult> OnReset;
 }

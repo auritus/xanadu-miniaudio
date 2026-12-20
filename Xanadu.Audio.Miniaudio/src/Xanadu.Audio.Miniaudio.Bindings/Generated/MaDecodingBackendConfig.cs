@@ -12,8 +12,8 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaDecodingBackendConfig
 {
     [NativeTypeName("ma_format")]
-    public MaFormat preferredFormat;
+    public MaFormat PreferredFormat;
 
     [NativeTypeName("ma_uint32")]
-    public uint seekPointCount;
+    public uint SeekPointCount;
 }

@@ -12,33 +12,33 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaSound
 {
     [NativeTypeName("ma_engine_node")]
-    public MaEngineNode engineNode;
+    public MaEngineNode EngineNode;
 
     [NativeTypeName("ma_data_source *")]
-    public void* pDataSource;
+    public void* PDataSource;
 
     [NativeTypeName("ma_uint64")]
-    public ulong seekTarget;
+    public ulong SeekTarget;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 atEnd;
+    public MaBool32 AtEnd;
 
     [NativeTypeName("ma_sound_end_proc")]
-    public delegate* unmanaged[Cdecl]<void*, MaSound*, void> endCallback;
+    public delegate* unmanaged[Cdecl]<void*, MaSound*, void> EndCallback;
 
-    public void* pEndCallbackUserData;
+    public void* PEndCallbackUserData;
 
-    public float* pProcessingCache;
-
-    [NativeTypeName("ma_uint32")]
-    public uint processingCacheFramesRemaining;
+    public float* PProcessingCache;
 
     [NativeTypeName("ma_uint32")]
-    public uint processingCacheCap;
+    public uint ProcessingCacheFramesRemaining;
+
+    [NativeTypeName("ma_uint32")]
+    public uint ProcessingCacheCap;
 
     [NativeTypeName("ma_bool8")]
-    public MaBool8 ownsDataSource;
+    public MaBool8 OwnsDataSource;
 
     [NativeTypeName("ma_resource_manager_data_source *")]
-    public MaResourceManagerDataSource* pResourceManagerDataSource;
+    public MaResourceManagerDataSource* PResourceManagerDataSource;
 }

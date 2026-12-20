@@ -12,76 +12,76 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaEngineConfig
 {
     [NativeTypeName("ma_resource_manager *")]
-    public MaResourceManager* pResourceManager;
+    public MaResourceManager* PResourceManager;
 
     [NativeTypeName("ma_context *")]
-    public MaContext* pContext;
+    public MaContext* PContext;
 
     [NativeTypeName("ma_device *")]
-    public MaDevice* pDevice;
+    public MaDevice* PDevice;
 
     [NativeTypeName("ma_device_id *")]
-    public MaDeviceId* pPlaybackDeviceID;
+    public MaDeviceId* PPlaybackDeviceID;
 
     [NativeTypeName("ma_device_data_proc")]
-    public delegate* unmanaged[Cdecl]<MaDevice*, void*, void*, uint, void> dataCallback;
+    public delegate* unmanaged[Cdecl]<MaDevice*, void*, void*, uint, void> DataCallback;
 
     [NativeTypeName("ma_device_notification_proc")]
-    public delegate* unmanaged[Cdecl]<MaDeviceNotification*, void> notificationCallback;
+    public delegate* unmanaged[Cdecl]<MaDeviceNotification*, void> NotificationCallback;
 
     [NativeTypeName("ma_log *")]
-    public MaLog* pLog;
+    public MaLog* PLog;
 
     [NativeTypeName("ma_uint32")]
-    public uint listenerCount;
+    public uint ListenerCount;
 
     [NativeTypeName("ma_uint32")]
-    public uint channels;
+    public uint Channels;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRate;
+    public uint SampleRate;
 
     [NativeTypeName("ma_uint32")]
-    public uint periodSizeInFrames;
+    public uint PeriodSizeInFrames;
 
     [NativeTypeName("ma_uint32")]
-    public uint periodSizeInMilliseconds;
+    public uint PeriodSizeInMilliseconds;
 
     [NativeTypeName("ma_uint32")]
-    public uint gainSmoothTimeInFrames;
+    public uint GainSmoothTimeInFrames;
 
     [NativeTypeName("ma_uint32")]
-    public uint gainSmoothTimeInMilliseconds;
+    public uint GainSmoothTimeInMilliseconds;
 
     [NativeTypeName("ma_uint32")]
-    public uint defaultVolumeSmoothTimeInPCMFrames;
+    public uint DefaultVolumeSmoothTimeInPCMFrames;
 
     [NativeTypeName("ma_uint32")]
-    public uint preMixStackSizeInBytes;
+    public uint PreMixStackSizeInBytes;
 
     [NativeTypeName("ma_allocation_callbacks")]
-    public MaAllocationCallbacks allocationCallbacks;
+    public MaAllocationCallbacks AllocationCallbacks;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 noAutoStart;
+    public MaBool32 NoAutoStart;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 noDevice;
+    public MaBool32 NoDevice;
 
     [NativeTypeName("ma_mono_expansion_mode")]
-    public MaMonoExpansionMode monoExpansionMode;
+    public MaMonoExpansionMode MonoExpansionMode;
 
     [NativeTypeName("ma_vfs *")]
-    public void* pResourceManagerVFS;
+    public void* PResourceManagerVFS;
 
     [NativeTypeName("ma_engine_process_proc")]
-    public delegate* unmanaged[Cdecl]<void*, float*, ulong, void> onProcess;
+    public delegate* unmanaged[Cdecl]<void*, float*, ulong, void> OnProcess;
 
-    public void* pProcessUserData;
-
-    [NativeTypeName("ma_resampler_config")]
-    public MaResamplerConfig resourceManagerResampling;
+    public void* PProcessUserData;
 
     [NativeTypeName("ma_resampler_config")]
-    public MaResamplerConfig pitchResampling;
+    public MaResamplerConfig ResourceManagerResampling;
+
+    [NativeTypeName("ma_resampler_config")]
+    public MaResamplerConfig PitchResampling;
 }

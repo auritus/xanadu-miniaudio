@@ -12,8 +12,8 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaBpfNode
 {
     [NativeTypeName("ma_node_base")]
-    public MaNodeBase baseNode;
+    public MaNodeBase BaseNode;
 
     [NativeTypeName("ma_bpf")]
-    public MaBpf bpf;
+    public MaBpf Bpf;
 }

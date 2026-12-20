@@ -12,11 +12,11 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaNodeGraphConfig
 {
     [NativeTypeName("ma_uint32")]
-    public uint channels;
+    public uint Channels;
 
     [NativeTypeName("ma_uint32")]
-    public uint processingSizeInFrames;
+    public uint ProcessingSizeInFrames;
 
     [NativeTypeName("size_t")]
-    public nuint preMixStackSizeInBytes;
+    public nuint PreMixStackSizeInBytes;
 }

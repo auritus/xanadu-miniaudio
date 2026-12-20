@@ -12,26 +12,26 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaVfsCallbacks
 {
     [NativeTypeName("ma_result (*)(ma_vfs *, const char *, ma_uint32, ma_vfs_file *)")]
-    public delegate* unmanaged[Cdecl]<void*, sbyte*, uint, void**, MaResult> onOpen;
+    public delegate* unmanaged[Cdecl]<void*, sbyte*, uint, void**, MaResult> OnOpen;
 
     [NativeTypeName("ma_result (*)(ma_vfs *, const wchar_t *, ma_uint32, ma_vfs_file *)")]
-    public delegate* unmanaged[Cdecl]<void*, MaWchar*, uint, void**, MaResult> onOpenW;
+    public delegate* unmanaged[Cdecl]<void*, MaWchar*, uint, void**, MaResult> OnOpenW;
 
     [NativeTypeName("ma_result (*)(ma_vfs *, ma_vfs_file)")]
-    public delegate* unmanaged[Cdecl]<void*, void*, MaResult> onClose;
+    public delegate* unmanaged[Cdecl]<void*, void*, MaResult> OnClose;
 
     [NativeTypeName("ma_result (*)(ma_vfs *, ma_vfs_file, void *, size_t, size_t *)")]
-    public delegate* unmanaged[Cdecl]<void*, void*, void*, nuint, nuint*, MaResult> onRead;
+    public delegate* unmanaged[Cdecl]<void*, void*, void*, nuint, nuint*, MaResult> OnRead;
 
     [NativeTypeName("ma_result (*)(ma_vfs *, ma_vfs_file, const void *, size_t, size_t *)")]
-    public delegate* unmanaged[Cdecl]<void*, void*, void*, nuint, nuint*, MaResult> onWrite;
+    public delegate* unmanaged[Cdecl]<void*, void*, void*, nuint, nuint*, MaResult> OnWrite;
 
     [NativeTypeName("ma_result (*)(ma_vfs *, ma_vfs_file, ma_int64, ma_seek_origin)")]
-    public delegate* unmanaged[Cdecl]<void*, void*, long, MaSeekOrigin, MaResult> onSeek;
+    public delegate* unmanaged[Cdecl]<void*, void*, long, MaSeekOrigin, MaResult> OnSeek;
 
     [NativeTypeName("ma_result (*)(ma_vfs *, ma_vfs_file, ma_int64 *)")]
-    public delegate* unmanaged[Cdecl]<void*, void*, long*, MaResult> onTell;
+    public delegate* unmanaged[Cdecl]<void*, void*, long*, MaResult> OnTell;
 
     [NativeTypeName("ma_result (*)(ma_vfs *, ma_vfs_file, ma_file_info *)")]
-    public delegate* unmanaged[Cdecl]<void*, void*, MaFileInfo*, MaResult> onInfo;
+    public delegate* unmanaged[Cdecl]<void*, void*, MaFileInfo*, MaResult> OnInfo;
 }

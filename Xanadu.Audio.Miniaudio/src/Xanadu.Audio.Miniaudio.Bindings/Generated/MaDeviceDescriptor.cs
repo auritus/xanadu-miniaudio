@@ -14,34 +14,34 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaDeviceDescriptor
 {
     [NativeTypeName("const ma_device_id *")]
-    public MaDeviceId* pDeviceID;
+    public MaDeviceId* PDeviceID;
 
     [NativeTypeName("ma_share_mode")]
-    public MaShareMode shareMode;
+    public MaShareMode ShareMode;
 
     [NativeTypeName("ma_format")]
-    public MaFormat format;
+    public MaFormat Format;
 
     [NativeTypeName("ma_uint32")]
-    public uint channels;
+    public uint Channels;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRate;
+    public uint SampleRate;
 
     [NativeTypeName("ma_channel[254]")]
-    public _channelMap_e__FixedBuffer channelMap;
+    public _ChannelMap_e__FixedBuffer ChannelMap;
 
     [NativeTypeName("ma_uint32")]
-    public uint periodSizeInFrames;
+    public uint PeriodSizeInFrames;
 
     [NativeTypeName("ma_uint32")]
-    public uint periodSizeInMilliseconds;
+    public uint PeriodSizeInMilliseconds;
 
     [NativeTypeName("ma_uint32")]
-    public uint periodCount;
+    public uint PeriodCount;
 
     [InlineArray(254)]
-    public partial struct _channelMap_e__FixedBuffer
+    public partial struct _ChannelMap_e__FixedBuffer
     {
         public byte e0;
     }

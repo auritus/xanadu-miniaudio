@@ -12,11 +12,11 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaSoundInlined
 {
     [NativeTypeName("ma_sound")]
-    public MaSound sound;
+    public MaSound Sound;
 
     [NativeTypeName("ma_sound_inlined *")]
-    public MaSoundInlined* pNext;
+    public MaSoundInlined* PNext;
 
     [NativeTypeName("ma_sound_inlined *")]
-    public MaSoundInlined* pPrev;
+    public MaSoundInlined* PPrev;
 }

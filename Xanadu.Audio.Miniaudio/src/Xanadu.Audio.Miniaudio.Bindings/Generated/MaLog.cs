@@ -38,35 +38,35 @@ public unsafe partial struct MaLog
     public static void Free(MaLog* p) => NativeMemory.AlignedFree(p);
 
     /// <summary>Native type <c>ma_log_callback[4]</c>.</summary>
-    public ref _callbacks_e__FixedBuffer callbacks
+    public ref _Callbacks_e__FixedBuffer Callbacks
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => ref *(_callbacks_e__FixedBuffer*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaLog__callbacks);
+        get => ref *(_Callbacks_e__FixedBuffer*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaLog__callbacks);
     }
 
     /// <summary>Native type <c>ma_uint32</c>.</summary>
-    public ref uint callbackCount
+    public ref uint CallbackCount
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(uint*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaLog__callbackCount);
     }
 
     /// <summary>Native type <c>ma_allocation_callbacks</c>.</summary>
-    public ref MaAllocationCallbacks allocationCallbacks
+    public ref MaAllocationCallbacks AllocationCallbacks
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => ref *(MaAllocationCallbacks*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaLog__allocationCallbacks);
     }
 
     /// <summary>Native type <c>ma_mutex</c>.</summary>
-    public MaMutex* @lock
+    public MaMutex* Lock
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => (MaMutex*)((byte*)Unsafe.AsPointer(ref this) + MaLayout.MaLog__lock);
     }
 
     [InlineArray(4)]
-    public partial struct _callbacks_e__FixedBuffer
+    public partial struct _Callbacks_e__FixedBuffer
     {
         public MaLogCallback e0;
     }

@@ -12,11 +12,11 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaDeviceJobThreadConfig
 {
     [NativeTypeName("ma_bool32")]
-    public MaBool32 noThread;
+    public MaBool32 NoThread;
 
     [NativeTypeName("ma_uint32")]
-    public uint jobQueueCapacity;
+    public uint JobQueueCapacity;
 
     [NativeTypeName("ma_uint32")]
-    public uint jobQueueFlags;
+    public uint JobQueueFlags;
 }

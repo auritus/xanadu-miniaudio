@@ -78,14 +78,21 @@ C names become PascalCase:
 | `ma_engine`, `ma_device_config` | `MaEngine`, `MaDeviceConfig` |
 | `ma_format_f32`, `MA_SUCCESS`, `MA_SOUND_FLAG_DECODE` | `MaFormat.F32`, `MaResult.Success`, `MaSoundFlags.Decode` |
 | `ma_standard_sample_rate_48000` | `MaStandardSampleRate.Rate48000` (a name cannot start with a digit) |
+| `pUserData`, `playback.channels`, `_pHeap` (struct fields) | `PUserData`, `Playback.Channels`, `PHeap` |
 
 - Functions drop the `Ma` prefix; the class `Ma` already has it.
 - Enum members drop the words all members of the enum share.
 - All-caps words are lowered (`MA_SUCCESS` to `Success`); mixed case is kept (`IMMNotificationClient`).
-- Struct fields (`pUserData`) and macro constants (`MA_VERSION_MAJOR`) keep their C names.
+- Struct fields, also those of anonymous structs and unions, start with a capital letter. A leading underscore, which
+  marks internal fields in miniaudio, is dropped. ClangSharp renames them by qualified name (`ma_device.sampleRate`),
+  so function parameters keep their C names (`pConfig`). The catalog keeps the C names
+  (`offsetof(ma_device, sampleRate)`).
+- Macro constants (`MA_VERSION_MAJOR`) keep their C names.
 - `NativeTypeName` attributes show the C types, and each function's summary names the C function.
 
-Two C names that would get the same C# name stop the generator with a list of the conflicts.
+Two C names that would get the same C# name stop the generator with a list of the conflicts. For fields this includes
+the members of the same C# struct: `SizeOf`, `AlignOf`, `Alloc`, `Free`, the struct name and the fields that an
+anonymous member promotes into it.
 
 ## Input files
 

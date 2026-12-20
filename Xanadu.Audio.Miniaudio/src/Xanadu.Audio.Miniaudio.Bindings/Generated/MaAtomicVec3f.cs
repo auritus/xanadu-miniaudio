@@ -12,8 +12,8 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaAtomicVec3f
 {
     [NativeTypeName("ma_vec3f")]
-    public MaVec3f v;
+    public MaVec3f V;
 
     [NativeTypeName("ma_spinlock")]
-    public uint @lock;
+    public uint Lock;
 }

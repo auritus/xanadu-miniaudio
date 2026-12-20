@@ -12,40 +12,40 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaDecoderConfig
 {
     [NativeTypeName("ma_format")]
-    public MaFormat format;
+    public MaFormat Format;
 
     [NativeTypeName("ma_uint32")]
-    public uint channels;
+    public uint Channels;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRate;
+    public uint SampleRate;
 
     [NativeTypeName("ma_channel *")]
-    public byte* pChannelMap;
+    public byte* PChannelMap;
 
     [NativeTypeName("ma_channel_mix_mode")]
-    public MaChannelMixMode channelMixMode;
+    public MaChannelMixMode ChannelMixMode;
 
     [NativeTypeName("ma_dither_mode")]
-    public MaDitherMode ditherMode;
+    public MaDitherMode DitherMode;
 
     [NativeTypeName("ma_resampler_config")]
-    public MaResamplerConfig resampling;
+    public MaResamplerConfig Resampling;
 
     [NativeTypeName("ma_allocation_callbacks")]
-    public MaAllocationCallbacks allocationCallbacks;
+    public MaAllocationCallbacks AllocationCallbacks;
 
     [NativeTypeName("ma_encoding_format")]
-    public MaEncodingFormat encodingFormat;
+    public MaEncodingFormat EncodingFormat;
 
     [NativeTypeName("ma_uint32")]
-    public uint seekPointCount;
+    public uint SeekPointCount;
 
     [NativeTypeName("ma_decoding_backend_vtable **")]
-    public MaDecodingBackendVtable** ppCustomBackendVTables;
+    public MaDecodingBackendVtable** PpCustomBackendVTables;
 
     [NativeTypeName("ma_uint32")]
-    public uint customBackendCount;
+    public uint CustomBackendCount;
 
-    public void* pCustomBackendUserData;
+    public void* PCustomBackendUserData;
 }

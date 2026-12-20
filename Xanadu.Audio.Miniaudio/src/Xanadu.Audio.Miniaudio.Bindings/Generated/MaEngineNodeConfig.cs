@@ -12,35 +12,35 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaEngineNodeConfig
 {
     [NativeTypeName("ma_engine *")]
-    public MaEngine* pEngine;
+    public MaEngine* PEngine;
 
     [NativeTypeName("ma_engine_node_type")]
-    public MaEngineNodeType type;
+    public MaEngineNodeType Type;
 
     [NativeTypeName("ma_uint32")]
-    public uint channelsIn;
+    public uint ChannelsIn;
 
     [NativeTypeName("ma_uint32")]
-    public uint channelsOut;
+    public uint ChannelsOut;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRate;
+    public uint SampleRate;
 
     [NativeTypeName("ma_uint32")]
-    public uint volumeSmoothTimeInPCMFrames;
+    public uint VolumeSmoothTimeInPCMFrames;
 
     [NativeTypeName("ma_mono_expansion_mode")]
-    public MaMonoExpansionMode monoExpansionMode;
+    public MaMonoExpansionMode MonoExpansionMode;
 
     [NativeTypeName("ma_bool8")]
-    public MaBool8 isPitchDisabled;
+    public MaBool8 IsPitchDisabled;
 
     [NativeTypeName("ma_bool8")]
-    public MaBool8 isSpatializationDisabled;
+    public MaBool8 IsSpatializationDisabled;
 
     [NativeTypeName("ma_uint8")]
-    public byte pinnedListenerIndex;
+    public byte PinnedListenerIndex;
 
     [NativeTypeName("ma_resampler_config")]
-    public MaResamplerConfig resampling;
+    public MaResamplerConfig Resampling;
 }

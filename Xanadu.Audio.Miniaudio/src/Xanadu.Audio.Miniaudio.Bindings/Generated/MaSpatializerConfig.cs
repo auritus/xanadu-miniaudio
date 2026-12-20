@@ -12,45 +12,45 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaSpatializerConfig
 {
     [NativeTypeName("ma_uint32")]
-    public uint channelsIn;
+    public uint ChannelsIn;
 
     [NativeTypeName("ma_uint32")]
-    public uint channelsOut;
+    public uint ChannelsOut;
 
     [NativeTypeName("ma_channel *")]
-    public byte* pChannelMapIn;
+    public byte* PChannelMapIn;
 
     [NativeTypeName("ma_attenuation_model")]
-    public MaAttenuationModel attenuationModel;
+    public MaAttenuationModel AttenuationModel;
 
     [NativeTypeName("ma_positioning")]
-    public MaPositioning positioning;
+    public MaPositioning Positioning;
 
     [NativeTypeName("ma_handedness")]
-    public MaHandedness handedness;
+    public MaHandedness Handedness;
 
-    public float minGain;
+    public float MinGain;
 
-    public float maxGain;
+    public float MaxGain;
 
-    public float minDistance;
+    public float MinDistance;
 
-    public float maxDistance;
+    public float MaxDistance;
 
-    public float rolloff;
+    public float Rolloff;
 
-    public float coneInnerAngleInRadians;
+    public float ConeInnerAngleInRadians;
 
-    public float coneOuterAngleInRadians;
+    public float ConeOuterAngleInRadians;
 
-    public float coneOuterGain;
+    public float ConeOuterGain;
 
-    public float dopplerFactor;
+    public float DopplerFactor;
 
-    public float directionalAttenuationFactor;
+    public float DirectionalAttenuationFactor;
 
-    public float minSpatializationChannelGain;
+    public float MinSpatializationChannelGain;
 
     [NativeTypeName("ma_uint32")]
-    public uint gainSmoothTimeInFrames;
+    public uint GainSmoothTimeInFrames;
 }

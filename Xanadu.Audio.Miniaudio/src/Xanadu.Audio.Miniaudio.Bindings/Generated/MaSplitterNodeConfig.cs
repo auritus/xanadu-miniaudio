@@ -12,11 +12,11 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaSplitterNodeConfig
 {
     [NativeTypeName("ma_node_config")]
-    public MaNodeConfig nodeConfig;
+    public MaNodeConfig NodeConfig;
 
     [NativeTypeName("ma_uint32")]
-    public uint channels;
+    public uint Channels;
 
     [NativeTypeName("ma_uint32")]
-    public uint outputBusCount;
+    public uint OutputBusCount;
 }

@@ -12,19 +12,19 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaNoiseConfig
 {
     [NativeTypeName("ma_format")]
-    public MaFormat format;
+    public MaFormat Format;
 
     [NativeTypeName("ma_uint32")]
-    public uint channels;
+    public uint Channels;
 
     [NativeTypeName("ma_noise_type")]
-    public MaNoiseType type;
+    public MaNoiseType Type;
 
     [NativeTypeName("ma_int32")]
-    public int seed;
+    public int Seed;
 
-    public double amplitude;
+    public double Amplitude;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 duplicateChannels;
+    public MaBool32 DuplicateChannels;
 }

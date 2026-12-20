@@ -12,5 +12,5 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaSlotAllocatorGroup
 {
     [NativeTypeName("ma_uint32")]
-    public uint bitfield;
+    public uint Bitfield;
 }

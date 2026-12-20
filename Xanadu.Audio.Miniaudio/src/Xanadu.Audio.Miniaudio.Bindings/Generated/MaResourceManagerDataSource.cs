@@ -14,26 +14,26 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaResourceManagerDataSource
 {
     [NativeTypeName("__AnonymousRecord_miniaudio_L10497_C5")]
-    public _backend_e__Union backend;
+    public _Backend_e__Union Backend;
 
     [NativeTypeName("ma_uint32")]
-    public uint flags;
+    public uint Flags;
 
     [NativeTypeName("ma_uint32")]
-    public uint executionCounter;
+    public uint ExecutionCounter;
 
     [NativeTypeName("ma_uint32")]
-    public uint executionPointer;
+    public uint ExecutionPointer;
 
     [StructLayout(LayoutKind.Explicit)]
-    public partial struct _backend_e__Union
+    public partial struct _Backend_e__Union
     {
         [FieldOffset(0)]
         [NativeTypeName("ma_resource_manager_data_buffer")]
-        public MaResourceManagerDataBuffer buffer;
+        public MaResourceManagerDataBuffer Buffer;
 
         [FieldOffset(0)]
         [NativeTypeName("ma_resource_manager_data_stream")]
-        public MaResourceManagerDataStream stream;
+        public MaResourceManagerDataStream Stream;
     }
 }

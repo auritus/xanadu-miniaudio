@@ -12,5 +12,5 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaSlotAllocatorConfig
 {
     [NativeTypeName("ma_uint32")]
-    public uint capacity;
+    public uint Capacity;
 }

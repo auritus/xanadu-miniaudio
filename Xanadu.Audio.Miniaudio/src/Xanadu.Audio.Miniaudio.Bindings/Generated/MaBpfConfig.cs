@@ -12,16 +12,16 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaBpfConfig
 {
     [NativeTypeName("ma_format")]
-    public MaFormat format;
+    public MaFormat Format;
 
     [NativeTypeName("ma_uint32")]
-    public uint channels;
+    public uint Channels;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRate;
+    public uint SampleRate;
 
-    public double cutoffFrequency;
+    public double CutoffFrequency;
 
     [NativeTypeName("ma_uint32")]
-    public uint order;
+    public uint Order;
 }

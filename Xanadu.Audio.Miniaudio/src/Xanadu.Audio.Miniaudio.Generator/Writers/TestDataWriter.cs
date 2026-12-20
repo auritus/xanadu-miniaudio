@@ -14,6 +14,7 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Xanadu.Audio.Miniaudio.Generator.ClangSharp;
 using Xanadu.Audio.Miniaudio.Generator.LayoutCatalog;
 using Xanadu.Audio.Miniaudio.Generator.Model;
+using Xanadu.Audio.Miniaudio.Generator.Services;
 
 namespace Xanadu.Audio.Miniaudio.Generator.Writers;
 
@@ -29,8 +30,9 @@ internal sealed class TestDataWriter : IFileGenerator
     /// </summary>
     /// <param name="output">The output of the primary target, generated with C# names.</param>
     /// <param name="structs">The C# and C names of the portable structs, in the order of the file.</param>
+    /// <param name="naming">Gives the C names of the fields, which the catalog entries use.</param>
     /// <exception cref="ArgumentException">The output does not declare one of the structs.</exception>
-    public TestDataWriter(ClangSharpOutput output, IEnumerable<(CSharpName Name, CName CType)> structs)
+    public TestDataWriter(ClangSharpOutput output, IEnumerable<(CSharpName Name, CName CType)> structs, INamingService naming)
     {
         foreach (var (name, cType) in structs)
         {
@@ -45,7 +47,9 @@ internal sealed class TestDataWriter : IFileGenerator
                 var member = $"(({name.Value}*)b)->{variable.Identifier.Text}";
                 var expression = field.Modifiers.Any(SyntaxKind.FixedKeyword) ? $"(nint){member} - (nint)b" : $"(nint)(&{member}) - (nint)b";
 
-                _entries.Add(new Entry(new LayoutQuery(LayoutOperator.OffsetOf, cType, new CName(variable.Identifier.ValueText)), expression));
+                var cField = naming.GetFieldCName(cType, new CSharpName(variable.Identifier.ValueText));
+
+                _entries.Add(new Entry(new LayoutQuery(LayoutOperator.OffsetOf, cType, cField), expression));
             }
         }
 

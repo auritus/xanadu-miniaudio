@@ -12,73 +12,73 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaEngineNode
 {
     [NativeTypeName("ma_node_base")]
-    public MaNodeBase baseNode;
+    public MaNodeBase BaseNode;
 
     [NativeTypeName("ma_engine *")]
-    public MaEngine* pEngine;
+    public MaEngine* PEngine;
 
     [NativeTypeName("ma_uint32")]
-    public uint sampleRate;
+    public uint SampleRate;
 
     [NativeTypeName("ma_uint32")]
-    public uint volumeSmoothTimeInPCMFrames;
+    public uint VolumeSmoothTimeInPCMFrames;
 
     [NativeTypeName("ma_mono_expansion_mode")]
-    public MaMonoExpansionMode monoExpansionMode;
+    public MaMonoExpansionMode MonoExpansionMode;
 
     [NativeTypeName("ma_fader")]
-    public MaFader fader;
+    public MaFader Fader;
 
     [NativeTypeName("ma_resampler")]
-    public MaResampler resampler;
+    public MaResampler Resampler;
 
     [NativeTypeName("ma_spatializer")]
-    public MaSpatializer spatializer;
+    public MaSpatializer Spatializer;
 
     [NativeTypeName("ma_panner")]
-    public MaPanner panner;
+    public MaPanner Panner;
 
     [NativeTypeName("ma_gainer")]
-    public MaGainer volumeGainer;
+    public MaGainer VolumeGainer;
 
     [NativeTypeName("ma_atomic_float")]
-    public MaAtomicFloat volume;
+    public MaAtomicFloat Volume;
 
-    public float pitch;
+    public float Pitch;
 
-    public float oldPitch;
+    public float OldPitch;
 
-    public float oldDopplerPitch;
-
-    [NativeTypeName("ma_bool32")]
-    public MaBool32 isPitchDisabled;
+    public float OldDopplerPitch;
 
     [NativeTypeName("ma_bool32")]
-    public MaBool32 isSpatializationDisabled;
+    public MaBool32 IsPitchDisabled;
+
+    [NativeTypeName("ma_bool32")]
+    public MaBool32 IsSpatializationDisabled;
 
     [NativeTypeName("ma_uint32")]
-    public uint pinnedListenerIndex;
+    public uint PinnedListenerIndex;
 
     [NativeTypeName("__AnonymousRecord_miniaudio_L11187_C5")]
-    public _fadeSettings_e__Struct fadeSettings;
+    public _FadeSettings_e__Struct FadeSettings;
 
     [NativeTypeName("ma_bool8")]
-    public MaBool8 _ownsHeap;
+    public MaBool8 OwnsHeap;
 
-    public void* _pHeap;
+    public void* PHeap;
 
-    public partial struct _fadeSettings_e__Struct
+    public partial struct _FadeSettings_e__Struct
     {
         [NativeTypeName("ma_atomic_float")]
-        public MaAtomicFloat volumeBeg;
+        public MaAtomicFloat VolumeBeg;
 
         [NativeTypeName("ma_atomic_float")]
-        public MaAtomicFloat volumeEnd;
+        public MaAtomicFloat VolumeEnd;
 
         [NativeTypeName("ma_atomic_uint64")]
-        public MaAtomicUint64 fadeLengthInFrames;
+        public MaAtomicUint64 FadeLengthInFrames;
 
         [NativeTypeName("ma_atomic_uint64")]
-        public MaAtomicUint64 absoluteGlobalTimeInFrames;
+        public MaAtomicUint64 AbsoluteGlobalTimeInFrames;
     }
 }

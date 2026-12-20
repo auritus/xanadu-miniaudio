@@ -12,5 +12,5 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public partial struct MaFileInfo
 {
     [NativeTypeName("ma_uint64")]
-    public ulong sizeInBytes;
+    public ulong SizeInBytes;
 }

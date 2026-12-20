@@ -12,43 +12,43 @@ namespace Xanadu.Audio.Miniaudio.Bindings;
 public unsafe partial struct MaResourceManagerConfig
 {
     [NativeTypeName("ma_allocation_callbacks")]
-    public MaAllocationCallbacks allocationCallbacks;
+    public MaAllocationCallbacks AllocationCallbacks;
 
     [NativeTypeName("ma_log *")]
-    public MaLog* pLog;
+    public MaLog* PLog;
 
     [NativeTypeName("ma_format")]
-    public MaFormat decodedFormat;
+    public MaFormat DecodedFormat;
 
     [NativeTypeName("ma_uint32")]
-    public uint decodedChannels;
+    public uint DecodedChannels;
 
     [NativeTypeName("ma_uint32")]
-    public uint decodedSampleRate;
+    public uint DecodedSampleRate;
 
     [NativeTypeName("ma_uint32")]
-    public uint jobThreadCount;
+    public uint JobThreadCount;
 
     [NativeTypeName("size_t")]
-    public nuint jobThreadStackSize;
+    public nuint JobThreadStackSize;
 
     [NativeTypeName("ma_uint32")]
-    public uint jobQueueCapacity;
+    public uint JobQueueCapacity;
 
     [NativeTypeName("ma_uint32")]
-    public uint flags;
+    public uint Flags;
 
     [NativeTypeName("ma_vfs *")]
-    public void* pVFS;
+    public void* PVFS;
 
     [NativeTypeName("ma_decoding_backend_vtable **")]
-    public MaDecodingBackendVtable** ppCustomDecodingBackendVTables;
+    public MaDecodingBackendVtable** PpCustomDecodingBackendVTables;
 
     [NativeTypeName("ma_uint32")]
-    public uint customDecodingBackendCount;
+    public uint CustomDecodingBackendCount;
 
-    public void* pCustomDecodingBackendUserData;
+    public void* PCustomDecodingBackendUserData;
 
     [NativeTypeName("ma_resampler_config")]
-    public MaResamplerConfig resampling;
+    public MaResamplerConfig Resampling;
 }
