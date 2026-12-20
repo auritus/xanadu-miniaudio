@@ -26,6 +26,15 @@
   <PropertyGroup>
     <Description>C# bindings for miniaudio $(MiniaudioVersion) on Windows, Linux, macOS, Android and iOS, with the native library. Function pointers instead of DllImport, platform-independent through a native layout catalog.</Description>
 
+    <!-- The changes of this version, shown on nuget.org and in the IDE: replace them with every release. -->
+    <PackageReleaseNotes>
+Breaking change, meant to be the only one: struct fields follow the .NET naming guidelines now.
+- Fields start with a capital letter: pUserData is PUserData, playback.channels is Playback.Channels.
+- A leading underscore is dropped: _pHeap is PHeap.
+- MA_BACKEND_COUNT is BackendCount, MA_JOB_TYPE_RESOURCE_MANAGER_QUEUE_FLAG_NON_BLOCKING is JobTypeResourceManagerQueueFlagNonBlocking.
+Functions, their parameters, types and enums are unchanged. See "Breaking change in 0.11.25.2" in the README.
+    </PackageReleaseNotes>
+
     <IsPackable>true</IsPackable>
     <PackageId>Xanadu.Audio.Miniaudio.Bindings</PackageId>
     <PackageTags>audio;miniaudio;sound;native;bindings;game</PackageTags>

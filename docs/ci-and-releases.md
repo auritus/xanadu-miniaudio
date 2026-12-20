@@ -47,7 +47,7 @@ exchanges a GitHub OIDC token for a short-lived API key, so the repository store
 ## Creating a release
 
 1. **Set the version.** Raise `PackageRevision` in `Xanadu.Audio.Miniaudio.Bindings.csproj` by one. After a
-   miniaudio update it is already 1.
+   miniaudio update it is already 1. Replace `PackageReleaseNotes` there with the changes of this version.
 2. **Check locally.** The generated code must be current and the tests must pass:
 
    ```powershell
@@ -91,7 +91,8 @@ there.
 ## Updating miniaudio
 
 1. Check out the new tag in `externals/miniaudio`.
-2. Reset `PackageRevision` in `Xanadu.Audio.Miniaudio.Bindings.csproj` to 1.
+2. Reset `PackageRevision` in `Xanadu.Audio.Miniaudio.Bindings.csproj` to 1. Remove the section "Breaking change
+   in 0.11.25.2" from `Xanadu.Audio.Miniaudio/README.md`, the package README.
 3. Run `generate` (it writes the new version to the bindings project's `Directory.Build.props`), then `native`.
 4. Run the tests, then commit everything.
 5. Release as above, from step 2.
